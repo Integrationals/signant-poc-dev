@@ -213,7 +213,7 @@ a.brand-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(154,16
 </div>
 <script>
 (function(){
-var chat=document.getElementById('chat'),url=(new URLSearchParams(location.search).get('chat'))||chat.dataset.url||'';
+var chat=document.getElementById('chat'),url=chat.dataset.url||'';  // only this environment's Sisu: no address from the page's URL (review finding S-1)
 var log=document.getElementById('log'),ta=document.getElementById('q'),send=document.getElementById('send'),code=document.getElementById('code');
 try{var pq=new URLSearchParams(location.search).get('q');if(pq)document.getElementById('q').value=pq;}catch(e){}  // a prompt opened from the Release Answers
 var head=document.getElementById('chat-head'),status=document.getElementById('status'),history=[];
@@ -271,7 +271,7 @@ async function ask(text){
  var iv=setInterval(step,2200);step();
  send.disabled=true;
  for(var attempt=0;attempt<3;attempt++){
-  try{var r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Accept':'text/event-stream'},body:JSON.stringify({access_code:c,messages:history})});
+  try{var r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Accept':'text/event-stream'},body:JSON.stringify({access_code:c,environment:chat.dataset.env,messages:history})});
    var ct=r.headers.get('content-type')||'';
    if(r.ok&&ct.indexOf('text/event-stream')!==-1){await stream(r,t);break;}
    var b=await r.json().catch(function(){return{error:'upstream'};});

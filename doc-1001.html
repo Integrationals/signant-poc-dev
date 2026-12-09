@@ -1,0 +1,2099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mart design · The person and demographics · EvidentAI, a Signant proof of concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@700&family=Source+Sans+3:wght@400;600&family=Roboto:wght@700&display=swap">
+<style>
+/* Signant Health's colors, type and design moves, read 2026-11-25 from signanthealth.com (Pilot, the site's branding kit, knowledge 122 item 874); no Signant logo or wordmark (Standard: Demo Site Branding). Figtree Bold stands in for Bio Sans (Ray, 2026-11-25, answer 1a). */
+:root{--mint:#B6F9F6;--mint-soft:#e9fdfc;--black:#000;--ink:#1A1A1A;--foot:#1E1E1E;--warm:#403B34;--cyan:#23B8D6;--text:#2B2B2B;--muted:#5f6368;--line:#E4E4E4;--gray:#F3F3F3;--shadow:rgba(154,161,177,.2) 0 11px 30px}
+body{margin:0;font-family:"Source Sans 3","Source Sans Pro",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--text);background:#fff;font-size:18px;line-height:1.6}
+h1,h2,h3{font-family:"Figtree",system-ui,sans-serif;font-weight:700;color:var(--ink)}
+a{color:#0b7d93}
+a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.brand-bar{background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.08);position:sticky;top:0;z-index:10}
+.brand-bar .in{max-width:1140px;margin:0 auto;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand-home{font-family:"Figtree",sans-serif;font-weight:700;font-size:20px;color:var(--ink);text-decoration:none}
+.brand-home span{background:var(--mint);padding:0 6px;border-radius:4px;margin-left:4px;font-size:14px;vertical-align:middle}
+.brand-nav{display:flex;gap:4px;flex-wrap:wrap}
+.brand-nav a{padding:6px 14px;border-radius:50px;color:#0b7d93;text-decoration:none;font-size:17px}
+.brand-nav a:hover{background:var(--mint-soft)}
+.brand-nav a[aria-current="page"]{background:var(--black);color:var(--mint);font-weight:600}
+.page-band{background:var(--gray);padding:56px 24px 48px}
+.page-band .in{max-width:960px;margin:0 auto}
+.page-band h1{text-transform:uppercase;font-size:clamp(30px,4.4vw,52px);line-height:1.08;margin:0 0 14px;letter-spacing:.3px}
+.page-band h1 mark{background:var(--mint);color:var(--ink);padding:0 8px}
+.page-band .lead{font-size:clamp(17px,2vw,21px);margin:0;max-width:62ch}
+.sect{padding:48px 24px}.sect .in{max-width:960px;margin:0 auto}
+.sect.mint{background:var(--mint-soft)}
+.brand-card{display:block;background:#fff;border:1px solid var(--mint);border-radius:10px;box-shadow:var(--shadow);padding:20px 22px;text-decoration:none;color:var(--text)}
+.brand-btn{display:inline-block;font-family:"Roboto",sans-serif;font-weight:700;font-size:13.5px;letter-spacing:.4px;text-transform:uppercase;background:var(--black);color:var(--mint) !important;text-decoration:none;border-radius:50px;padding:12px 24px}
+.brand-btn.mint{background:var(--mint);color:var(--black) !important}
+.soon{border:2px dashed var(--line);border-radius:10px;padding:28px;color:var(--muted);text-align:center}
+.brand-foot{background:var(--foot);color:#d9d9d9;font-size:15px}
+.brand-foot .in{max-width:1140px;margin:0 auto;padding:24px;line-height:1.6}
+.brand-foot p{margin:0}
+@media (max-width:640px){.brand-nav a{padding:5px 10px;font-size:15px}}
+/* Signant's design moves carried through the site (branding kit, knowledge 122 item 874, moves 1 to 5; Ray, 2026-12-07 03:37 ET). */
+.page-band{position:relative;overflow:hidden;background:var(--gray)}
+.page-band .in{position:relative;z-index:1}
+.page-band:before,.page-band:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.page-band:before{width:420px;height:420px;right:-90px;top:-170px;background:rgba(35,184,214,.16)}
+.page-band:after{width:260px;height:260px;right:170px;bottom:-150px;background:rgba(182,249,246,.75)}
+.circles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.circles i{position:absolute;border-radius:50%;display:block}
+.arrow-link{display:inline-flex;flex-direction:column;gap:4px;font-family:"Roboto",sans-serif;font-weight:700;font-size:13.5px;letter-spacing:.405px;text-transform:uppercase;color:var(--ink);text-decoration:none}
+.arrow-link:after{content:"";display:block;width:56px;height:8px;background:no-repeat left center/56px 8px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 8'%3E%3Cpath d='M0 4h54M50 1l4 3-4 3' fill='none' stroke='%23000' stroke-width='1.2'/%3E%3C/svg%3E");transition:width .25s}
+.arrow-link:hover:after{width:72px;background-size:72px 8px}
+.warm{background:var(--warm);color:#f4efe8;border-radius:12px;padding:30px 34px;margin:34px 0;position:relative;overflow:hidden}
+.warm:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;right:-70px;top:-90px;background:rgba(182,249,246,.16)}
+.warm p{margin:0;font-family:"Figtree",sans-serif;font-weight:700;font-size:clamp(20px,2.3vw,26px);line-height:1.35;max-width:46ch;position:relative;z-index:1}
+.warm p mark{background:var(--mint);color:#000;padding:0 6px}
+.warm .small{font-family:"Source Sans 3",sans-serif;font-weight:400;font-size:16px;color:#d8d0c4;margin-top:10px}
+.icon{width:44px;height:44px;display:block;margin:0 0 12px}
+.icon .st{fill:none;stroke:#0b7d93;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.icon .fl{fill:var(--mint)}
+.brand-card{transition:transform .2s,box-shadow .2s}
+a.brand-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(154,161,177,.32)}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in-view{opacity:1;transform:none}
+.brand-foot a{color:#fff}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.arrow-link:after,.brand-card{transition:none}}
+.sisu .ss-eyes{animation:ss-blink 4.2s infinite;transform-origin:center;transform-box:fill-box}
+.sisu .ss-grin{opacity:0;transition:opacity .3s}
+.sisu.smile .ss-grin{opacity:1}
+.sisu.smile .ss-mouth{opacity:0}
+.sisu.bob{animation:ss-bob 1.4s ease-in-out infinite}
+@keyframes ss-blink{0%,93%,100%{transform:scaleY(1)}96.5%{transform:scaleY(.08)}}
+@keyframes ss-bob{50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.sisu .ss-eyes,.sisu.bob{animation:none}}
+</style>
+</head>
+<body>
+<header class="brand-bar"><div class="in">
+  <a class="brand-home" href="./">EvidentAI<span>a demo for Signant Health</span></a>
+  <nav class="brand-nav" aria-label="Sections">
+    <a href="business.html">The Business</a><a href="platform.html">The Platform</a><a href="model.html">The Model</a><a href="ask.html">Ask Sisu</a><a href="release-answers.html">Release Answers</a><a href="build-log.html">Build Log</a><a href="documents.html">Documents</a><a href="next-steps.html">Next Steps</a>
+  </nav>
+</div></header>
+<script>(function(){var p=location.pathname.split('/').pop()||'index.html';if(p.indexOf('doc-')===0)p='documents.html';document.querySelectorAll('.brand-nav a').forEach(function(a){var h=a.getAttribute('href');if((h==='./'&&p==='index.html')||h===p)a.setAttribute('aria-current','page');});})();</script>
+<section class="page-band"><div class="in"><h1>Mart design · The person and demographics</h1><p class="lead">The mart redesigned as one cube of the person, and the five demographic questions.</p></div></section>
+<main class="sect"><div class="in">
+<style>.doc{max-width:1000px;margin:0 auto;line-height:1.65;font-size:17px;overflow-wrap:break-word}.doc h2{margin-top:40px}.doc h3{margin-top:28px}.doc .tw{overflow-x:auto;margin:12px 0 22px;border:1px solid var(--line);border-radius:10px}.doc table{border-collapse:collapse;width:max-content;min-width:100%;font-size:15px}.doc th,.doc td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top;min-width:12ch;max-width:58ch;overflow-wrap:normal;word-break:normal;hyphens:none}.doc th{background:var(--gray);font-weight:600;white-space:nowrap}.doc td:first-child{min-width:8ch}.doc code{font-size:14px;background:var(--gray);padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}.doc pre{background:var(--gray);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}.doc pre code{background:none;padding:0}.doc svg{max-width:100%;height:auto}.doc-note{background:var(--mint-soft);border-radius:10px;padding:12px 16px;font-size:15px;margin:0 0 24px}</style><div class="doc"><p class="doc-note">The person and demographics: mart design. Built from Pilot, our knowledge base, knowledge 138 item 1001, as of 2026-12-09 14:12 UTC; private details such as addresses, identifiers and accounts are masked here.</p><h3>Mart Design Document</h3>
+<p>Template version: 2 | Updated: 2026-10-11 UTC</p>
+<p><em>Branch Delivery Document</em> - <strong>Level 3 - Design Document</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Effort</strong></td>
+<td>WE-2380 - Person dimension in marts - branch <code>claude_ws/we-2380-person-dimension-in-marts</code></td>
+</tr>
+<tr>
+<td><strong>Governed by</strong></td>
+<td>Standard: Branch Delivery Documents (knowledge 12, item 27); Data Mart Design Principles, v4 (knowledge 12, item 104); the workgroup datamart standard (knowledge 17, item 118).</td>
+</tr>
+<tr>
+<td><strong>References</strong></td>
+<td>Profiling: the person profile, knowledge 138 item 994 (P-1 to P-12); related records: the integration design k138ki995, its test plan k138ki996, guide k138ki997 and dev results k138ki998; the WE-2353 mart design k130ki956 (v4, D-1 to D-33), its test plan k130ki958 and guide k130ki959, which this design replaces; the decisions log of knowledge 138 (2026-12-09 05:45 to 08:37 ET); the working note k138ki1000; test plan: the paired mart test plan in knowledge 138, written after this design.</td>
+</tr>
+<tr>
+<td><strong>Status</strong></td>
+<td><strong>v1.1 - AGREED by compliance</strong> - written 2026-12-09 13:55Z - pre-approved by compliance (Ray, 2026-12-09 08:37 ET, answer 1y: the mart's documents, design to guide, as the integration's were); the compliance section below is its evidence</td>
+</tr>
+<tr>
+<td><strong>Audience</strong></td>
+<td>Ray Serrano (product owner and architect); Ed, through Sisu, Hex and the site; the implementing session</td>
+</tr>
+<tr>
+<td><strong>Author</strong></td>
+<td>Ray Serrano; edited by Claude - 2026-12-09</td>
+</tr>
+<tr>
+<td><strong>Classification</strong></td>
+<td>Internal - Data Management</td>
+</tr>
+<tr>
+<td><strong>Official copy method</strong></td>
+<td>Instantiate this governed template through AGENTIC.PILOT.KNOWLEDGE_ITEM_FROM_TEMPLATE; retain the source template number and SHA-256 recorded by the procedure.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>How to complete this template</h2>
+<p>This template specializes the Branch Delivery Design Document template (knowledge 12, item 175) for mart design. The design owns WHAT and WHY, including all source-to-column mappings. The implementation guide owns HOW; the test plan owns the detailed runnable proof. Neither adds an unresolved design decision.</p>
+<p>Complete the workflow in order: consumer questions and metric definitions; required grains and existing-fact search; missing measures and dimensions; MetricFlow definitions and consumer views; validation and approval. Read the existing branch code and warehouse objects before declaring an object reusable, insufficient, or absent. Use current evidence with its environment and clock. Do not propose new physical objects before completing the metric, grain, and existing-fact analysis. Record not applicable with a reason instead of omitting a required field. Replace every placeholder before instantiation.</p>
+<p>A measure describes one row at a declared fact grain. A metric answers a consumer's question over a population. A calculated value can still be a measure at the row grain. A qualifier describes, filters, or groups the rows and belongs in a dimension. For example, an amount applied by one payment to one invoice is a measure; its total across the selected population is a metric; payment status is a qualifier.</p>
+<h2>1. Consumer questions and metrics</h2>
+<h3>1.1 Purpose, scope, and concept</h3>
+<p><strong>Consumer and decision.</strong> Ed and the general public read the two ImmPort trials (SDY1520, the peanut patch; SDY823, the Sjögren's drug) through Sisu, the Hex app and the site. The mart answers the 25 questions of WE-2353 and, from this branch, who the trials enrolled, lost and helped, by the person's gender, race and ethnicity, age and generation.</p>
+<p><strong>Concept.</strong> The person is the center. One table, a cube, holds every grain the questions need, nested from coarse to fine: the person's course in an arm; a stay in a segment of that course; the person's change and baseline rank on one test; one test result at one visit. A coarser level is the All member of the finer dimension: the course row is the person at segment All, test All, visit All. Every row carries the person's course keys (trial, arm, site, disposition, exit segment, verdicts, baseline challenge, person), so any metric at any level is cut by any of them without a join between rows. MetricFlow computes every number; the mart prepares only what it cannot: the verdicts, the baseline rank, the share weight, the baseline band and the change values, each depending on other rows (Data Mart Design Principles v7, the preparing role).</p>
+<p><strong>Boundary.</strong> The integration is built and documented (k138ki995 to k138ki998): gender and race and ethnicity in PARTY_CLASSIFICATION, the age in PARTY_ITEM with its event in PARTY_ITEM_CLASSIFICATION. This design consumes them and changes no integration table. It replaces the five metric tables and the participation spine of WE-2353 (k130ki956) with one table; it keeps every dimension, adds the person dimension and All members, and carries the 57 metrics into one semantic model, consolidated where the cube makes two metrics one. The demographics stay on published categories (OMB SPD 15 of 2024 with Multiracial, ICH E11 and FDA's age groups, Pew's generations, ImmPort's gender list) so enrichment in the next round joins without remapping. No QA write until the whole increment (integration, mart, Sisu, Hex, ER/Studio, site) is final in dev (Ray, 05:45 ET).</p>
+<p>Name the consumer, the decision the surface supports, and the business concepts in plain language. State the design's boundary and cite the profile results that establish it.</p>
+<h3>1.2 Questions from consumers</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Asked by</th>
+<th>Asked at</th>
+<th>Origin</th>
+<th>Question in the asker's words</th>
+<th>Answer and reason</th>
+<th>Design decision</th>
+<th>Test probe</th>
+<th>Answer state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q-1</td>
+<td>as k130ki956</td>
+<td>as k130ki956</td>
+<td>WE-2353 mart design k130ki956, Q-1</td>
+<td>Enrollment and disposition by arm and site</td>
+<td>subjects_screened, subjects_randomized, subjects_completed, subjects_withdrawn, subjects_screening_failed; now from person_metric, also cut by any person attribute (Q-30)</td>
+<td>D-1, D-14</td>
+<td>q01_disposition</td>
+<td>Designed; carried</td>
+</tr>
+<tr>
+<td>Q-2</td>
+<td>as k130ki956</td>
+<td>as k130ki956</td>
+<td>WE-2353 mart design k130ki956, Q-2</td>
+<td>Why did subjects leave?</td>
+<td>subjects_withdrawn, subjects_screening_failed by disposition reason; now from person_metric, also cut by any person attribute (Q-30)</td>
+<td>D-1, D-14</td>
+<td>q02_exits_by_reason</td>
+<td>Designed; carried</td>
+</tr>
+<tr>
+<td>Q-3</td>
+<td>as k130ki956</td>
+<td>as k130ki956</td>
+<td>WE-2353 mart design k130ki956, Q-3</td>
+<td>What share of screened subjects were randomized, and why did the rest fail screening?</td>
+<td>randomization_rate, screen_failure_rate; now from person_metric, also cut by any person attribute (Q-30)</td>
+<td>D-1, D-14</td>
+<td>q03_screening_yield</td>
+<td>Designed; carried</td>
+</tr>
+<tr>
+<td>Q-5</td>
+<td>as k130ki956</td>
+<td>as k130ki956</td>
+<td>WE-2353 mart design k130ki956, Q-5</td>
+<td>Are the arms balanced, overall and within each site?</td>
+<td>subjects_randomized by arm and site; now from person_metric, also cut by any person attribute (Q-30)</td>
+<td>D-1, D-14</td>
+<td>q05_arm_balance</td>
+<td>Designed; carried</td>
+</tr>
+<tr>
+<td>Q-6</td>
+<td>as k130ki956</td>
+<td>as k130ki956</td>
+<td>WE-2353 mart design k130ki956, Q-6</td>
+<td>When in the study do subjects withdraw?</td>
+<td>median_days_on_study; subjects_withdrawn by study month and exit segment; now from person_metric, also cut by any person attribute (Q-30)</td>
+<td>D-1, D-14</td>
+<td>q06_withdrawal_timing</td>
+<td>Designed; carried</td>
+</tr>
+<tr>
+<td>Q-7</td>
+<td>as k130ki956</td>
+<td>as k130ki956</td>
+<td>WE-2353 mart design k130ki956, Q-7</td>
+<td>Do subjects drop out more on active treatment than on placebo?</td>
+<td>withdrawal_rate by arm; now from person_metric, also cut by any person attribute (Q-30)</td>
+<td>D-1, D-14</td>
+<td>q07_dropout_by_arm</td>
+<td>Designed; carried</td>
+</tr>
+<tr>
+<td>Q-8</td>
+<td>as k130ki956</td>
+<td>as k130ki956</td>
+<td>WE-2353 mart design k130ki956, Q-8</td>
+<td>Which sites lose the most subjects?</td>
+<td>withdrawal_rate, completion_rate by site; now from person_metric, also cut by any person attribute (Q-30)</td>
+<td>D-1, D-14</td>
+<td>q08_site_retention</td>
+<td>Designed; carried</td>
+</tr>
+<tr>
+<td>Q-9</td>
+<td>as k130ki956</td>
+<td>as k130ki956</td>
+<td>WE-2353 mart design k130ki956, Q-9</td>
+<td>How far did subjects carry through the protocol, and how long in each segment?</td>
+<td>subjects_reached_segment, median_days_in_segment by segment; now from person_metric, also cut by any person attribute (Q-30)</td>
+<td>D-1, D-14</td>
+<td>q09_segment_progression</td>
+<td>Designed; carried</td>
+</tr>
+<tr>
+<td>Q-10</td>
+<td>as k130ki956</td>
+<td>as k130ki956</td>
+<td>WE-2353 mart design k130ki956, Q-10</td>
+<td>How long did screening take before randomization?</td>
+<td>median_screening_days; now from person_metric, also cut by any person attribute (Q-30)</td>
+<td>D-1, D-14</td>
+<td>q10_screening_duration</td>
+<td>Designed; carried</td>
+</tr>
+<tr>
+<td>Q-11</td>
+<td>as k130ki956</td>
+<td>as k130ki956</td>
+<td>WE-2353 mart design k130ki956, Q-11</td>
+<td>Compare the two trials side by side</td>
+<td>every rate and time metric by trial; now from person_metric, also cut by any person attribute (Q-30)</td>
+<td>D-1, D-14</td>
+<td>q11_trials_side_by_side</td>
+<td>Designed; carried</td>
+</tr>
+<tr>
+<td>Q-12</td>
+<td>as k130ki956</td>
+<td>as k130ki956</td>
+<td>WE-2353 mart design k130ki956, Q-12</td>
+<td>What does this data hold, and what can I ask it?</td>
+<td>the semantic layer's descriptions and saved queries; now from person_metric, also cut by any person attribute (Q-30)</td>
+<td>D-1, D-14</td>
+<td>q12_what_this_holds</td>
+<td>Designed; carried</td>
+</tr>
+<tr>
+<td>Q-13</td>
+<td>as k130ki956</td>
+<td>as k130ki956</td>
+<td>WE-2353 mart design k130ki956, Q-13</td>
+<td>Did the peanut patch work?</td>
+<td>success_rate by arm; now from person_metric, also cut by any person attribute (Q-30)</td>
+<td>D-1, D-14</td>
+<td>q13_patch_success</td>
+<td>Designed; carried</td>
+</tr>
+<tr>
+<td>Q-14</td>
+<td>as k130ki956</td>
+<td>as k130ki956</td>
+<td>WE-2353 mart design k130ki956, Q-14</td>
+<td>Did the calming shot work?</td>
+<td>subjects_improved, median_percent_change on saliva flow by arm; now from person_metric, also cut by any person attribute (Q-30)</td>
+<td>D-1, D-14</td>
+<td>q14_saliva_change</td>
+<td>Designed; carried</td>
+</tr>
+<tr>
+<td>Q-15</td>
+<td>as k130ki956</td>
+<td>as k130ki956</td>
+<td>WE-2353 mart design k130ki956, Q-15</td>
+<td>Did the treatment produce the intended reaction in the body?</td>
+<td>median_fold_change of IgG4 and CXCL13, body_response_rate; now from person_metric, also cut by any person attribute (Q-30)</td>
+<td>D-1, D-14</td>
+<td>q15_body_reaction</td>
+<td>Designed; carried</td>
+</tr>
+<tr>
+<td>Q-16</td>
+<td>as k130ki956</td>
+<td>as k130ki956</td>
+<td>WE-2353 mart design k130ki956, Q-16</td>
+<td>Does the outcome follow the strength of the body response?</td>
+<td>benefit_rate and success_rate by body response; success_rate by IgG4 band; now from person_metric, also cut by any person attribute (Q-30)</td>
+<td>D-1, D-14</td>
+<td>q16_response_and_benefit, q16b_success_by_igg4_band</td>
+<td>Designed; carried</td>
+</tr>
+<tr>
+<td>Q-17</td>
+<td>as k130ki956</td>
+<td>as k130ki956</td>
+<td>WE-2353 mart design k130ki956, Q-17</td>
+<td>Did the patch's successes reach the full dose?</td>
+<td>subjects_passed_full_dose against subjects_succeeded; now from person_metric, also cut by any person attribute (Q-30)</td>
+<td>D-1, D-14</td>
+<td>q17_full_dose</td>
+<td>Designed; carried</td>
+</tr>
+<tr>
+<td>Q-18</td>
+<td>as k130ki956</td>
+<td>as k130ki956</td>
+<td>WE-2353 mart design k130ki956, Q-18</td>
+<td>Does failing at week 52 predict leaving later?</td>
+<td>later_withdrawal_rate by challenge verdict; now from person_metric, also cut by any person attribute (Q-30)</td>
+<td>D-1, D-14</td>
+<td>q18_later_withdrawal</td>
+<td>Designed; carried</td>
+</tr>
+<tr>
+<td>Q-19</td>
+<td>as k130ki956</td>
+<td>as k130ki956</td>
+<td>WE-2353 mart design k130ki956, Q-19</td>
+<td>Could one blood test spare the screening food challenge?</td>
+<td>test_ranking_power by test; reaction_rate by baseline band; now from person_metric, also cut by any person attribute (Q-30)</td>
+<td>D-1, D-14</td>
+<td>q19_screening_test, q19b_reaction_by_band</td>
+<td>Designed; carried</td>
+</tr>
+<tr>
+<td>Q-20</td>
+<td>as k130ki956</td>
+<td>as k130ki956</td>
+<td>WE-2353 mart design k130ki956, Q-20</td>
+<td>Do the five sites differ, and is it starting sensitivity?</td>
+<td>success_rate, avg_dose_steps_gained by site and baseline band; now from person_metric, also cut by any person attribute (Q-30)</td>
+<td>D-1, D-14</td>
+<td>q20_site_gap</td>
+<td>Designed; carried</td>
+</tr>
+<tr>
+<td>Q-21</td>
+<td>as k130ki956</td>
+<td>as k130ki956</td>
+<td>WE-2353 mart design k130ki956, Q-21</td>
+<td>Who responds to the Sjögren's drug?</td>
+<td>benefit_rate by baseline band of CXCL13 and saliva flow; now from person_metric, also cut by any person attribute (Q-30)</td>
+<td>D-1, D-14</td>
+<td>q21_sjogrens_responders</td>
+<td>Designed; carried</td>
+</tr>
+<tr>
+<td>Q-22</td>
+<td>as k130ki956</td>
+<td>as k130ki956</td>
+<td>WE-2353 mart design k130ki956, Q-22</td>
+<td>Body responded: and of those, who benefited, in both trials?</td>
+<td>benefit_rate by body response and trial; now from person_metric, also cut by any person attribute (Q-30)</td>
+<td>D-1, D-14</td>
+<td>q22_response_against_benefit</td>
+<td>Designed; carried</td>
+</tr>
+<tr>
+<td>Q-23</td>
+<td>as k130ki956</td>
+<td>as k130ki956</td>
+<td>WE-2353 mart design k130ki956, Q-23</td>
+<td>How well does each baseline blood test tell reactors from non-reactors?</td>
+<td>test_ranking_power, pairs_compared by test; now from person_metric, also cut by any person attribute (Q-30)</td>
+<td>D-1, D-14</td>
+<td>q23_test_power</td>
+<td>Designed; carried</td>
+</tr>
+<tr>
+<td>Q-24</td>
+<td>as k130ki956</td>
+<td>as k130ki956</td>
+<td>WE-2353 mart design k130ki956, Q-24</td>
+<td>How does each antibody change, per protein and dose?</td>
+<td>median_fold_change by test and arm; now from person_metric, also cut by any person attribute (Q-30)</td>
+<td>D-1, D-14</td>
+<td>q24_antibody_change</td>
+<td>Designed; carried</td>
+</tr>
+<tr>
+<td>Q-25</td>
+<td>as k130ki956</td>
+<td>as k130ki956</td>
+<td>WE-2353 mart design k130ki956, Q-25</td>
+<td>How complete are the assessments at each end visit?</td>
+<td>completeness_rate by site, test and arm; now from person_metric, also cut by any person attribute (Q-30)</td>
+<td>D-1, D-14</td>
+<td>q25_completeness</td>
+<td>Designed; carried</td>
+</tr>
+<tr>
+<td>Q-26</td>
+<td>Ray Serrano, for Ed and the general public</td>
+<td>2026-12-09 07:31 ET</td>
+<td>Decisions log, knowledge 138, 07:23 and 07:31</td>
+<td>Who did each trial enroll, by gender, race and ethnicity, age band and generation: counts and each group's share?</td>
+<td>subjects_screened, subjects_randomized and enrollment_share by trial and each person attribute</td>
+<td>D-5 to D-9</td>
+<td>q26_who_enrolled</td>
+<td>Designed</td>
+</tr>
+<tr>
+<td>Q-27</td>
+<td>Ray Serrano, for Ed and the general public</td>
+<td>2026-12-09 07:31 ET</td>
+<td>Decisions log, knowledge 138, 07:23 and 07:31</td>
+<td>Who failed screening, and who withdrew?</td>
+<td>screen_failure_rate, withdrawal_rate by each person attribute</td>
+<td>D-5, D-14</td>
+<td>q27_who_was_lost</td>
+<td>Designed</td>
+</tr>
+<tr>
+<td>Q-28</td>
+<td>Ray Serrano, for Ed and the general public</td>
+<td>2026-12-09 07:31 ET</td>
+<td>Decisions log, knowledge 138, 07:23 and 07:31</td>
+<td>Who did the treatment help?</td>
+<td>success_rate, benefit_rate, body_response_rate by arm and each person attribute</td>
+<td>D-5, D-14</td>
+<td>q28_who_was_helped</td>
+<td>Designed</td>
+</tr>
+<tr>
+<td>Q-29</td>
+<td>Ray Serrano, for Ed and the general public</td>
+<td>2026-12-09 07:31 ET</td>
+<td>Decisions log, knowledge 138, 07:23 and 07:31</td>
+<td>Who responds, by generation?</td>
+<td>body_response_rate, benefit_rate, success_rate by estimated generation and trial</td>
+<td>D-8</td>
+<td>q29_response_by_generation</td>
+<td>Designed</td>
+</tr>
+<tr>
+<td>Q-30</td>
+<td>Ray Serrano, for Ed and the general public</td>
+<td>2026-12-09 07:31 ET</td>
+<td>Decisions log, knowledge 138, 07:23 and 07:31</td>
+<td>The 24 existing questions, cut by demographics</td>
+<td>every metric accepts the person attributes; the Hex app's demographic selector</td>
+<td>D-4, D-5</td>
+<td>q30_success_by_gender, and the Hex selector</td>
+<td>Designed</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use Q-n identifiers. A predicted initial question is identified as a prediction, rather than attributed to a consumer who has not asked it.</p>
+<h3>1.3 Questions to consumers and source owners</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Asked of</th>
+<th>Raised by and when</th>
+<th>Question</th>
+<th>Decision blocked</th>
+<th>Interim rule</th>
+<th>Measured stakes, environment, and clock</th>
+<th>State, answer, respondent, and answer date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C-1</td>
+<td>Ray Serrano</td>
+<td>Claude, 2026-12-09 07:40Z</td>
+<td>Show groups of one or two persons?</td>
+<td>D-13</td>
+<td>Shown</td>
+<td>Public data; 138 persons</td>
+<td>ANSWERED, Ray, 2026-12-09 08:37 ET: shown, the data being public (2a)</td>
+</tr>
+<tr>
+<td>C-2</td>
+<td>Ray Serrano</td>
+<td>Claude, 2026-12-09 08:20Z</td>
+<td>The one race and ethnicity value for a person with several categories</td>
+<td>D-6</td>
+<td>Multiracial</td>
+<td>13 persons carry several categories, dev 2026-12-09 13:40Z</td>
+<td>ANSWERED, Ray, 08:24 ET: Multiracial (1a)</td>
+</tr>
+<tr>
+<td>C-3</td>
+<td>Ray Serrano</td>
+<td>as k130ki956 C-3</td>
+<td>The verdicts' thresholds</td>
+<td>D-15</td>
+<td>As k130ki956 C-3</td>
+<td>as k130ki956</td>
+<td>Carried from k130ki956 with its state</td>
+</tr>
+<tr>
+<td>C-4</td>
+<td>Ray Serrano</td>
+<td>as k130ki956 C-4</td>
+<td>The baseline bands: quartiles within the test among subjects tested at baseline</td>
+<td>D-16</td>
+<td>Quartiles</td>
+<td>as k130ki956</td>
+<td>Carried from k130ki956 with its state</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use C-n for questions to consumers and S-n for questions to source owners. This design is their live home; other branch documents cite these entries. An unanswered question carries its interim treatment and disclosed consequences.</p>
+<h3>1.4 Metric definitions</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Consumer question</th>
+<th>Business definition and owner</th>
+<th>Population and exclusions</th>
+<th>Calculation, unit, and sign</th>
+<th>Reporting grain</th>
+<th>Period, date role, and time zone</th>
+<th>Unknown, absent, and known-zero treatment</th>
+<th>Comparison basis</th>
+<th>Additivity restrictions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>subjects_screened</td>
+<td>Q-1, Q-3, Q-26</td>
+<td>Persons who entered screening: every course. Owner Ray</td>
+<td>Every person</td>
+<td>count distinct person_id</td>
+<td>Trial, arm, site, disposition, verdicts, segment, test, visit, band, direction, and every person attribute; any level</td>
+<td>As of the trial's latest release (as_of_date); no calendar date on a person</td>
+<td>Every person counts once</td>
+<td>Against randomized</td>
+<td>Additive across disjoint groups</td>
+</tr>
+<tr>
+<td>subjects_randomized</td>
+<td>Q-1, Q-5, Q-26</td>
+<td>Persons assigned to a real arm. Owner Ray</td>
+<td>arm is_randomized</td>
+<td>count distinct person_id, arm is_randomized</td>
+<td>Trial, arm, site, disposition, verdicts, segment, test, visit, band, direction, and every person attribute; any level</td>
+<td>As of the trial's latest release (as_of_date); no calendar date on a person</td>
+<td>as above</td>
+<td>Against screened</td>
+<td>as above</td>
+</tr>
+<tr>
+<td>subjects_completed, subjects_withdrawn, subjects_screening_failed</td>
+<td>Q-1, Q-2, Q-27</td>
+<td>Persons by end status. Owner Ray</td>
+<td>the disposition's end status</td>
+<td>count distinct person_id, filtered on the end status</td>
+<td>Trial, arm, site, disposition, verdicts, segment, test, visit, band, direction, and every person attribute; any level</td>
+<td>As of the trial's latest release (as_of_date); no calendar date on a person</td>
+<td>No end status: in none</td>
+<td>Outcomes sum to screened</td>
+<td>as above</td>
+</tr>
+<tr>
+<td>enrollment_share</td>
+<td>Q-26</td>
+<td>Each group's share of its trial's screened persons. Owner Ray</td>
+<td>Course rows</td>
+<td>sum of share_weight, filtered level COURSE; 0 to 1</td>
+<td>Trial, arm, site, disposition, verdicts, segment, test, visit, band, direction, and every person attribute; level COURSE</td>
+<td>As of the trial's latest release (as_of_date); no calendar date on a person</td>
+<td>Every person weighs one over its trial's size</td>
+<td>Read by trial; summed across trials it exceeds 1</td>
+<td>Additive within one trial</td>
+</tr>
+<tr>
+<td>randomization_rate, screen_failure_rate, completion_rate, withdrawal_rate</td>
+<td>Q-3, Q-7, Q-8, Q-11, Q-27</td>
+<td>As k130ki956. Owner Ray</td>
+<td>as its parts</td>
+<td>ratio of the counts above</td>
+<td>Trial, arm, site, disposition, verdicts, segment, test, visit, band, direction, and every person attribute; any level</td>
+<td>As of the trial's latest release (as_of_date); no calendar date on a person</td>
+<td>Empty when the denominator is</td>
+<td>Across trials, sites and groups</td>
+<td>Not additive</td>
+</tr>
+<tr>
+<td>median_days_on_study, avg_days_on_study, median_screening_days</td>
+<td>Q-6, Q-10, Q-11</td>
+<td>The exit study day; the screening days. Owner Ray</td>
+<td>Courses with an end status; randomized with screening</td>
+<td>median and mean, filtered level COURSE; days</td>
+<td>Trial, arm, site, disposition, verdicts, segment, test, visit, band, direction, and every person attribute; level COURSE</td>
+<td>As of the trial's latest release (as_of_date); no calendar date on a person</td>
+<td>No end status: left out</td>
+<td>By disposition</td>
+<td>Not additive</td>
+</tr>
+<tr>
+<td>subjects_succeeded, subjects_passed_full_dose, subjects_body_responded, subjects_body_response_measured, subjects_benefited, subjects_benefit_measured, subjects_randomized_peanut</td>
+<td>Q-13, Q-16, Q-17, Q-22, Q-28</td>
+<td>The verdict counts and their denominators, as k130ki956 D-21 and D-29. Owner Ray</td>
+<td>The verdict's members</td>
+<td>count distinct person_id, filtered on the verdict</td>
+<td>Trial, arm, site, disposition, verdicts, segment, test, visit, band, direction, and every person attribute; any level; by a test's band they read the persons of that band (D-12)</td>
+<td>As of the trial's latest release (as_of_date); no calendar date on a person</td>
+<td>Not applicable verdicts left out</td>
+<td>Against their denominators</td>
+<td>Additive across disjoint groups</td>
+</tr>
+<tr>
+<td>success_rate, body_response_rate, benefit_rate</td>
+<td>Q-13, Q-16, Q-20, Q-21, Q-22, Q-28, Q-29</td>
+<td>As k130ki956; by a baseline band they replace the three _by_band rates. Owner Ray</td>
+<td>as its parts</td>
+<td>ratio</td>
+<td>Trial, arm, site, disposition, verdicts, segment, test, visit, band, direction, and every person attribute; any level</td>
+<td>As of the trial's latest release (as_of_date); no calendar date on a person</td>
+<td>as above</td>
+<td>Across arms, bands and groups</td>
+<td>Not additive</td>
+</tr>
+<tr>
+<td>subjects_tested_at_end, subjects_withdrawn_after_end_visit, later_withdrawal_rate</td>
+<td>Q-18</td>
+<td>As k130ki956. Owner Ray</td>
+<td>as k130ki956</td>
+<td>count distinct person_id on the course flags; ratio</td>
+<td>Trial, arm, site, disposition, verdicts, segment, test, visit, band, direction, and every person attribute; any level</td>
+<td>As of the trial's latest release (as_of_date); no calendar date on a person</td>
+<td>as k130ki956</td>
+<td>By challenge verdict</td>
+<td>Not additive (rate)</td>
+</tr>
+<tr>
+<td>subjects_challenged, subjects_reacted, reaction_rate</td>
+<td>Q-19</td>
+<td>Of the persons challenged at baseline, the share who reacted; by a test's baseline band it replaces reaction_rate_by_band. Owner Ray</td>
+<td>baseline challenge Reacted or Did not react</td>
+<td>count distinct person_id; ratio</td>
+<td>Trial, arm, site, disposition, verdicts, segment, test, visit, band, direction, and every person attribute; any level</td>
+<td>As of the trial's latest release (as_of_date); no calendar date on a person</td>
+<td>Not challenged: left out</td>
+<td>By baseline band</td>
+<td>Not additive (rate)</td>
+</tr>
+<tr>
+<td>subjects_reached_segment, median_days_in_segment, avg_days_in_segment</td>
+<td>Q-9</td>
+<td>As k130ki956. Owner Ray</td>
+<td>Segment rows</td>
+<td>count distinct person_id; median and mean of days_in_segment, filtered level SEGMENT</td>
+<td>Trial, arm, site, disposition, verdicts, segment, test, visit, band, direction, and every person attribute; level SEGMENT</td>
+<td>As of the trial's latest release (as_of_date); no calendar date on a person</td>
+<td>Open segment: left out of days</td>
+<td>Across segments</td>
+<td>Additive within one segment (count)</td>
+</tr>
+<tr>
+<td>findings_recorded, tests_performed, subjects_tested, median_result_value, avg_result_value, findings_below_detection, findings_above_range</td>
+<td>Q-12, Q-15, Q-24, Q-25</td>
+<td>As k130ki956. Owner Ray</td>
+<td>Result rows</td>
+<td>count; count distinct delivery_id; count distinct person_id; median and mean of result_value; counts by qualifier; filtered level RESULT</td>
+<td>Trial, arm, site, disposition, verdicts, segment, test, visit, band, direction, and every person attribute; level RESULT</td>
+<td>As of the trial's latest release (as_of_date); no calendar date on a person</td>
+<td>Below detection kept as sent (-0.01)</td>
+<td>By test and visit</td>
+<td>One test at a time for values</td>
+</tr>
+<tr>
+<td>assessments_expected, assessments_present, completeness_rate</td>
+<td>Q-25</td>
+<td>As k130ki956 D-24. Owner Ray</td>
+<td>Test rows of randomized persons</td>
+<td>sums of is_expected and is_present, filtered level TEST; ratio</td>
+<td>Trial, arm, site, disposition, verdicts, segment, test, visit, band, direction, and every person attribute; level TEST</td>
+<td>As of the trial's latest release (as_of_date); no calendar date on a person</td>
+<td>as k130ki956</td>
+<td>By site, test, arm</td>
+<td>Not additive (rate)</td>
+</tr>
+<tr>
+<td>median_fold_change, median_percent_change, median_baseline_value, median_end_value, avg_dose_steps_gained, median_dose_steps_gained, subjects_improved, subjects_measured</td>
+<td>Q-14, Q-15, Q-20, Q-24</td>
+<td>As k130ki956 D-20, D-22. Owner Ray</td>
+<td>Test rows with both values</td>
+<td>medians and means, filtered level TEST; counts distinct person_id by change direction</td>
+<td>Trial, arm, site, disposition, verdicts, segment, test, visit, band, direction, and every person attribute; level TEST</td>
+<td>As of the trial's latest release (as_of_date); no calendar date on a person</td>
+<td>Not measured at both visits: left out</td>
+<td>By test and arm</td>
+<td>One test at a time</td>
+</tr>
+<tr>
+<td>reactors_ranked, non_reactors_ranked, reactor_rank_sum</td>
+<td>Q-19, Q-23</td>
+<td>The inputs of the Mann-Whitney identity. Owner Ray</td>
+<td>Test rows with a baseline value and a known baseline challenge, screening failures included</td>
+<td>sum of is_reactor, of is_non_reactor, and of baseline_rank where is_reactor; level TEST</td>
+<td>Trial, arm, site, disposition, verdicts, segment, test, visit, band, direction, and every person attribute; level TEST</td>
+<td>As of the trial's latest release (as_of_date); no calendar date on a person</td>
+<td>Not ranked: weight 0</td>
+<td>Per test</td>
+<td>Additive within one test</td>
+</tr>
+<tr>
+<td>test_ranking_power, pairs_compared</td>
+<td>Q-19, Q-23</td>
+<td>The chance a test's baseline value ranks a reactor above a non-reactor (area under the ROC curve), and the pairs it rests on. Owner Ray</td>
+<td>as their inputs</td>
+<td>derived: (reactor_rank_sum - n1(n1+1)/2) / (n1 n0); n1 n0</td>
+<td>Trial, arm, site, disposition, verdicts, segment, test, visit, band, direction, and every person attribute; by test only: ranks are within the test</td>
+<td>As of the trial's latest release (as_of_date); no calendar date on a person</td>
+<td>Empty when n1 or n0 is 0</td>
+<td>Against chance, 0.5</td>
+<td>Not additive; read one test at a time, uncut</td>
+</tr>
+</tbody>
+</table></div>
+<p>The rows hold 55 metrics (v1.1, counted on the built semantic model): the 57 of k130ki956 less the nine the cube makes one (subjects_assessed, subjects_succeeded_assessed, success_rate_by_band, subjects_benefited_assessed, subjects_benefit_measured_assessed, benefit_rate_by_band, subjects_challenged_tested, subjects_reacted_tested and reaction_rate_by_band become subjects_randomized, subjects_succeeded, success_rate, subjects_benefited, subjects_benefit_measured, benefit_rate, subjects_challenged, subjects_reacted and reaction_rate read by band), plus seven: subjects_challenged, subjects_reacted, reaction_rate, enrollment_share and the three rank inputs; test_ranking_power and pairs_compared are kept by name, redefined as derived metrics (D-11, D-12).</p>
+<p>Define each displayed number before deciding its physical model. State filters, numerator and denominator where applicable, period boundaries, and whether partial periods are allowed. Distinguish reporting grain from the supporting fact grain identified in Section 2. A comparison names both sides and their interpretation. Do not silently supply a business judgment that requires a consumer answer.</p>
+<h2>2. Grains and fact reuse</h2>
+<p><strong>Grain is foundational.</strong> Declare exactly what one row represents in business terms and the keys that prove its uniqueness before selecting fact columns, joins, or physical objects. Distinguish the consumer's reporting grain from each required supporting fact grain. Population restrictions are separate from grain; a restricted population does not by itself justify another fact at the same grain. Establish the actual grain from existing code and warehouse rows, not from selected columns, grouping, or an assumed model name.</p>
+<h3>2.1 Data reality</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Profile result</th>
+<th>Measured fact and read clock</th>
+<th>Existing code or warehouse evidence</th>
+<th>Design consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R-1</td>
+<td>138 persons in 138 courses; no person in two trials (dev, 2026-12-09 13:40Z)</td>
+<td>SUBJECT_TRIAL_METRIC 138 rows</td>
+<td>The person and the course are one today; the cube keys the course by person and arm, so a person in a second trial adds rows</td>
+</tr>
+<tr>
+<td>R-2</td>
+<td>296 segment stays; 854 change rows; 2,140 findings, unique by person, test and visit; 7,425 pairs (dev, 13:40Z)</td>
+<td>The four other metric tables</td>
+<td>The four levels nest: no finding repeats a person, test and visit, so the result level needs no finding key beyond them</td>
+</tr>
+<tr>
+<td>R-3</td>
+<td>Gender: 81 female, 57 male; race and ethnicity: 151 rows over 138 persons, 13 persons with several (dev, 13:40Z)</td>
+<td>PARTY_CLASSIFICATION</td>
+<td>One gender per person; Multiracial for the 13 (D-6)</td>
+</tr>
+<tr>
+<td>R-4</td>
+<td>Age on 138 persons, 52 at enrollment and 86 at screening (dev, 13:40Z); ages 4 to 74 (P-6)</td>
+<td>PARTY_ITEM, PARTY_ITEM_CLASSIFICATION</td>
+<td>Age band from the age (D-7)</td>
+</tr>
+<tr>
+<td>R-5</td>
+<td>Trial starts integrated: SDY1520 2013-09-01, SDY823 2012-07-01, as STARTED in WORK_EFFORT_STATUS (dev, 13:40Z); 13 of 52 and 26 of 86 near a generation boundary (P-12)</td>
+<td>WORK_EFFORT_STATUS</td>
+<td>Generation estimated from the start year less the age, described as approximate (D-8)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cite the profile's result identifiers. Measurements are dated evidence, not fixed expected values for future tests.</p>
+<h3>2.2 Metric-to-fact map</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Consumer reporting grain</th>
+<th>Required supporting fact grain: what one row represents in business words</th>
+<th>Row identity and uniqueness keys</th>
+<th>Existing fact and repository path</th>
+<th>Evidence of actual grain and population</th>
+<th>Existing measures</th>
+<th>Missing measures or population support</th>
+<th>Reuse, extend, consumer view, or new fact</th>
+<th>Justification and decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Every metric of 1.4</td>
+<td>Trial, arm, site, segment, test, visit, band, verdicts, person attributes</td>
+<td>One person's course in an arm, or one part of it: a segment stay, a test, or a test result; the coarser parts as All members</td>
+<td>person_id, arm_id, segment_id, test_id, visit_id</td>
+<td>subject_trial_metric, subject_segment_metric, subject_test_change_metric, outcome_finding_metric, test_subject_pair_metric (models/marts/conformed_dm)</td>
+<td>R-1, R-2: the four grains nest in the person and arm; the pairs are a cross of two persons, whose metrics the ranks replace (D-11)</td>
+<td>Every row value of the five tables</td>
+<td>The person keys, the share weight, the ranks, the All members</td>
+<td>New: person_metric, replacing the five by consolidation</td>
+<td>D-1 to D-4, D-11 (Ray, 08:12 to 08:21 ET)</td>
+</tr>
+</tbody>
+</table></div>
+<p>One fact serves each group of metrics at the same required supporting grain. Reuse an existing fact at that grain; extend it when measures or necessary population support are missing. Preserve existing consumers' declared populations through explicit semantic filters and regression proof. A dashboard, comparison purpose, new consumer, or different reporting grain does not justify another shared fact by itself.</p>
+<p>Before proposing a new fact, show whether the existing facts and dimensions can supply the required output through semantic calculations and consumer views. A new fact requires evidence that a distinct underlying business grain is necessary and that no existing fact serves it; the same requirement applies to a factless relationship fact. State the actual row identity, not merely a list of selected columns. For any upstream computation required, specify whether an existing source supplies it or a separately designed change is necessary.</p>
+<p>Complete the review in this order: existing facts and actual grains; required supporting grain; reuse or extension; consumer-view necessity; object classification and schema-specific naming. A naming or suffix correction rechecks object necessity and classification; it must not preserve an unvalidated object proposal. For example, a deal/month output does not by itself justify another deal fact: assess the existing deal fact and attendance relationships before designing its consumer projection.</p>
+<h3>2.3 Decisions</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Decision</th>
+<th>Rationale</th>
+<th>Supporting profile and code or data evidence</th>
+<th>Affected map rows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D-1</td>
+<td>One table for the mart, person_metric: one row per person, arm, segment, test and visit that exists, segment, test and visit each possibly All</td>
+<td>Cube design: nested grains consolidate into the finest (Ray, 08:12 and 08:13 ET); one table (08:19, 08:21)</td>
+<td>R-1, R-2</td>
+<td>3.2 every row; 2.2</td>
+</tr>
+<tr>
+<td>D-2</td>
+<td>Four levels, named on each row in LEVEL: COURSE (All, All, All), SEGMENT (segment, All, All), TEST (All, test, All), RESULT (All, test, visit)</td>
+<td>Ray, 08:21 ET; each level-bound metric names its level by filter</td>
+<td>R-2</td>
+<td>3.2 LEVEL; 4.1</td>
+</tr>
+<tr>
+<td>D-3</td>
+<td>Segment, test and visit dimensions gain an All member, keyed ALL, beside the unknown member -1</td>
+<td>Ray, 08:25 ET</td>
+<td>segment_dim, test_dim, visit_dim</td>
+<td>3.3</td>
+</tr>
+<tr>
+<td>D-4</td>
+<td>Every row carries its person's course keys: person, trial, arm, site, disposition, exit segment, exit study day, the three verdicts, the baseline challenge, as_of_date</td>
+<td>No row points to another row; any level cut by any course key without a join (Ray, 08:21: no participation dimension)</td>
+<td>k130ki956 D-30's participation path retired</td>
+<td>3.2</td>
+</tr>
+<tr>
+<td>D-5</td>
+<td>person_dim, one row per person: subject code, gender, race and ethnicity, age, age event, age band, estimated birth year, estimated generation</td>
+<td>Ray, 08:25 ET; published categories (07:26)</td>
+<td>R-3 to R-5</td>
+<td>3.3</td>
+</tr>
+<tr>
+<td>D-6</td>
+<td>Race and ethnicity: one value, the category's name for one category, Multiracial for several</td>
+<td>Ray, 08:24 ET (1a); OMB SPD 15 (2024)</td>
+<td>R-3</td>
+<td>3.3 person_dim</td>
+</tr>
+<tr>
+<td>D-7</td>
+<td>Age band: under 2, 2 to 11 and 12 to 17 (ICH E11's infants, children and adolescents), 18 to 64, 65 to 74, 75 to 84, 85 and over (FDA's adult and older groups), on the age's whole years</td>
+<td>Published categories (07:26)</td>
+<td>R-4</td>
+<td>3.3</td>
+</tr>
+<tr>
+<td>D-8</td>
+<td>Estimated birth year: the trial's STARTED year less the age, rounded down; estimated generation by Pew's first birth years (Silent 1928, Boomers 1946, Gen X 1965, Millennials 1981, Gen Z 1997, after Gen Z 2013)</td>
+<td>Ray, 2026-12-09: approximate age is great for enrichment; P-12 bounds the error</td>
+<td>R-5</td>
+<td>3.3</td>
+</tr>
+<tr>
+<td>D-9</td>
+<td>The share weight: each COURSE row carries one over its trial's screened persons; enrollment_share is its sum</td>
+<td>Ray, 07:33 and 07:51 ET; the preparing role</td>
+<td>R-1</td>
+<td>3.2 share_weight</td>
+</tr>
+<tr>
+<td>D-10</td>
+<td>The baseline rank: each TEST row of a person with a baseline value and a known baseline challenge carries the value's rank among those persons on that test, ties averaged, and is_reactor or is_non_reactor</td>
+<td>Mann-Whitney's identity needs ranks (Ray, 08:19 ET); a rank depends on other rows: the preparing role</td>
+<td>k130ki956 D-26's population</td>
+<td>3.2</td>
+</tr>
+<tr>
+<td>D-11</td>
+<td>test_ranking_power = (reactor_rank_sum - n1(n1+1)/2) / (n1 n0) and pairs_compared = n1 n0, derived metrics; the pairs table retires</td>
+<td>Ray, 08:19 ET</td>
+<td>7,425 pairs to reconcile</td>
+<td>4.1</td>
+</tr>
+<tr>
+<td>D-12</td>
+<td>Count-distinct person metrics carry no level filter and are declared level any; every other metric filters its level</td>
+<td>A count of distinct persons is the same at every level; level-free, one metric serves the course and a test's band, so the eight _assessed and _by_band metrics fold into their plain forms</td>
+<td>1.4</td>
+<td>4.1; layer 4 test of the declared level</td>
+</tr>
+<tr>
+<td>D-13</td>
+<td>Groups of one or two persons are shown</td>
+<td>Ray, 08:37 ET (2a)</td>
+<td>Public data</td>
+<td>4.5</td>
+</tr>
+<tr>
+<td>D-14</td>
+<td>The five metric tables and the spine retire; the 26 saved queries move to person_metric's names; Q-26 to Q-30 add five</td>
+<td>Ray, 07:12 ET: full redesign</td>
+<td>k130ki956</td>
+<td>4.3, 4.4</td>
+</tr>
+<tr>
+<td>D-15</td>
+<td>The verdicts are prepared on every row, from the person's TEST rows, by k130ki956 D-21's logic unchanged</td>
+<td>A verdict depends on other rows: the preparing role</td>
+<td>k130ki956 C-3</td>
+<td>3.2</td>
+</tr>
+<tr>
+<td>D-16</td>
+<td>The baseline band is on TEST rows only, one per person and test: the quartile of the test's baseline value among every person tested at baseline, screening failures included (v1.1). The WE-2353 code took the change band among randomized subjects only and the finding band among everyone, two bands for one person; one band, C-4's definition, keeps a count of distinct persons by band whole. Measured in dev 2026-12-09 14:10Z: 2 to 13 of 75 randomized subjects per peanut test change quartile, moving Q-16 and Q-20; SDY823 unchanged</td>
+<td>k130ki956 D-23, Q-19</td>
+<td>k130ki956 C-4</td>
+<td>3.2</td>
+</tr>
+<tr>
+<td>D-17</td>
+<td>The exit study day carries the study_day entity; the segment at exit is carried as two plain dimensions, exit_segment and exit_stage, since segment_id holds the one segment entity; a segment's start day is a plain dimension on SEGMENT rows (v1.1)</td>
+<td>One table holds one foreign entity per dimension</td>
+<td>k130ki956 D-7</td>
+<td>3.2</td>
+</tr>
+<tr>
+<td>D-18</td>
+<td>The table's row key: person_metric_id, a surrogate of person, arm, segment, test and visit</td>
+<td>Uniqueness test</td>
+<td>R-2</td>
+<td>3.2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use D-n identifiers in sequence. Proposed mappings are shown to the reviewer and resolved through numbered decisions. Changed mappings are re-proposed, never silently substituted.</p>
+<h2>3. Measures and dimensions</h2>
+<h3>3.1 Upstream and source-to-target map</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Profile verdict</th>
+<th>Source concept and column</th>
+<th>Existing or proposed target destination table and column</th>
+<th>Identity recipe</th>
+<th>Derivation and pattern</th>
+<th>Additive change?</th>
+<th>Decision</th>
+<th>Deliberate omission or deferral and reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Integrate (P-1 to P-4)</td>
+<td>Gender</td>
+<td>PARTY_CLASSIFICATION, category type GENDER, read through party_classification_read</td>
+<td>person_id = PARTY_ID</td>
+<td>category name</td>
+<td>Already built</td>
+<td>D-5</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Integrate</td>
+<td>Race and ethnicity</td>
+<td>PARTY_CLASSIFICATION, category type RACE_AND_ETHNICITY</td>
+<td>as above</td>
+<td>one category's name, or Multiracial</td>
+<td>Already built</td>
+<td>D-6</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Integrate (P-6)</td>
+<td>Age and its event</td>
+<td>PARTY_ITEM (type AGE, unit YR) and PARTY_ITEM_CLASSIFICATION (AGE_EVENT)</td>
+<td>party_item_read, party_item_classification_read</td>
+<td>value; event name</td>
+<td>Already built</td>
+<td>D-5, D-7</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Existing</td>
+<td>Trial start</td>
+<td>WORK_EFFORT_STATUS, STARTED</td>
+<td>work_effort_status_read</td>
+<td>year of FROM_DATE</td>
+<td>No change</td>
+<td>D-8</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Deferred (DD-2 of k138ki995)</td>
+<td>Birth year as a source fact</td>
+<td>not integrated</td>
+<td>none</td>
+<td>the mart's estimate stands in</td>
+<td>No</td>
+<td>D-8</td>
+<td>The integration's DD-2 stays open; the estimate is a mart qualifier</td>
+</tr>
+<tr>
+<td>Existing</td>
+<td>Every input of the five WE-2353 tables</td>
+<td>The read views they use</td>
+<td>as k130ki956 3.1</td>
+<td>as k130ki956</td>
+<td>No change</td>
+<td>D-1</td>
+<td>No integration change: this design consumes what exists</td>
+</tr>
+</tbody>
+</table></div>
+<p>Consume every column in the profile's Integrate list; name Defer and Reject as absences. If this mart design requires no integration change, explicitly state that conclusion and map the existing upstream inputs it consumes. A missing consumer view does not by itself establish a missing integration capability.</p>
+<h3>3.2 Fact measures and keys</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Fact and declared grain</th>
+<th>Destination column</th>
+<th>Classification: measure, dimension key, or permitted degenerate identifier</th>
+<th>Source object and column</th>
+<th>Derivation</th>
+<th>Unit, sign, and null meaning</th>
+<th>Additivity and date role</th>
+<th>Existing or new</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>person_metric: one row per person, arm, segment, test and visit that exists</td>
+<td>person_metric_id</td>
+<td>degenerate identifier</td>
+<td>person, arm, segment, test, visit</td>
+<td>surrogate of the five keys</td>
+<td>unique, never empty</td>
+<td>See 1.4</td>
+<td>New</td>
+<td>D-1 to D-18</td>
+</tr>
+<tr>
+<td>person_metric: one row per person, arm, segment, test and visit that exists</td>
+<td>level</td>
+<td>dimension key (categorical)</td>
+<td>derived</td>
+<td>COURSE, SEGMENT, TEST, RESULT</td>
+<td>never empty</td>
+<td>See 1.4</td>
+<td>New</td>
+<td>D-1 to D-18</td>
+</tr>
+<tr>
+<td>person_metric: one row per person, arm, segment, test and visit that exists</td>
+<td>person_id</td>
+<td>dimension key</td>
+<td>PARTY_ID of the subject role</td>
+<td>as k130ki956 spine</td>
+<td>never empty</td>
+<td>See 1.4</td>
+<td>New</td>
+<td>D-1 to D-18</td>
+</tr>
+<tr>
+<td>person_metric: one row per person, arm, segment, test and visit that exists</td>
+<td>trial_id, arm_id, site_id, disposition_id, exit_segment_id</td>
+<td>dimension keys</td>
+<td>as the WE-2353 spine</td>
+<td>as k130ki956 G-5</td>
+<td>-1 when unknown</td>
+<td>See 1.4</td>
+<td>New</td>
+<td>D-1 to D-18</td>
+</tr>
+<tr>
+<td>person_metric: one row per person, arm, segment, test and visit that exists</td>
+<td>segment_id, test_id, visit_id</td>
+<td>dimension keys</td>
+<td>STATUS_TYPE_ID; md5 of offering and finding; md5 of trial and visit</td>
+<td>ALL at coarser levels</td>
+<td>ALL or -1</td>
+<td>See 1.4</td>
+<td>New</td>
+<td>D-1 to D-18</td>
+</tr>
+<tr>
+<td>person_metric: one row per person, arm, segment, test and visit that exists</td>
+<td>challenge_verdict_id, body_response_id, benefit_id</td>
+<td>dimension keys</td>
+<td>as k130ki956 D-21</td>
+<td>md5 of the verdict</td>
+<td>never empty</td>
+<td>See 1.4</td>
+<td>New</td>
+<td>D-1 to D-18</td>
+</tr>
+<tr>
+<td>person_metric: one row per person, arm, segment, test and visit that exists</td>
+<td>baseline_challenge_result</td>
+<td>dimension (categorical)</td>
+<td>as k130ki956 Q-19</td>
+<td>Reacted, Did not react, Not challenged</td>
+<td>never empty</td>
+<td>See 1.4</td>
+<td>New</td>
+<td>D-1 to D-18</td>
+</tr>
+<tr>
+<td>person_metric: one row per person, arm, segment, test and visit that exists</td>
+<td>exit_study_day</td>
+<td>dimension key, study_day</td>
+<td>as k130ki956</td>
+<td>the end status's day</td>
+<td>empty with no end status</td>
+<td>See 1.4</td>
+<td>New</td>
+<td>D-1 to D-18</td>
+</tr>
+<tr>
+<td>person_metric: one row per person, arm, segment, test and visit that exists</td>
+<td>finding_dim_id</td>
+<td>dimension key</td>
+<td>as k130ki956 D-17</td>
+<td>RESULT rows</td>
+<td>-1 elsewhere</td>
+<td>See 1.4</td>
+<td>New</td>
+<td>D-1 to D-18</td>
+</tr>
+<tr>
+<td>person_metric: one row per person, arm, segment, test and visit that exists</td>
+<td>baseline_band_id, change_direction_id</td>
+<td>dimension keys</td>
+<td>as k130ki956 D-20, D-23</td>
+<td>TEST rows (band also on baseline RESULT rows)</td>
+<td>-1 elsewhere</td>
+<td>See 1.4</td>
+<td>New</td>
+<td>D-1 to D-18</td>
+</tr>
+<tr>
+<td>person_metric: one row per person, arm, segment, test and visit that exists</td>
+<td>delivery_id, segment_start_study_day</td>
+<td>dimension (categorical)</td>
+<td>HEALTHCARE_DELIVERY_ID; FROM_RELATIVE_DAY</td>
+<td>RESULT; SEGMENT</td>
+<td>empty elsewhere</td>
+<td>See 1.4</td>
+<td>New</td>
+<td>D-1 to D-18</td>
+</tr>
+<tr>
+<td>person_metric: one row per person, arm, segment, test and visit that exists</td>
+<td>screening_days, days_in_segment, result_value, baseline_value, end_value, fold_change, percent_change, dose_steps_gained</td>
+<td>measures</td>
+<td>as k130ki956</td>
+<td>at their level</td>
+<td>empty elsewhere</td>
+<td>See 1.4</td>
+<td>New</td>
+<td>D-1 to D-18</td>
+</tr>
+<tr>
+<td>person_metric: one row per person, arm, segment, test and visit that exists</td>
+<td>is_expected, is_present</td>
+<td>measures (0 or 1)</td>
+<td>as k130ki956 D-24</td>
+<td>TEST rows</td>
+<td>empty elsewhere</td>
+<td>See 1.4</td>
+<td>New</td>
+<td>D-1 to D-18</td>
+</tr>
+<tr>
+<td>person_metric: one row per person, arm, segment, test and visit that exists</td>
+<td>share_weight</td>
+<td>measure</td>
+<td>derived (D-9)</td>
+<td>1 / screened persons of the trial</td>
+<td>COURSE rows only</td>
+<td>See 1.4</td>
+<td>New</td>
+<td>D-1 to D-18</td>
+</tr>
+<tr>
+<td>person_metric: one row per person, arm, segment, test and visit that exists</td>
+<td>baseline_rank, is_reactor, is_non_reactor</td>
+<td>measures</td>
+<td>derived (D-10)</td>
+<td>rank with ties averaged; 0 or 1</td>
+<td>TEST rows; empty or 0 when not ranked</td>
+<td>See 1.4</td>
+<td>New</td>
+<td>D-1 to D-18</td>
+</tr>
+<tr>
+<td>person_metric: one row per person, arm, segment, test and visit that exists</td>
+<td>is_tested_at_end, withdrew_after_end_visit</td>
+<td>dimensions (boolean)</td>
+<td>as k130ki956 Q-18</td>
+<td>course flags</td>
+<td>never empty</td>
+<td>See 1.4</td>
+<td>New</td>
+<td>D-1 to D-18</td>
+</tr>
+<tr>
+<td>person_metric: one row per person, arm, segment, test and visit that exists</td>
+<td>as_of_date</td>
+<td>time dimension</td>
+<td>the trial's latest RELEASED</td>
+<td>day grain</td>
+<td>never empty</td>
+<td>See 1.4</td>
+<td>New</td>
+<td>D-1 to D-18</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every written column traces to a source column or an explicit derivation. Facts carry measures and keys; qualifiers belong in dimensions. Date keys refer to the shared day dimension in their named roles. Explain any judicious degenerate identifier. Population metrics do not become precomputed fact columns.</p>
+<h3>3.3 Dimensions and qualifiers</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Dimension and grain</th>
+<th>Qualifier or key</th>
+<th>Business meaning</th>
+<th>Source object and column or derivation</th>
+<th>Existing or new</th>
+<th>Fact foreign key and dimension key</th>
+<th>Unknown member and history behavior</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>person_dim, one row per person</td>
+<td>person_id; subject_code</td>
+<td>The trial subject</td>
+<td>PARTY_ID; subject accession</td>
+<td>New</td>
+<td>person_metric.person_id</td>
+<td>-1 none expected; current values</td>
+<td>D-5</td>
+</tr>
+<tr>
+<td>person_dim</td>
+<td>gender</td>
+<td>ImmPort's gender list</td>
+<td>party_classification_read, GENDER</td>
+<td>New</td>
+<td>as above</td>
+<td>Unknown when none</td>
+<td>D-5</td>
+</tr>
+<tr>
+<td>person_dim</td>
+<td>race_and_ethnicity</td>
+<td>OMB SPD 15 (2024) category, or Multiracial</td>
+<td>party_classification_read</td>
+<td>New</td>
+<td>as above</td>
+<td>Unknown when none</td>
+<td>D-6</td>
+</tr>
+<tr>
+<td>person_dim</td>
+<td>age, age_event, age_band</td>
+<td>Age at an event; ICH E11 and FDA band</td>
+<td>party_item_read, party_item_classification_read</td>
+<td>New</td>
+<td>as above</td>
+<td>Unknown when none</td>
+<td>D-7</td>
+</tr>
+<tr>
+<td>person_dim</td>
+<td>birth_year_estimated, generation_estimated</td>
+<td>Approximate; Pew</td>
+<td>trial start less age</td>
+<td>New</td>
+<td>as above</td>
+<td>Unknown when no age</td>
+<td>D-8</td>
+</tr>
+<tr>
+<td>segment_dim, test_dim, visit_dim</td>
+<td>ALL member</td>
+<td>The whole of the coarser level</td>
+<td>generated row</td>
+<td>Extended</td>
+<td>segment_id, test_id, visit_id</td>
+<td>ALL beside -1</td>
+<td>D-3</td>
+</tr>
+<tr>
+<td>trial, arm, site, disposition, finding, baseline_band, change_direction, challenge_verdict, body_response, benefit, day, study_day</td>
+<td>as k130ki956 3.3</td>
+<td>as k130ki956</td>
+<td>as k130ki956</td>
+<td>Existing, unchanged</td>
+<td>person_metric's keys</td>
+<td>as k130ki956</td>
+<td>D-4</td>
+</tr>
+</tbody>
+</table></div>
+<p>Reuse dimensions where they supply the required qualifiers. Qualifiers include codes, names, states, flags, and descriptive attributes.</p>
+<h3>3.4 Joins and cardinality</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Left object and grain</th>
+<th>Right object and grain</th>
+<th>Join columns and predicate</th>
+<th>Expected cardinality</th>
+<th>Unmatched-row treatment</th>
+<th>Evidence or planned proof</th>
+<th>Effect on measures</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>person_metric, any level</td>
+<td>person_dim, per person</td>
+<td>person_id</td>
+<td>many to one</td>
+<td>none expected; -1 member</td>
+<td>Layer 1 relationship test</td>
+<td>none</td>
+</tr>
+<tr>
+<td>person_metric</td>
+<td>segment_dim, test_dim, visit_dim with ALL</td>
+<td>segment_id, test_id, visit_id</td>
+<td>many to one</td>
+<td>ALL or -1</td>
+<td>Layer 1</td>
+<td>none</td>
+</tr>
+<tr>
+<td>person_metric</td>
+<td>the other dimensions</td>
+<td>their keys</td>
+<td>many to one</td>
+<td>-1</td>
+<td>Layer 1, as k130ki956</td>
+<td>none</td>
+</tr>
+<tr>
+<td>person_metric COURSE rows</td>
+<td>person_metric TEST rows (build only)</td>
+<td>person_id, arm_id</td>
+<td>one to many</td>
+<td>verdicts from the person's tests</td>
+<td>Layer 2 unit tests</td>
+<td>none at query time: no row joins another</td>
+</tr>
+</tbody>
+</table></div>
+<p>Show how each join preserves row identity and measures. A total over a view must first establish how often each measure-bearing key occurs.</p>
+<h3>3.5 Dictionary and domain rules</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Business meaning</th>
+<th>Model and column mapping</th>
+<th>Mapping state</th>
+<th>Decision</th>
+<th>Verified example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Course</td>
+<td>A person's part in one trial arm, screening to end</td>
+<td>person_metric LEVEL COURSE</td>
+<td>PROPOSED</td>
+<td>D-2</td>
+<td>SUB204640 in SDY1520</td>
+</tr>
+<tr>
+<td>Level</td>
+<td>Which part of the course a row is</td>
+<td>person_metric.level</td>
+<td>PROPOSED</td>
+<td>D-2</td>
+<td>COURSE, SEGMENT, TEST, RESULT</td>
+</tr>
+<tr>
+<td>All</td>
+<td>The whole of a dimension, on coarser rows</td>
+<td>segment_id, test_id, visit_id = ALL</td>
+<td>PROPOSED</td>
+<td>D-3</td>
+<td>A COURSE row</td>
+</tr>
+<tr>
+<td>Multiracial</td>
+<td>A person with several race and ethnicity categories</td>
+<td>person_dim.race_and_ethnicity</td>
+<td>PROPOSED</td>
+<td>D-6</td>
+<td>13 persons in dev</td>
+</tr>
+<tr>
+<td>Estimated generation</td>
+<td>Pew's generation of the birth year worked back from the trial's start</td>
+<td>person_dim.generation_estimated</td>
+<td>PROPOSED</td>
+<td>D-8</td>
+<td>A person aged 30 at SDY823's start, 1982: Millennials</td>
+</tr>
+<tr>
+<td>Share weight</td>
+<td>One over the trial's screened persons</td>
+<td>person_metric.share_weight</td>
+<td>PROPOSED</td>
+<td>D-9</td>
+<td>Each SDY823 course weighs 1 over SDY823's screened persons</td>
+</tr>
+<tr>
+<td>Baseline rank</td>
+<td>A value's place among the persons ranked on a test, ties averaged</td>
+<td>person_metric.baseline_rank</td>
+<td>PROPOSED</td>
+<td>D-10</td>
+<td>Values 5, 7, 7, 9 rank 1, 2.5, 2.5, 4</td>
+</tr>
+</tbody>
+</table></div>
+<p>A count of distinct persons reads the same at every level; a sum, mean or median reads one level. Ranking power reads one test, uncut by any other dimension, because ranks are taken within the whole test. The share reads one trial.</p>
+<p>Teach terms in dependency order. Newly designed dictionary mappings begin PROPOSED and become VERIFIED through built-data evidence.</p>
+<h2>4. MetricFlow and consumer views</h2>
+<h3>4.1 Semantic definitions</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Semantic model and repository path</th>
+<th>Fact and measures</th>
+<th>Aggregation or expression</th>
+<th>Entities and dimensions</th>
+<th>Time dimension and filters</th>
+<th>Definition owner and record</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Count-distinct person metrics (subjects_*)</td>
+<td>semantic model person_metric, models/marts/conformed_dm/person_metric.yml</td>
+<td>person_id</td>
+<td>count_distinct</td>
+<td>every entity and dimension</td>
+<td>as_of_date; filters on the verdict, disposition, arm; meta level any</td>
+<td>Ray</td>
+<td>D-12</td>
+</tr>
+<tr>
+<td>enrollment_share</td>
+<td>as above</td>
+<td>share_weight</td>
+<td>sum</td>
+<td>as above</td>
+<td>level COURSE</td>
+<td>Ray</td>
+<td>D-9</td>
+</tr>
+<tr>
+<td>Course medians and means</td>
+<td>as above</td>
+<td>exit_study_day, screening_days</td>
+<td>median, average</td>
+<td>as above</td>
+<td>level COURSE</td>
+<td>Ray</td>
+<td>D-4</td>
+</tr>
+<tr>
+<td>Segment metrics</td>
+<td>as above</td>
+<td>days_in_segment</td>
+<td>median, average; count_distinct person</td>
+<td>as above</td>
+<td>level SEGMENT</td>
+<td>Ray</td>
+<td>D-2</td>
+</tr>
+<tr>
+<td>Test metrics</td>
+<td>as above</td>
+<td>baseline and end values, changes, steps, is_expected, is_present, ranks</td>
+<td>median, average, sum</td>
+<td>as above</td>
+<td>level TEST</td>
+<td>Ray</td>
+<td>D-2, D-10</td>
+</tr>
+<tr>
+<td>Result metrics</td>
+<td>as above</td>
+<td>result_value, delivery_id</td>
+<td>count, count_distinct, median, average</td>
+<td>as above</td>
+<td>level RESULT</td>
+<td>Ray</td>
+<td>D-2</td>
+</tr>
+<tr>
+<td>Rates and derived</td>
+<td>as above</td>
+<td>their parts</td>
+<td>ratio; derived expressions</td>
+<td>as above</td>
+<td>their parts' filters</td>
+<td>Ray</td>
+<td>D-11</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every published metric is defined in semantic YAML. A consumer view preserves that shared definition; it does not become a second independent definition.</p>
+<h3>4.2 SQL exceptions</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Exception name</th>
+<th>Required per-entity computation</th>
+<th>Why MetricFlow cannot express it</th>
+<th>Single derivation site</th>
+<th>Unit-test reference</th>
+<th>Layer-6 reconciliation reference</th>
+<th>Capability or model change that retires it</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>none</td>
+<td>none</td>
+<td>Every metric is expressed in MetricFlow; the five prepared inputs (verdicts, band, change values, rank, share weight) are the preparing role's, not exceptions (Data Mart Design Principles v7)</td>
+<td>none</td>
+<td>Each prepared input's unit test, in the test plan</td>
+<td>Layer 6, in the test plan</td>
+<td>none</td>
+<td>D-9, D-10, D-15, D-16</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use none with a reason if no exception is required. SQL exceptions are limited to computations allowed by Data Mart Design Principles (knowledge 12, item 104); dashboard convenience is not a justification.</p>
+<h3>4.3 Consumer-view and card map</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Consumer question or card</th>
+<th>Metric or evidence supplied</th>
+<th>View and repository path</th>
+<th>Report grain and row key</th>
+<th>Upstream objects</th>
+<th>Population and period filters</th>
+<th>Summary or finer-grain detail</th>
+<th>Repeated-measure prevention</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q-1 to Q-30</td>
+<td>The metrics of 1.4</td>
+<td>saved queries in models/marts/conformed_dm/saved_queries.yml</td>
+<td>each query's group-by</td>
+<td>person_metric and its dimensions</td>
+<td>the metric's own filters</td>
+<td>Summary</td>
+<td>Count-distinct and level filters (D-12)</td>
+<td>D-14</td>
+</tr>
+<tr>
+<td>Hex app, site, Sisu</td>
+<td>The same saved queries and the semantic layer</td>
+<td>the Hex dev app's YAML; the site; Sisu's release answers</td>
+<td>as above</td>
+<td>the semantic layer only</td>
+<td>as above</td>
+<td>Summary, with a demographic selector</td>
+<td>as above</td>
+<td>D-14</td>
+</tr>
+</tbody>
+</table></div>
+<p>One measures view serves a report's measures at the report grain. Finer-grain child views serve separate detail cards. The measures view never joins its children; child records are not flattened into numbered columns.</p>
+<h3>4.4 Physical placement and materialization</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Schema</th>
+<th>Upstream schemas and objects</th>
+<th>View or table and justification</th>
+<th>Existing readers affected</th>
+<th>Move, retirement, and reader changes</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>person_metric</td>
+<td>CONFORMED_DM</td>
+<td>INTEGRATION read views</td>
+<td>table: every consumer reads it</td>
+<td>The five metric tables' readers: the semantic layer, saved queries, Hex, Sisu, site</td>
+<td>The five tables and the spine retire from the project and are dropped from dev; readers repointed through the semantic layer</td>
+<td>D-1, D-14</td>
+</tr>
+<tr>
+<td>person_dim</td>
+<td>CONFORMED_DM</td>
+<td>party_read, party_classification_read, party_item_read, party_item_classification_read, work_effort_status_read</td>
+<td>table</td>
+<td>none</td>
+<td>new</td>
+<td>D-5</td>
+</tr>
+<tr>
+<td>segment_dim, test_dim, visit_dim</td>
+<td>CONFORMED_DM</td>
+<td>as today</td>
+<td>table</td>
+<td>as today</td>
+<td>ALL member added</td>
+<td>D-3</td>
+</tr>
+</tbody>
+</table></div>
+<p>Warehouse schemas and repository folders are distinct. Workgroup marts read CONFORMED_DM alone. A needed MART object moves to CONFORMED_DM once, with its MART copy retired and readers repointed; no duplicate copy is introduced. Datamart tables are facts or dimensions with the corresponding _fact or _dim suffix. Apply the Object Naming standard (knowledge 12, item 147) before agreement.</p>
+<h3>4.5 Consumer interpretation</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Surface</th>
+<th>Plain-language question or finding</th>
+<th>Definition and methods shown at point of use</th>
+<th>Unknown and no-answer display</th>
+<th>Exclusions and limitations</th>
+<th>Evidence drill and clocks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hex, site, Sisu</td>
+<td>Who each trial enrolled, lost and helped</td>
+<td>Each metric's description: population, level, filters</td>
+<td>Unknown members shown as Unknown</td>
+<td>Generation is estimated (D-8): near a boundary a person may belong to the next; groups of one or two shown (D-13)</td>
+<td>as_of_date; the person's age event</td>
+</tr>
+<tr>
+<td>Hex, site, Sisu</td>
+<td>Ranking power</td>
+<td>Read by test only, uncut; 0.5 is chance</td>
+<td>Empty when one side is empty</td>
+<td>Ranks are within the whole test</td>
+<td>pairs_compared beside it</td>
+</tr>
+<tr>
+<td>Hex, site, Sisu</td>
+<td>The share</td>
+<td>Read within one trial</td>
+<td>none</td>
+<td>Sums to 1 within a trial</td>
+<td>subjects_screened beside it</td>
+</tr>
+</tbody>
+</table></div>
+<p>Apply the Data Consumption Design standard (knowledge 17, item 72). Show what was measured, over which population and period, with which exclusions and as-of clocks. An unexplained discrepancy or unresolved interpretation remains visible rather than receiving an invented answer.</p>
+<h2>5. Validation and approval</h2>
+<h3>5.1 Instance models</h3>
+<p>Real rows, read on DEV__CLINICAL_UDM__CLAUDE_WS 2026-12-09 13:40Z, traced from the built integration and the current mart to the proposed cube; each table a block, its distinguishing attributes only, keys as text. Built-data rows replace these in the test plan's results.</p>
+<p><strong>person_dim</strong> (from PARTY_CLASSIFICATION and PARTY_ITEM): a female person, race White, age at screening, its band 18 to 64, the trial's start year less the age giving the estimated generation | one of the 13 persons with several categories: Multiracial</p>
+<p><strong>person_metric, one person's rows</strong> (from the five current tables, one person of SDY1520):
+- COURSE: arm, site, disposition, verdicts; segment ALL, test ALL, visit ALL; share_weight 1/its trial's screened
+- SEGMENT: one row per segment stay (296 in all), test ALL, visit ALL
+- TEST: one row per test with a baseline or end value (the 854 change rows among them); band, direction, change values, baseline rank
+- RESULT: one row per finding (2,140 in all), segment ALL</p>
+<div class="highlight"><pre><span></span><code>person_dim 1 ── * person_metric (COURSE) ── the same person's SEGMENT, TEST, RESULT rows
+                     │ every row carries trial, arm, site, disposition, verdicts
+                     └ segment_dim, test_dim, visit_dim (ALL on coarser rows)
+</code></pre></div>
+<p>Show verified real records, source read clocks, and their rows through the proposed model to the consumer projection. Include a diagram for each trace. An instance model is evidence.</p>
+<h3>5.2 Worked examples</h3>
+<p>Invented: a trial of four persons, A to D, one test T with visits 1 (baseline) and 2 (end).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Person</th>
+<th>Segment</th>
+<th>Test</th>
+<th>Visit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>COURSE</td>
+<td>A</td>
+<td>ALL</td>
+<td>ALL</td>
+<td>ALL</td>
+</tr>
+<tr>
+<td>SEGMENT</td>
+<td>A</td>
+<td>Treatment</td>
+<td>ALL</td>
+<td>ALL</td>
+</tr>
+<tr>
+<td>TEST</td>
+<td>A</td>
+<td>ALL</td>
+<td>T</td>
+<td>ALL</td>
+</tr>
+<tr>
+<td>RESULT</td>
+<td>A</td>
+<td>ALL</td>
+<td>T</td>
+<td>1</td>
+</tr>
+<tr>
+<td>RESULT</td>
+<td>A</td>
+<td>ALL</td>
+<td>T</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Baseline values A 5, B 7, C 7, D 9; A and D reacted at the baseline challenge. Ranks 1, 2.5, 2.5, 4; reactor_rank_sum 5, n1 2, n0 2; ranking power (5 - 3) / 4 = 0.5; pairs_compared 4. Checked by pairs: A against B and C loses twice (0), D wins twice (2): 2 of 4 = 0.5. Each COURSE row weighs 1/4; two women of the four give enrollment_share 0.5.</p>
+<div class="highlight"><pre><span></span><code>COURSE ─┬─ SEGMENT (segment, ALL, ALL)
+        ├─ TEST    (ALL, test, ALL) ── rank, band, change
+        └─ RESULT  (ALL, test, visit)
+</code></pre></div>
+<p>Use small invented names and values to explain the design, with a diagram. A worked example teaches the shape and does not replace real-data evidence.</p>
+<h3>5.3 Required proof and test-plan references</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Model, metric, or view</th>
+<th>Source-to-target comparison or invariant</th>
+<th>Expected relationship</th>
+<th>Test-plan artifact and layer</th>
+<th>Consumer question or design decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grain uniqueness</td>
+<td>person_metric</td>
+<td>person_metric_id unique; one COURSE row per person and arm</td>
+<td>138 COURSE rows</td>
+<td>Layer 1</td>
+<td>D-1, D-18</td>
+</tr>
+<tr>
+<td>Dimension integrity</td>
+<td>person_metric keys</td>
+<td>every key in its dimension, ALL and -1 included</td>
+<td>no orphans</td>
+<td>Layer 1</td>
+<td>D-3, D-5</td>
+</tr>
+<tr>
+<td>Level shape</td>
+<td>person_metric</td>
+<td>COURSE all ALL; SEGMENT test and visit ALL; TEST visit ALL; RESULT segment ALL</td>
+<td>no row breaks its level</td>
+<td>Layer 3</td>
+<td>D-2</td>
+</tr>
+<tr>
+<td>Conservation against the retired tables</td>
+<td>each level</td>
+<td>rows and values against the five tables</td>
+<td>SEGMENT 296, TEST covers the 854 change rows, RESULT 2,140</td>
+<td>Layer 6</td>
+<td>D-1, D-14</td>
+</tr>
+<tr>
+<td>Ranking power, two routes</td>
+<td>test_ranking_power</td>
+<td>Mann-Whitney against the pairs' mean, per test</td>
+<td>equal; pairs_compared 7,425 in all</td>
+<td>Layer 6</td>
+<td>D-10, D-11</td>
+</tr>
+<tr>
+<td>Metric regression</td>
+<td>all carried metrics</td>
+<td>new against the current dev values, per saved query</td>
+<td>equal</td>
+<td>Layer 6</td>
+<td>D-14</td>
+</tr>
+<tr>
+<td>Every metric declares its level</td>
+<td>person_metric.yml</td>
+<td>meta level present; level-bound metrics filter it</td>
+<td>no metric without</td>
+<td>Layer 4</td>
+<td>D-12</td>
+</tr>
+<tr>
+<td>Person attributes</td>
+<td>person_dim</td>
+<td>counts against PARTY_CLASSIFICATION; Multiracial 13</td>
+<td>equal</td>
+<td>Layer 3, Layer 6</td>
+<td>D-5, D-6</td>
+</tr>
+<tr>
+<td>Share</td>
+<td>enrollment_share</td>
+<td>sums to 1 per trial</td>
+<td>1</td>
+<td>Layer 3</td>
+<td>D-9</td>
+</tr>
+<tr>
+<td>Consumer questions</td>
+<td>Q-1 to Q-30</td>
+<td>each saved query runs and answers</td>
+<td>answered</td>
+<td>Layer 7</td>
+<td>1.2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Walk the seven layers of the current Testing Methodology (knowledge 2) in order in the paired test plan; state not applicable with a reason. Do not copy an older template's layer numbering. Include grain uniqueness, dimension integrity, join cardinality, measure conservation, unknown treatment, metric reconciliation through two independent routes, existing-consumer regression, and consumer-question probes as applicable. Tests precede implementation under the Test-Driven Development standard (knowledge 23). Fixed observed counts or amounts are dated examples, not enduring pass conditions.</p>
+<h3>5.4 Deferred decisions</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Deferred decision</th>
+<th>Reason</th>
+<th>Interim treatment</th>
+<th>Unblocking condition</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DD-1</td>
+<td>The trial's planned size and titles, as k130ki956 DD-1</td>
+<td>Not integrated</td>
+<td>as k130ki956</td>
+<td>The study batch</td>
+<td>Ray</td>
+</tr>
+<tr>
+<td>DD-2</td>
+<td>The birth year as an integrated fact, as k138ki995 DD-2</td>
+<td>Enrichment</td>
+<td>The mart's estimate (D-8)</td>
+<td>The enrichment round</td>
+<td>Ray</td>
+</tr>
+</tbody>
+</table></div>
+<h3>5.5 Compliance record and completion checklist</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Passage, map row, or evidence</th>
+<th>Met, not met, or not applicable</th>
+<th>Reason and unresolved decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Every template section and field filled</td>
+<td>Every section; compliance_sections.py in the compliance section</td>
+<td>Met when the section is built</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Every consumer question maps to a metric</td>
+<td>1.2 against 1.4: Q-1 to Q-30</td>
+<td>Met</td>
+<td>Q-4 withdrawn as k130ki956</td>
+</tr>
+<tr>
+<td>Every fact declares its grain and keys</td>
+<td>2.2, 3.2: one grain, its four levels, person_metric_id</td>
+<td>Met</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Reporting grain distinct from supporting grain</td>
+<td>2.2</td>
+<td>Met</td>
+<td>none</td>
+</tr>
+<tr>
+<td>A new table proves its grain and replaces, not duplicates</td>
+<td>2.2: the five consolidate into one (D-1)</td>
+<td>Met</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Every written column has a source or derivation</td>
+<td>3.2</td>
+<td>Met</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Qualifiers in dimensions</td>
+<td>3.3; verdicts, bands, person attributes as dimensions</td>
+<td>Met</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Joins preserve measures</td>
+<td>3.4: many to one only</td>
+<td>Met</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Metrics in YAML; exceptions registered</td>
+<td>4.1; 4.2 none; prepared inputs named</td>
+<td>Met</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Prepared inputs name their metric and reason</td>
+<td>D-9, D-10, D-15, D-16; 4.2</td>
+<td>Met</td>
+<td>Unit tests and layer 6 in the test plan</td>
+</tr>
+<tr>
+<td>Physical placement</td>
+<td>4.4: CONFORMED_DM</td>
+<td>Met</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Object Naming (k12ki147)</td>
+<td>[grain]_metric per k36ki309, as k130ki956 applied it; [subject]_dim</td>
+<td>Met as k130ki956</td>
+<td>The _fact suffix of k12ki147 superseded in practice by k36ki309, as k130ki956 recorded</td>
+</tr>
+<tr>
+<td>Instance models and worked examples, with diagrams</td>
+<td>5.1, 5.2</td>
+<td>Met</td>
+<td>Built rows in the test plan's results</td>
+</tr>
+<tr>
+<td>Questions to consumers carry interim treatment</td>
+<td>1.3</td>
+<td>Met</td>
+<td>none open</td>
+</tr>
+</tbody>
+</table></div>
+<p>Before agreement, verify every template section and field is filled; every applicable standard has evidence; every consumer question maps to a metric or evidence answer; every fact declares what one row represents and the keys that prove its actual grain; reporting grain and supporting fact grains are distinguished; every metric maps to a required supporting grain and fact; every new fact proves a distinct underlying business grain is necessary and no existing fact serves it; every missing measure or necessary population extension reuses an existing fact when its grain matches; consumer views are assessed before proposing another shared fact; object necessity and classification are checked before schema-specific naming, including after a suffix correction; every written column has a source or derivation; dimensions carry qualifiers; joins preserve measures; semantic definitions and SQL exceptions comply; physical placement meets schema boundaries; and every decision has corresponding proof in the test plan. Resolve every internal section and item reference. A requirement without evidence is not met.</p>
+<h3>5.6 Handoff boundary</h3>
+<p>The implementation guide builds person_metric and person_dim, the ALL members of D-3, the semantic YAML of 4.1, the saved queries of 1.2, and the tests of 5.3, with decisions D-1 to D-18; it retires the five tables and the spine; then the Hex dev app, Sisu's release answers and the site move to the new names, and the DDL goes to Ray for the ER/Studio reports. Dev only until the increment is final (Ray, 05:45 ET).</p>
+<p>The implementation guide implements the agreed decisions and maps, naming exact files and patterns. It adds no model, column, metric definition, consumer interpretation, or mapping decision absent from this design. Agreement of this document does not authorize code or database execution; execution follows the separately approved numbered decisions or agreed workflow.</p>
+<h2>Compliance record</h2>
+<p>Built by the author last, before the document is presented for agreement (<em>Standard: Branch Delivery Documents</em>, K#12 I#27, "Compliance record before agreement"): every section and field of this template shown present and filled, by <code>infra/workstation/pilot/compliance_sections.py</code>; every rule of that standard and of the standards it cites, each with the passage that meets it or marked NOT MET; and the decisions the document carries. While this section reads NOT BUILT, the document is not presented for agreement.</p>
+<p>Built 2026-12-09 14:05Z by Claude, for v1.</p>
+<p><strong>Sections and fields</strong> (compliance_sections.py 1001 232, run after this item's creation): every template section present and filled; unresolved placeholders 0.</p>
+<p><strong>Standards read for this design, and when (UTC, 2026-12-09)</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Standard</th>
+<th>Item</th>
+<th>Read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mart Design template</td>
+<td>k12ki232</td>
+<td>13:20Z</td>
+</tr>
+<tr>
+<td>Data Mart Design Principles, v7</td>
+<td>k12ki104</td>
+<td>13:42Z</td>
+</tr>
+<tr>
+<td>Object Naming, v1.4</td>
+<td>k12ki147</td>
+<td>13:42Z</td>
+</tr>
+<tr>
+<td>The metric-era mart (draft, as k130ki956 applied it)</td>
+<td>k36ki309</td>
+<td>13:42Z</td>
+</tr>
+<tr>
+<td>The WE-2353 mart design, the earlier instance this one is checked against</td>
+<td>k130ki956</td>
+<td>13:25Z</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Principles, each with the passage that meets it</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Principle</th>
+<th>Met by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>If MetricFlow can express it, MetricFlow does it</td>
+<td>4.1; 4.2 none; D-11 makes the power and pairs derived metrics</td>
+</tr>
+<tr>
+<td>Tables carry row-grain values and keys, never population metrics</td>
+<td>3.2: no stored count, rate or median</td>
+</tr>
+<tr>
+<td>The preparing role: only what MetricFlow cannot, each naming its metric</td>
+<td>D-9 share, D-10 rank, D-15 verdicts, D-16 band; 4.2</td>
+</tr>
+<tr>
+<td>Grain declared before columns</td>
+<td>2.2, D-1, D-2, D-18</td>
+</tr>
+<tr>
+<td>One table per grain; reuse before new</td>
+<td>2.2: five consolidated into one by Ray's cube design</td>
+</tr>
+<tr>
+<td>Population changes need regression proof</td>
+<td>5.3: conservation and metric regression at layer 6</td>
+</tr>
+<tr>
+<td>The semantic layer as the agent's guide</td>
+<td>1.4 descriptions; 4.5; every saved query a question</td>
+</tr>
+<tr>
+<td>Diagrams required</td>
+<td>5.1, 5.2</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Checked against k130ki956's compliance section:</strong> the same checklist rows, each met here; its open Object Naming note carried unchanged.</p></div>
+</div></main>
+<footer class="brand-foot"><div class="in">
+  <p>Built by Ray Serrano, Integrationals, as a proof of concept for Signant Health. This is not Signant Health's site: it wears Signant's colors and type and no Signant logo. Its data is public, de-identified clinical trial data published to ImmPort. EvidentAI is a working title for the proof of concept.</p>
+</div></footer>
+<script>(function(){var e=document.querySelectorAll(".reveal");if(!("IntersectionObserver"in window)){e.forEach(function(x){x.classList.add("in-view")});return}var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in-view");o.unobserve(x.target)}})},{threshold:.12});e.forEach(function(x){o.observe(x)})})();</script>
+</body>
+</html>
