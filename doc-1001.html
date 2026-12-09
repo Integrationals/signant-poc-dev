@@ -80,7 +80,7 @@ a.brand-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(154,16
 <script>(function(){var p=location.pathname.split('/').pop()||'index.html';if(p.indexOf('doc-')===0)p='documents.html';document.querySelectorAll('.brand-nav a').forEach(function(a){var h=a.getAttribute('href');if((h==='./'&&p==='index.html')||h===p)a.setAttribute('aria-current','page');});})();</script>
 <section class="page-band"><div class="in"><h1>Mart design · The person and demographics</h1><p class="lead">The mart redesigned as one cube of the person, and the five demographic questions.</p></div></section>
 <main class="sect"><div class="in">
-<style>.doc{max-width:1000px;margin:0 auto;line-height:1.65;font-size:17px;overflow-wrap:break-word}.doc h2{margin-top:40px}.doc h3{margin-top:28px}.doc .tw{overflow-x:auto;margin:12px 0 22px;border:1px solid var(--line);border-radius:10px}.doc table{border-collapse:collapse;width:max-content;min-width:100%;font-size:15px}.doc th,.doc td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top;min-width:12ch;max-width:58ch;overflow-wrap:normal;word-break:normal;hyphens:none}.doc th{background:var(--gray);font-weight:600;white-space:nowrap}.doc td:first-child{min-width:8ch}.doc code{font-size:14px;background:var(--gray);padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}.doc pre{background:var(--gray);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}.doc pre code{background:none;padding:0}.doc svg{max-width:100%;height:auto}.doc-note{background:var(--mint-soft);border-radius:10px;padding:12px 16px;font-size:15px;margin:0 0 24px}</style><div class="doc"><p class="doc-note">The person and demographics: mart design. Built from Pilot, our knowledge base, knowledge 138 item 1001, as of 2026-12-09 14:12 UTC; private details such as addresses, identifiers and accounts are masked here.</p><h3>Mart Design Document</h3>
+<style>.doc{max-width:1000px;margin:0 auto;line-height:1.65;font-size:17px;overflow-wrap:break-word}.doc h2{margin-top:40px}.doc h3{margin-top:28px}.doc .tw{overflow-x:auto;margin:12px 0 22px;border:1px solid var(--line);border-radius:10px}.doc table{border-collapse:collapse;width:max-content;min-width:100%;font-size:15px}.doc th,.doc td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top;min-width:12ch;max-width:58ch;overflow-wrap:normal;word-break:normal;hyphens:none}.doc th{background:var(--gray);font-weight:600;white-space:nowrap}.doc td:first-child{min-width:8ch}.doc code{font-size:14px;background:var(--gray);padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}.doc pre{background:var(--gray);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}.doc pre code{background:none;padding:0}.doc svg{max-width:100%;height:auto}.doc-note{background:var(--mint-soft);border-radius:10px;padding:12px 16px;font-size:15px;margin:0 0 24px}</style><div class="doc"><p class="doc-note">The person and demographics: mart design. Built from Pilot, our knowledge base, knowledge 138 item 1001, as of 2026-12-09 16:27 UTC; private details such as addresses, identifiers and accounts are masked here.</p><h3>Mart Design Document</h3>
 <p>Template version: 2 | Updated: 2026-10-11 UTC</p>
 <p><em>Branch Delivery Document</em> - <strong>Level 3 - Design Document</strong></p>
 <div class="tw"><table>
@@ -105,7 +105,7 @@ a.brand-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(154,16
 </tr>
 <tr>
 <td><strong>Status</strong></td>
-<td><strong>v1.1 - AGREED by compliance</strong> - written 2026-12-09 13:55Z - pre-approved by compliance (Ray, 2026-12-09 08:37 ET, answer 1y: the mart's documents, design to guide, as the integration's were); the compliance section below is its evidence</td>
+<td><strong>v1.2 - AGREED by compliance</strong> - written 2026-12-09 13:55Z - pre-approved by compliance (Ray, 2026-12-09 08:37 ET, answer 1y: the mart's documents, design to guide, as the integration's were); the compliance section below is its evidence</td>
 </tr>
 <tr>
 <td><strong>Audience</strong></td>
@@ -772,9 +772,9 @@ a.brand-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(154,16
 </tr>
 <tr>
 <td>R-3</td>
-<td>Gender: 81 female, 57 male; race and ethnicity: 151 rows over 138 persons, 13 persons with several (dev, 13:40Z)</td>
+<td>Gender: 81 female, 57 male; race and ethnicity: 151 rows over 138 persons, 13 persons with several, 5 sent as mixed (dev, 13:40Z)</td>
 <td>PARTY_CLASSIFICATION</td>
-<td>One gender per person; Multiracial for the 13 (D-6)</td>
+<td>One gender per person; Multiracial for 18: the 13 and the 5 (D-6; v1.2, review F-3)</td>
 </tr>
 <tr>
 <td>R-4</td>
@@ -1228,17 +1228,6 @@ a.brand-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(154,16
 </tr>
 <tr>
 <td>person_metric: one row per person, arm, segment, test and visit that exists</td>
-<td>is_tested_at_end, withdrew_after_end_visit</td>
-<td>dimensions (boolean)</td>
-<td>as k130ki956 Q-18</td>
-<td>course flags</td>
-<td>never empty</td>
-<td>See 1.4</td>
-<td>New</td>
-<td>D-1 to D-18</td>
-</tr>
-<tr>
-<td>person_metric: one row per person, arm, segment, test and visit that exists</td>
 <td>as_of_date</td>
 <td>time dimension</td>
 <td>the trial's latest RELEASED</td>
@@ -1315,6 +1304,26 @@ a.brand-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(154,16
 <td>as above</td>
 <td>Unknown when no age</td>
 <td>D-8</td>
+</tr>
+<tr>
+<td>person_dim</td>
+<td>age_band_order</td>
+<td>The age band's order, youngest first, for sorting</td>
+<td>derived from the band</td>
+<td>New (v1.2, review F-2)</td>
+<td>as above</td>
+<td>0 for Unknown</td>
+<td>D-7</td>
+</tr>
+<tr>
+<td>change_direction_dim</td>
+<td>-1 Not applicable</td>
+<td>A row with no change: another level, or a baseline alone</td>
+<td>generated row</td>
+<td>Extended (v1.2, review F-2)</td>
+<td>person_metric.change_direction_id</td>
+<td>-1</td>
+<td>D-2</td>
 </tr>
 <tr>
 <td>segment_dim, test_dim, visit_dim</td>
@@ -1431,11 +1440,11 @@ a.brand-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(154,16
 </tr>
 <tr>
 <td>Multiracial</td>
-<td>A person with several race and ethnicity categories</td>
+<td>A person with several race and ethnicity categories, or sent as mixed</td>
 <td>person_dim.race_and_ethnicity</td>
-<td>PROPOSED</td>
+<td>VERIFIED</td>
 <td>D-6</td>
-<td>13 persons in dev</td>
+<td>18 persons in dev</td>
 </tr>
 <tr>
 <td>Estimated generation</td>
@@ -1608,6 +1617,17 @@ a.brand-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(154,16
 <td>Summary</td>
 <td>Count-distinct and level filters (D-12)</td>
 <td>D-14</td>
+</tr>
+<tr>
+<td>Q-30, the Explore tab and Sisu</td>
+<td>Every course measure by trial, arm, site, end status, verdicts and every person attribute</td>
+<td>saved query explore_person_course</td>
+<td>one row per combination present</td>
+<td>person_metric and its dimensions</td>
+<td>none</td>
+<td>Summary, filtered by the app's pickers</td>
+<td>Count-distinct and level filters</td>
+<td>D-14 (v1.2, review F-2)</td>
 </tr>
 <tr>
 <td>Hex app, site, Sisu</td>
