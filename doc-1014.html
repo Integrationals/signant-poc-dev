@@ -80,7 +80,7 @@ a.brand-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(154,16
 <script>(function(){var p=location.pathname.split('/').pop()||'index.html';if(p.indexOf('doc-')===0)p='documents.html';document.querySelectorAll('.brand-nav a').forEach(function(a){var h=a.getAttribute('href');if((h==='./'&&p==='index.html')||h===p)a.setAttribute('aria-current','page');});})();</script>
 <section class="page-band"><div class="in"><h1>Reference design · Real-time data (Lambda, with an operational data store)</h1><p class="lead">How the platform delivers real-time data within about a minute: an operational data store beside the warehouse, merged by the Lambda pattern.</p></div></section>
 <main class="sect"><div class="in">
-<style>.doc{max-width:1000px;margin:0 auto;line-height:1.65;font-size:17px;overflow-wrap:break-word}.doc h2{margin-top:40px}.doc h3{margin-top:28px}.doc .tw{overflow-x:auto;margin:12px 0 22px;border:1px solid var(--line);border-radius:10px}.doc table{border-collapse:collapse;width:max-content;min-width:100%;font-size:15px}.doc th,.doc td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top;min-width:12ch;max-width:58ch;overflow-wrap:normal;word-break:normal;hyphens:none}.doc th{background:var(--gray);font-weight:600;white-space:nowrap}.doc td:first-child{min-width:8ch}.doc code{font-size:14px;background:var(--gray);padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}.doc pre{background:var(--gray);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}.doc pre code{background:none;padding:0}.doc svg{max-width:100%;height:auto}.doc-note{background:var(--mint-soft);border-radius:10px;padding:12px 16px;font-size:15px;margin:0 0 24px}</style><div class="doc"><p class="doc-note">Real-time data (Lambda, with an operational data store): reference design. Built from Pilot, our knowledge base, knowledge 12 item 1014, as of 2026-12-10 10:45 UTC; private details such as addresses, identifiers and accounts are masked here.</p><div class="tw"><table>
+<style>.doc{max-width:1000px;margin:0 auto;line-height:1.65;font-size:17px;overflow-wrap:break-word}.doc h2{margin-top:40px}.doc h3{margin-top:28px}.doc .tw{overflow-x:auto;margin:12px 0 22px;border:1px solid var(--line);border-radius:10px}.doc table{border-collapse:collapse;width:max-content;min-width:100%;font-size:15px}.doc th,.doc td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top;min-width:12ch;max-width:58ch;overflow-wrap:normal;word-break:normal;hyphens:none}.doc th{background:var(--gray);font-weight:600;white-space:nowrap}.doc td:first-child{min-width:8ch}.doc code{font-size:14px;background:var(--gray);padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}.doc pre{background:var(--gray);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}.doc pre code{background:none;padding:0}.doc svg{max-width:100%;height:auto}.doc-note{background:var(--mint-soft);border-radius:10px;padding:12px 16px;font-size:15px;margin:0 0 24px}</style><div class="doc"><p class="doc-note">Real-time data (Lambda, with an operational data store): reference design. Built from Pilot, our knowledge base, knowledge 12 item 1014, as of 2026-12-10 10:53 UTC; private details such as addresses, identifiers and accounts are masked here.</p><div class="tw"><table>
 <thead>
 <tr>
 <th></th>
@@ -164,8 +164,8 @@ a.brand-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(154,16
 <td>Batch, as long as integration takes</td>
 </tr>
 <tr>
-<td>Merge, the serving layer</td>
-<td>A serving view over both lanes</td>
+<td>The merge model</td>
+<td>A dbt view over both marts, read by the Semantic Layer</td>
 <td>Every warehouse record, plus the ODS records the warehouse does not have yet; each row marked settled or provisional</td>
 <td>Both</td>
 </tr>
@@ -195,7 +195,7 @@ a.brand-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(154,16
 <span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
 </code></pre></div>
 <h3>3.1 The merge rule</h3>
-<p>The ODS record is provisional: it stands in until the warehouse's record is available, and the warehouse's record then takes its place (Ray, 10:46 ET). Nothing deletes the ODS row: once the warehouse holds the record, the serving view no longer selects it. Consumers see each row's state, settled or provisional.</p>
+<p>For each key, the latest business date wins; on the same date, the warehouse wins (Ray, 2026-12-10 05:35 and 05:36 ET). Nothing deletes the ODS row: once the warehouse holds the record, the serving view no longer selects it. Consumers see each row's state, settled or provisional.</p>
 <h3>3.2 Keys</h3>
 <p>Both lanes carry a record's key the reference architecture's standard way, which lets the serving view match an ODS record to its warehouse record (Ray, 10:50 ET: "The reference architecture handles the keys a standard way and solves that concern").</p>
 <h3>3.3 Latency, stated honestly</h3>
@@ -325,7 +325,7 @@ a.brand-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(154,16
 <td>Product, at adoption</td>
 </tr>
 <tr>
-<td>The serving view's name and where it lives</td>
+<td>The merge model's name</td>
 <td>Product, at adoption</td>
 </tr>
 </tbody>
