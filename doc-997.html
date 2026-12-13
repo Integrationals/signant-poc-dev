@@ -74,7 +74,7 @@ a.brand-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(154,16
 </head>
 <body>
 <header class="brand-bar"><div class="in">
-  <a class="brand-home" href="./" aria-label="EvidenceCore, home"><svg class="ec-mark" viewBox="0 0 72 72" width="34" height="34" aria-hidden="true"><path d="M6 14 C26 14 30 36 42 36 M6 58 C26 58 30 36 42 36" fill="none" stroke="#23B8D6" stroke-width="3.4" stroke-linecap="round"/><path d="M6 36 L42 36" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/><circle cx="6" cy="14" r="4" fill="#1A1A1A" stroke="#23B8D6" stroke-width="2.6"/><circle cx="6" cy="36" r="4" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="2.6"/><circle cx="6" cy="58" r="4" fill="#1A1A1A" stroke="#23B8D6" stroke-width="2.6"/><circle cx="52" cy="36" r="14" fill="#B6F9F6"/><circle cx="52" cy="36" r="4.5" fill="#1A1A1A"/></svg><b>Evidence<i>Core</i></b><span>a demo for Signant Health</span></a>
+  <a class="brand-home" href="./" aria-label="EvidenceCore, home"><svg class="ec-mark" viewBox="0 0 72 72" width="34" height="34" aria-hidden="true"><path d="M6 14 C26 14 30 36 42 36 M6 58 C26 58 30 36 42 36" fill="none" stroke="#23B8D6" stroke-width="3.4" stroke-linecap="round"/><path d="M6 36 L42 36" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/><circle cx="6" cy="14" r="4" fill="#1A1A1A" stroke="#23B8D6" stroke-width="2.6"/><circle cx="6" cy="36" r="4" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="2.6"/><circle cx="6" cy="58" r="4" fill="#1A1A1A" stroke="#23B8D6" stroke-width="2.6"/><circle cx="52" cy="36" r="14" fill="#B6F9F6"/><circle cx="52" cy="36" r="4.5" fill="#1A1A1A"/></svg><b>Evidence<i>Core</i></b><span>a proof of concept for Signant Health</span></a>
   <nav class="brand-nav" aria-label="Sections">
     <a href="business.html">The Business</a><a href="platform.html">The Platform</a><a href="model.html">The Model</a><a href="ask.html">Ask Sisu</a><a href="release-answers.html">Release Answers</a><a href="build-log.html">Build Log</a><a href="documents.html">Library</a><a href="next-steps.html">Next Steps</a>
   </nav>
@@ -341,405 +341,420 @@ a.brand-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(154,16
 <ul>
 <li>Files: setup/infrastructure/delta_20261209_v1.0.2_to_v1.0.3.sql (new), setup/infrastructure/consolidated/clinical_udm_v1.0.3.ddl (new, v1.0.2 with the three tables before CONFIG), setup/runbooks/we-2380/02_target_ddl_delta.sh (new). Pattern: Target DDL with a delta (k14ki899). Design 6.3, D-1 to D-7. Exemplar: setup/runbooks/we-2348/02_target_ddl_delta.sh and its delta.</li>
 <li>The tables are the reference architecture's harbor_v1.0.3.ddl definitions, each with a COMMENT naming its decisions, since the structure comparison reads descriptions:
-<pre class="highlight"><code class="language-sql">-- WE-2380 design D-1 to D-5, D-9
-CREATE TABLE PARTY_CLASSIFICATION (
-    PARTY_CLASSIFICATION_ID     VARCHAR(32)     NOT NULL,
-    PARTY_ID                    VARCHAR(32)     NOT NULL,
-    CATEGORY_ID                 VARCHAR(32)     NOT NULL,
-    FROM_DATE                   DATE,
-    THRU_DATE                   DATE,
-    PARTY_CLASSIFICATION_HDIFF  VARCHAR(32)     NOT NULL,
-    CREATED_AT                  TIMESTAMP_TZ(9) NOT NULL DEFAULT CURRENT_TIMESTAMP(),
-    CREATED_BY                  VARCHAR(200),
-    UPDATED_AT                  TIMESTAMP_TZ(9) NOT NULL DEFAULT CURRENT_TIMESTAMP(),
-    UPDATED_BY                  VARCHAR(200),
-    CONSTRAINT PK_PC PRIMARY KEY (PARTY_CLASSIFICATION_ID),
-    CONSTRAINT FK_PC_PARTY FOREIGN KEY (PARTY_ID) REFERENCES PARTY(PARTY_ID),
-    CONSTRAINT FK_PC_CAT FOREIGN KEY (CATEGORY_ID) REFERENCES CATEGORY(CATEGORY_ID)
-) COMMENT = 'D-1 to D-5: a category of a type a party falls in, as gender or a race and ethnicity it reported (WE-2380)';
+<div class="highlight"><pre><span></span><code><span class="c1">-- WE-2380 design D-1 to D-5, D-9</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">PARTY_CLASSIFICATION</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">PARTY_CLASSIFICATION_ID</span><span class="w">     </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">32</span><span class="p">)</span><span class="w">     </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">PARTY_ID</span><span class="w">                    </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">32</span><span class="p">)</span><span class="w">     </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">CATEGORY_ID</span><span class="w">                 </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">32</span><span class="p">)</span><span class="w">     </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">FROM_DATE</span><span class="w">                   </span><span class="nb">DATE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">THRU_DATE</span><span class="w">                   </span><span class="nb">DATE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">PARTY_CLASSIFICATION_HDIFF</span><span class="w">  </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">32</span><span class="p">)</span><span class="w">     </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">CREATED_AT</span><span class="w">                  </span><span class="n">TIMESTAMP_TZ</span><span class="p">(</span><span class="mi">9</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="k">CURRENT_TIMESTAMP</span><span class="p">(),</span>
+<span class="w">    </span><span class="n">CREATED_BY</span><span class="w">                  </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">200</span><span class="p">),</span>
+<span class="w">    </span><span class="n">UPDATED_AT</span><span class="w">                  </span><span class="n">TIMESTAMP_TZ</span><span class="p">(</span><span class="mi">9</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="k">CURRENT_TIMESTAMP</span><span class="p">(),</span>
+<span class="w">    </span><span class="n">UPDATED_BY</span><span class="w">                  </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">200</span><span class="p">),</span>
+<span class="w">    </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">PK_PC</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">PARTY_CLASSIFICATION_ID</span><span class="p">),</span>
+<span class="w">    </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">FK_PC_PARTY</span><span class="w"> </span><span class="k">FOREIGN</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">PARTY_ID</span><span class="p">)</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">PARTY</span><span class="p">(</span><span class="n">PARTY_ID</span><span class="p">),</span>
+<span class="w">    </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">FK_PC_CAT</span><span class="w"> </span><span class="k">FOREIGN</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">CATEGORY_ID</span><span class="p">)</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">CATEGORY</span><span class="p">(</span><span class="n">CATEGORY_ID</span><span class="p">)</span>
+<span class="p">)</span><span class="w"> </span><span class="k">COMMENT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'D-1 to D-5: a category of a type a party falls in, as gender or a race and ethnicity it reported (WE-2380)'</span><span class="p">;</span>
 
--- WE-2380 design D-6, D-9
-CREATE TABLE PARTY_ITEM (
-    PARTY_ITEM_ID               VARCHAR(32)     NOT NULL,
-    PARTY_ID                    VARCHAR(32)     NOT NULL,
-    ITEM_VALUE                  NUMBER(18,2),
-    AS_OF_DATE                  DATE,
-    REPORTED_BY                 VARCHAR(200),
-    PARTY_ITEM_HDIFF            VARCHAR(32)     NOT NULL,
-    CREATED_AT                  TIMESTAMP_TZ(9) NOT NULL DEFAULT CURRENT_TIMESTAMP(),
-    CREATED_BY                  VARCHAR(200),
-    UPDATED_AT                  TIMESTAMP_TZ(9) NOT NULL DEFAULT CURRENT_TIMESTAMP(),
-    UPDATED_BY                  VARCHAR(200),
-    ITEM_TEXT                   VARCHAR(16777216),
-    ITEM_DATE                   DATE,
-    UNIT_OF_MEASURE_ID          VARCHAR(32),
-    CONSTRAINT PK_PARTY_ITEM PRIMARY KEY (PARTY_ITEM_ID),
-    CONSTRAINT FK_PI_PARTY FOREIGN KEY (PARTY_ID) REFERENCES PARTY(PARTY_ID),
-    CONSTRAINT FK_PI_UOM FOREIGN KEY (UNIT_OF_MEASURE_ID) REFERENCES UNIT_OF_MEASURE(UNIT_OF_MEASURE_ID)
-) COMMENT = 'D-6: a value measured about a party, with its unit, typed by its classification, as the age in years (WE-2380)';
+<span class="c1">-- WE-2380 design D-6, D-9</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">PARTY_ITEM</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">PARTY_ITEM_ID</span><span class="w">               </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">32</span><span class="p">)</span><span class="w">     </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">PARTY_ID</span><span class="w">                    </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">32</span><span class="p">)</span><span class="w">     </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">ITEM_VALUE</span><span class="w">                  </span><span class="nb">NUMBER</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span><span class="mi">2</span><span class="p">),</span>
+<span class="w">    </span><span class="n">AS_OF_DATE</span><span class="w">                  </span><span class="nb">DATE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">REPORTED_BY</span><span class="w">                 </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">200</span><span class="p">),</span>
+<span class="w">    </span><span class="n">PARTY_ITEM_HDIFF</span><span class="w">            </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">32</span><span class="p">)</span><span class="w">     </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">CREATED_AT</span><span class="w">                  </span><span class="n">TIMESTAMP_TZ</span><span class="p">(</span><span class="mi">9</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="k">CURRENT_TIMESTAMP</span><span class="p">(),</span>
+<span class="w">    </span><span class="n">CREATED_BY</span><span class="w">                  </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">200</span><span class="p">),</span>
+<span class="w">    </span><span class="n">UPDATED_AT</span><span class="w">                  </span><span class="n">TIMESTAMP_TZ</span><span class="p">(</span><span class="mi">9</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="k">CURRENT_TIMESTAMP</span><span class="p">(),</span>
+<span class="w">    </span><span class="n">UPDATED_BY</span><span class="w">                  </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">200</span><span class="p">),</span>
+<span class="w">    </span><span class="n">ITEM_TEXT</span><span class="w">                   </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">16777216</span><span class="p">),</span>
+<span class="w">    </span><span class="n">ITEM_DATE</span><span class="w">                   </span><span class="nb">DATE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">UNIT_OF_MEASURE_ID</span><span class="w">          </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">32</span><span class="p">),</span>
+<span class="w">    </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">PK_PARTY_ITEM</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">PARTY_ITEM_ID</span><span class="p">),</span>
+<span class="w">    </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">FK_PI_PARTY</span><span class="w"> </span><span class="k">FOREIGN</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">PARTY_ID</span><span class="p">)</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">PARTY</span><span class="p">(</span><span class="n">PARTY_ID</span><span class="p">),</span>
+<span class="w">    </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">FK_PI_UOM</span><span class="w"> </span><span class="k">FOREIGN</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">UNIT_OF_MEASURE_ID</span><span class="p">)</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">UNIT_OF_MEASURE</span><span class="p">(</span><span class="n">UNIT_OF_MEASURE_ID</span><span class="p">)</span>
+<span class="p">)</span><span class="w"> </span><span class="k">COMMENT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'D-6: a value measured about a party, with its unit, typed by its classification, as the age in years (WE-2380)'</span><span class="p">;</span>
 
--- WE-2380 design D-6, D-7
-CREATE TABLE PARTY_ITEM_CLASSIFICATION (
-    PARTY_ITEM_CLASSIFICATION_ID    VARCHAR(32)     NOT NULL,
-    PARTY_ITEM_ID                   VARCHAR(32)     NOT NULL,
-    CATEGORY_ID                     VARCHAR(32)     NOT NULL,
-    FROM_DATE                       DATE,
-    THRU_DATE                       DATE,
-    PARTY_ITEM_CLASSIFICATION_HDIFF VARCHAR(32)     NOT NULL,
-    CREATED_AT                      TIMESTAMP_TZ(9) NOT NULL DEFAULT CURRENT_TIMESTAMP(),
-    CREATED_BY                      VARCHAR(200),
-    UPDATED_AT                      TIMESTAMP_TZ(9) NOT NULL DEFAULT CURRENT_TIMESTAMP(),
-    UPDATED_BY                      VARCHAR(200),
-    CONSTRAINT PK_PIC PRIMARY KEY (PARTY_ITEM_CLASSIFICATION_ID),
-    CONSTRAINT FK_PIC_PI FOREIGN KEY (PARTY_ITEM_ID) REFERENCES PARTY_ITEM(PARTY_ITEM_ID),
-    CONSTRAINT FK_PIC_CAT FOREIGN KEY (CATEGORY_ID) REFERENCES CATEGORY(CATEGORY_ID)
-) COMMENT = 'D-6, D-7: a category of a party item, its type, as Age, or its event, as Enrollment (WE-2380)';</code></pre></li>
+<span class="c1">-- WE-2380 design D-6, D-7</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">PARTY_ITEM_CLASSIFICATION</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">PARTY_ITEM_CLASSIFICATION_ID</span><span class="w">    </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">32</span><span class="p">)</span><span class="w">     </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">PARTY_ITEM_ID</span><span class="w">                   </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">32</span><span class="p">)</span><span class="w">     </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">CATEGORY_ID</span><span class="w">                     </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">32</span><span class="p">)</span><span class="w">     </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">FROM_DATE</span><span class="w">                       </span><span class="nb">DATE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">THRU_DATE</span><span class="w">                       </span><span class="nb">DATE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">PARTY_ITEM_CLASSIFICATION_HDIFF</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">32</span><span class="p">)</span><span class="w">     </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">CREATED_AT</span><span class="w">                      </span><span class="n">TIMESTAMP_TZ</span><span class="p">(</span><span class="mi">9</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="k">CURRENT_TIMESTAMP</span><span class="p">(),</span>
+<span class="w">    </span><span class="n">CREATED_BY</span><span class="w">                      </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">200</span><span class="p">),</span>
+<span class="w">    </span><span class="n">UPDATED_AT</span><span class="w">                      </span><span class="n">TIMESTAMP_TZ</span><span class="p">(</span><span class="mi">9</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="k">CURRENT_TIMESTAMP</span><span class="p">(),</span>
+<span class="w">    </span><span class="n">UPDATED_BY</span><span class="w">                      </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">200</span><span class="p">),</span>
+<span class="w">    </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">PK_PIC</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">PARTY_ITEM_CLASSIFICATION_ID</span><span class="p">),</span>
+<span class="w">    </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">FK_PIC_PI</span><span class="w"> </span><span class="k">FOREIGN</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">PARTY_ITEM_ID</span><span class="p">)</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">PARTY_ITEM</span><span class="p">(</span><span class="n">PARTY_ITEM_ID</span><span class="p">),</span>
+<span class="w">    </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">FK_PIC_CAT</span><span class="w"> </span><span class="k">FOREIGN</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">CATEGORY_ID</span><span class="p">)</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">CATEGORY</span><span class="p">(</span><span class="n">CATEGORY_ID</span><span class="p">)</span>
+<span class="p">)</span><span class="w"> </span><span class="k">COMMENT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'D-6, D-7: a category of a party item, its type, as Age, or its event, as Enrollment (WE-2380)'</span><span class="p">;</span>
+</code></pre></div></li>
 <li>The runbook, run once per environment that holds v1.0.2:
-<pre class="highlight"><code class="language-sh">#!/bin/sh
-# WE-2380 (implementation guide k138ki997, Step 1): the v1.0.2 to v1.0.3 delta into a database that holds v1.0.2, as
-# the target's own role, after setup/runbooks/we-2348/02_target_ddl_delta.sh. The consolidated DDL is not run here: it
-# opens each table with CREATE OR REPLACE and would empty the tables already loaded.
-# Usage, dev: APPROVED_WRITE=1 ENVIRONMENTS_FILE=environments.yml SNOWFLAKE_CONNECTION=agentic_dev run_in.sh dev_claude_ws setup/runbooks/we-2380/02_target_ddl_delta.sh
-# Usage, qa:  APPROVED_WRITE=1 ENVIRONMENTS_FILE=environments.yml run_in.sh qa setup/runbooks/we-2380/02_target_ddl_delta.sh
-set -e
-DB="${1:-${SNOWFLAKE_DB:-DEV__CLINICAL_UDM__CLAUDE_WS}}"
-ROLE="${DBT_ROLE:-CLAUDE_WS_ROLE}"
-DIR="$(cd "$(dirname "$0")/../../infrastructure" &amp;&amp; pwd)"
-{ printf 'USE ROLE %s;\nUSE DATABASE %s;\nUSE SCHEMA INTEGRATION;\n' "$ROLE" "$DB"; cat "$DIR/delta_20261209_v1.0.2_to_v1.0.3.sql"; } | "$HOME/snowq.sh"</code></pre></li>
+<div class="highlight"><pre><span></span><code><span class="ch">#!/bin/sh</span>
+<span class="c1"># WE-2380 (implementation guide k138ki997, Step 1): the v1.0.2 to v1.0.3 delta into a database that holds v1.0.2, as</span>
+<span class="c1"># the target's own role, after setup/runbooks/we-2348/02_target_ddl_delta.sh. The consolidated DDL is not run here: it</span>
+<span class="c1"># opens each table with CREATE OR REPLACE and would empty the tables already loaded.</span>
+<span class="c1"># Usage, dev: APPROVED_WRITE=1 ENVIRONMENTS_FILE=environments.yml SNOWFLAKE_CONNECTION=agentic_dev run_in.sh dev_claude_ws setup/runbooks/we-2380/02_target_ddl_delta.sh</span>
+<span class="c1"># Usage, qa:  APPROVED_WRITE=1 ENVIRONMENTS_FILE=environments.yml run_in.sh qa setup/runbooks/we-2380/02_target_ddl_delta.sh</span>
+<span class="nb">set</span><span class="w"> </span>-e
+<span class="nv">DB</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">1</span><span class="k">:-</span><span class="si">${</span><span class="nv">SNOWFLAKE_DB</span><span class="k">:-</span><span class="nv">DEV__CLINICAL_UDM__CLAUDE_WS</span><span class="si">}}</span><span class="s2">"</span>
+<span class="nv">ROLE</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">DBT_ROLE</span><span class="k">:-</span><span class="nv">CLAUDE_WS_ROLE</span><span class="si">}</span><span class="s2">"</span>
+<span class="nv">DIR</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>dirname<span class="w"> </span><span class="s2">"</span><span class="nv">$0</span><span class="s2">"</span><span class="k">)</span><span class="s2">/../../infrastructure"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">pwd</span><span class="k">)</span><span class="s2">"</span>
+<span class="o">{</span><span class="w"> </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'USE ROLE %s;\nUSE DATABASE %s;\nUSE SCHEMA INTEGRATION;\n'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$ROLE</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$DB</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span>cat<span class="w"> </span><span class="s2">"</span><span class="nv">$DIR</span><span class="s2">/delta_20261209_v1.0.2_to_v1.0.3.sql"</span><span class="p">;</span><span class="w"> </span><span class="o">}</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/snowq.sh"</span>
+</code></pre></div></li>
 <li>Expected movement: three empty tables; no existing count moves (B-1).</li>
 </ul>
 <h3>Step 2. The declared sources and their tests</h3>
 <ul>
 <li>File: models/integration/_sources_integration.yml. The three tables join the integration source with L1-A's keys and foreign keys and L2-A's range; CATEGORY's CATEGORY_CODE gains L1-B's four accepted-value lists. Exemplar: the same file's HEALTHCARE_DELIVERY_OUTCOME_ITEM_CLASSIFICATION and av_category_category_code_finding_classification. Test plan 3.2.
-<pre class="highlight"><code class="language-yaml">      - name: PARTY_ITEM
-        columns:
-          - name: PARTY_ITEM_ID
-            tests:
-              - unique:
-                  name: uq_party_item_party_item_id
-                  config:
-                    severity: warn
-              - not_null:
-                  name: nn_party_item_party_item_id
-                  config:
-                    severity: warn
-          - name: PARTY_ID
-            tests:
-              - not_null:
-                  name: nn_party_item_party_id
-                  config:
-                    severity: warn
-              - relationships:
-                  name: rel_party_item_party_id
-                  config:
-                    severity: warn
-                  arguments:
-                    to: source('integration', 'PARTY')
-                    field: PARTY_ID
-          - name: UNIT_OF_MEASURE_ID
-            tests:
-              - relationships:
-                  name: rel_party_item_unit_of_measure_id
-                  config:
-                    severity: warn
-                  arguments:
-                    to: source('integration', 'UNIT_OF_MEASURE')
-                    field: UNIT_OF_MEASURE_ID
-          - name: ITEM_VALUE
-            tests:
-              - dbt_expectations.expect_column_values_to_be_between:
-                  name: exp_party_item_age_4_to_74
-                  config:
-                    severity: warn
-                  arguments:
-                    min_value: 4
-                    max_value: 74
-                    row_condition: "PARTY_ITEM_ID in (select c.PARTY_ITEM_ID from {{ source('integration', 'PARTY_ITEM_CLASSIFICATION') }} c join {{ source('integration', 'CATEGORY') }} k on k.CATEGORY_ID = c.CATEGORY_ID where k.CATEGORY_CODE = 'AGE' and k.CATEGORY_TYPE_ID = md5('PARTY_ITEM_TYPE'))"
-                  # WE-2380 test plan L2-A: P-5: the age between 4 and 74 (profile, read 2026-12-09 08:04Z)
-      - name: PARTY_ITEM_CLASSIFICATION</code></pre></li>
+<div class="highlight"><pre><span></span><code><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PARTY_ITEM</span>
+<span class="w">        </span><span class="nt">columns</span><span class="p">:</span>
+<span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PARTY_ITEM_ID</span>
+<span class="w">            </span><span class="nt">tests</span><span class="p">:</span>
+<span class="w">              </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">unique</span><span class="p">:</span>
+<span class="w">                  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">uq_party_item_party_item_id</span>
+<span class="w">                  </span><span class="nt">config</span><span class="p">:</span>
+<span class="w">                    </span><span class="nt">severity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">warn</span>
+<span class="w">              </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">not_null</span><span class="p">:</span>
+<span class="w">                  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nn_party_item_party_item_id</span>
+<span class="w">                  </span><span class="nt">config</span><span class="p">:</span>
+<span class="w">                    </span><span class="nt">severity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">warn</span>
+<span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PARTY_ID</span>
+<span class="w">            </span><span class="nt">tests</span><span class="p">:</span>
+<span class="w">              </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">not_null</span><span class="p">:</span>
+<span class="w">                  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nn_party_item_party_id</span>
+<span class="w">                  </span><span class="nt">config</span><span class="p">:</span>
+<span class="w">                    </span><span class="nt">severity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">warn</span>
+<span class="w">              </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">relationships</span><span class="p">:</span>
+<span class="w">                  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rel_party_item_party_id</span>
+<span class="w">                  </span><span class="nt">config</span><span class="p">:</span>
+<span class="w">                    </span><span class="nt">severity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">warn</span>
+<span class="w">                  </span><span class="nt">arguments</span><span class="p">:</span>
+<span class="w">                    </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">source('integration', 'PARTY')</span>
+<span class="w">                    </span><span class="nt">field</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PARTY_ID</span>
+<span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">UNIT_OF_MEASURE_ID</span>
+<span class="w">            </span><span class="nt">tests</span><span class="p">:</span>
+<span class="w">              </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">relationships</span><span class="p">:</span>
+<span class="w">                  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rel_party_item_unit_of_measure_id</span>
+<span class="w">                  </span><span class="nt">config</span><span class="p">:</span>
+<span class="w">                    </span><span class="nt">severity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">warn</span>
+<span class="w">                  </span><span class="nt">arguments</span><span class="p">:</span>
+<span class="w">                    </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">source('integration', 'UNIT_OF_MEASURE')</span>
+<span class="w">                    </span><span class="nt">field</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">UNIT_OF_MEASURE_ID</span>
+<span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ITEM_VALUE</span>
+<span class="w">            </span><span class="nt">tests</span><span class="p">:</span>
+<span class="w">              </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">dbt_expectations.expect_column_values_to_be_between</span><span class="p">:</span>
+<span class="w">                  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">exp_party_item_age_4_to_74</span>
+<span class="w">                  </span><span class="nt">config</span><span class="p">:</span>
+<span class="w">                    </span><span class="nt">severity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">warn</span>
+<span class="w">                  </span><span class="nt">arguments</span><span class="p">:</span>
+<span class="w">                    </span><span class="nt">min_value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4</span>
+<span class="w">                    </span><span class="nt">max_value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">74</span>
+<span class="w">                    </span><span class="nt">row_condition</span><span class="p">:</span><span class="w"> </span><span class="s">"PARTY_ITEM_ID</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">(select</span><span class="nv"> </span><span class="s">c.PARTY_ITEM_ID</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">{{</span><span class="nv"> </span><span class="s">source('integration',</span><span class="nv"> </span><span class="s">'PARTY_ITEM_CLASSIFICATION')</span><span class="nv"> </span><span class="s">}}</span><span class="nv"> </span><span class="s">c</span><span class="nv"> </span><span class="s">join</span><span class="nv"> </span><span class="s">{{</span><span class="nv"> </span><span class="s">source('integration',</span><span class="nv"> </span><span class="s">'CATEGORY')</span><span class="nv"> </span><span class="s">}}</span><span class="nv"> </span><span class="s">k</span><span class="nv"> </span><span class="s">on</span><span class="nv"> </span><span class="s">k.CATEGORY_ID</span><span class="nv"> </span><span class="s">=</span><span class="nv"> </span><span class="s">c.CATEGORY_ID</span><span class="nv"> </span><span class="s">where</span><span class="nv"> </span><span class="s">k.CATEGORY_CODE</span><span class="nv"> </span><span class="s">=</span><span class="nv"> </span><span class="s">'AGE'</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">k.CATEGORY_TYPE_ID</span><span class="nv"> </span><span class="s">=</span><span class="nv"> </span><span class="s">md5('PARTY_ITEM_TYPE'))"</span>
+<span class="w">                  </span><span class="c1"># WE-2380 test plan L2-A: P-5: the age between 4 and 74 (profile, read 2026-12-09 08:04Z)</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PARTY_ITEM_CLASSIFICATION</span>
+</code></pre></div></li>
 </ul>
 <h3>Step 3. The seeds and the code lists</h3>
 <ul>
 <li>Files: seeds/seed_category_type.csv (4 rows), seeds/seed_category.csv (26 rows), seeds/seed_unit_of_measure.csv (YR, Years), seeds/seed_immport_vocabulary.csv (37 rows: GENDER 8, RACE 9, ETHNICITY 4, RACE_SPECIFY 7, AGE_EVENT 8, AGE_EVENT_SPECIFY 1), macros/pipeline/normalize_immport_vocabulary.sql (the one-to-one lists). Pattern: the code-list gate (k14ki41) and the include list (k14ki33). Design 6.3, D-1 to D-7. Exemplar: WE-2348's lists in the same files.</li>
 <li>RACE_SPECIFY maps one text to several races, so it is read from the seed by its integrator, not through the macro (G-2):
-<pre class="highlight"><code class="language-csv">RACE_SPECIFY,white and american indian or alaska native,WHITE,INCLUDED,"WE-2380 D-4, P-9: the text names two races",White,
+<div class="highlight"><pre><span></span><code>RACE_SPECIFY,white and american indian or alaska native,WHITE,INCLUDED,"WE-2380 D-4, P-9: the text names two races",White,
 RACE_SPECIFY,white and american indian or alaska native,AMERICAN_INDIAN_OR_ALASKA_NATIVE,INCLUDED,"WE-2380 D-4, P-9: the text names two races",American Indian or Alaska Native,
 RACE_SPECIFY,white and pacific islander,WHITE,INCLUDED,"WE-2380 D-4, P-9: the text names two races",White,
 RACE_SPECIFY,white and pacific islander,NATIVE_HAWAIIAN_OR_PACIFIC_ISLANDER,INCLUDED,"WE-2380 D-4, P-9: the text names two races",Native Hawaiian or Pacific Islander,
 RACE_SPECIFY,mixed,MULTIRACIAL,INCLUDED,"WE-2380 D-5, P-9: several races, none named",Multiracial,
 RACE_SPECIFY,mixed race,MULTIRACIAL,INCLUDED,"WE-2380 D-5, P-9: several races, none named",Multiracial,
-RACE_SPECIFY,multi,MULTIRACIAL,INCLUDED,"WE-2380 D-5, P-9: several races, none named",Multiracial,</code></pre></li>
+RACE_SPECIFY,multi,MULTIRACIAL,INCLUDED,"WE-2380 D-5, P-9: several races, none named",Multiracial,
+</code></pre></div></li>
 <li>The macro's new lists:
-<pre class="highlight"><code class="language-sql">        'ANTIBODY_LEVEL_QUALIFIER': {'-0.01': 'BELOW_DETECTION'},
-        'ANTIBODY_RANGE_FLAG': {'1': 'ABOVE_RANGE'},
-        'GENDER': {'Female': 'FEMALE', 'Male': 'MALE', 'Not Specified': 'NOT_SPECIFIED', 'Other': 'OTHER',
-                   'Unknown': 'UNKNOWN', 'Transgender': 'TRANSGENDER', 'Intersex': 'INTERSEX',
-                   'Prefer Not to Answer': 'PREFER_NOT_TO_ANSWER'},
-        'RACE': {'American Indian or Alaska Native': 'AMERICAN_INDIAN_OR_ALASKA_NATIVE', 'Asian': 'ASIAN',
-                 'Black or African American': 'BLACK_OR_AFRICAN_AMERICAN',
-                 'Native Hawaiian or Other Pacific Islander': 'NATIVE_HAWAIIAN_OR_PACIFIC_ISLANDER', 'White': 'WHITE',
-                 'Multiracial': 'MULTIRACIAL'},
-        'ETHNICITY': {'Hispanic or Latino': 'HISPANIC_OR_LATINO'},
-        'AGE_EVENT': {'Age at Study Day 0': 'STUDY_DAY_0', 'Age at enrollment': 'ENROLLMENT', 'Age at infection': 'INFECTION',
-                      'Age at initial treatment': 'INITIAL_TREATMENT',
-                      'Age at initial vaccine administration': 'INITIAL_VACCINE_ADMINISTRATION',
-                      'Not Specified': 'NOT_SPECIFIED', 'Other': 'OTHER', 'Postmenstrual age': 'POSTMENSTRUAL'},
-        'AGE_EVENT_SPECIFY': {'Age at screening': 'SCREENING'}</code></pre></li>
+<div class="highlight"><pre><span></span><code><span class="w">        </span><span class="s1">'ANTIBODY_LEVEL_QUALIFIER'</span><span class="p">:</span><span class="w"> </span><span class="err">{</span><span class="s1">'-0.01'</span><span class="p">:</span><span class="w"> </span><span class="s1">'BELOW_DETECTION'</span><span class="err">}</span><span class="p">,</span>
+<span class="w">        </span><span class="s1">'ANTIBODY_RANGE_FLAG'</span><span class="p">:</span><span class="w"> </span><span class="err">{</span><span class="s1">'1'</span><span class="p">:</span><span class="w"> </span><span class="s1">'ABOVE_RANGE'</span><span class="err">}</span><span class="p">,</span>
+<span class="w">        </span><span class="s1">'GENDER'</span><span class="p">:</span><span class="w"> </span><span class="err">{</span><span class="s1">'Female'</span><span class="p">:</span><span class="w"> </span><span class="s1">'FEMALE'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Male'</span><span class="p">:</span><span class="w"> </span><span class="s1">'MALE'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Not Specified'</span><span class="p">:</span><span class="w"> </span><span class="s1">'NOT_SPECIFIED'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Other'</span><span class="p">:</span><span class="w"> </span><span class="s1">'OTHER'</span><span class="p">,</span>
+<span class="w">                   </span><span class="s1">'Unknown'</span><span class="p">:</span><span class="w"> </span><span class="s1">'UNKNOWN'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Transgender'</span><span class="p">:</span><span class="w"> </span><span class="s1">'TRANSGENDER'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Intersex'</span><span class="p">:</span><span class="w"> </span><span class="s1">'INTERSEX'</span><span class="p">,</span>
+<span class="w">                   </span><span class="s1">'Prefer Not to Answer'</span><span class="p">:</span><span class="w"> </span><span class="s1">'PREFER_NOT_TO_ANSWER'</span><span class="err">}</span><span class="p">,</span>
+<span class="w">        </span><span class="s1">'RACE'</span><span class="p">:</span><span class="w"> </span><span class="err">{</span><span class="s1">'American Indian or Alaska Native'</span><span class="p">:</span><span class="w"> </span><span class="s1">'AMERICAN_INDIAN_OR_ALASKA_NATIVE'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Asian'</span><span class="p">:</span><span class="w"> </span><span class="s1">'ASIAN'</span><span class="p">,</span>
+<span class="w">                 </span><span class="s1">'Black or African American'</span><span class="p">:</span><span class="w"> </span><span class="s1">'BLACK_OR_AFRICAN_AMERICAN'</span><span class="p">,</span>
+<span class="w">                 </span><span class="s1">'Native Hawaiian or Other Pacific Islander'</span><span class="p">:</span><span class="w"> </span><span class="s1">'NATIVE_HAWAIIAN_OR_PACIFIC_ISLANDER'</span><span class="p">,</span><span class="w"> </span><span class="s1">'White'</span><span class="p">:</span><span class="w"> </span><span class="s1">'WHITE'</span><span class="p">,</span>
+<span class="w">                 </span><span class="s1">'Multiracial'</span><span class="p">:</span><span class="w"> </span><span class="s1">'MULTIRACIAL'</span><span class="err">}</span><span class="p">,</span>
+<span class="w">        </span><span class="s1">'ETHNICITY'</span><span class="p">:</span><span class="w"> </span><span class="err">{</span><span class="s1">'Hispanic or Latino'</span><span class="p">:</span><span class="w"> </span><span class="s1">'HISPANIC_OR_LATINO'</span><span class="err">}</span><span class="p">,</span>
+<span class="w">        </span><span class="s1">'AGE_EVENT'</span><span class="p">:</span><span class="w"> </span><span class="err">{</span><span class="s1">'Age at Study Day 0'</span><span class="p">:</span><span class="w"> </span><span class="s1">'STUDY_DAY_0'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Age at enrollment'</span><span class="p">:</span><span class="w"> </span><span class="s1">'ENROLLMENT'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Age at infection'</span><span class="p">:</span><span class="w"> </span><span class="s1">'INFECTION'</span><span class="p">,</span>
+<span class="w">                      </span><span class="s1">'Age at initial treatment'</span><span class="p">:</span><span class="w"> </span><span class="s1">'INITIAL_TREATMENT'</span><span class="p">,</span>
+<span class="w">                      </span><span class="s1">'Age at initial vaccine administration'</span><span class="p">:</span><span class="w"> </span><span class="s1">'INITIAL_VACCINE_ADMINISTRATION'</span><span class="p">,</span>
+<span class="w">                      </span><span class="s1">'Not Specified'</span><span class="p">:</span><span class="w"> </span><span class="s1">'NOT_SPECIFIED'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Other'</span><span class="p">:</span><span class="w"> </span><span class="s1">'OTHER'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Postmenstrual age'</span><span class="p">:</span><span class="w"> </span><span class="s1">'POSTMENSTRUAL'</span><span class="err">}</span><span class="p">,</span>
+<span class="w">        </span><span class="s1">'AGE_EVENT_SPECIFY'</span><span class="p">:</span><span class="w"> </span><span class="err">{</span><span class="s1">'Age at screening'</span><span class="p">:</span><span class="w"> </span><span class="s1">'SCREENING'</span><span class="err">}</span>
+</code></pre></div></li>
 <li>Expected movement: CATEGORY 23 to 49, CATEGORY_TYPE 7 to 11, UNIT_OF_MEASURE 7 to 8.</li>
 </ul>
 <h3>Step 4. Source staging: the person's columns</h3>
 <ul>
 <li>Files: models/staging/immport/stg_harbor__immport_subject_dr58.sql and _dr69 (gender, race, race_specify, ethnicity), stg_harbor__immport_arm_2_subject_dr58.sql and _dr69 (min_subject_age_in_years, age_event, age_event_specify). Pattern: Source Staging (k14ki37). Design 6.3. Each column joins the history's diff, so a changed value lands as a new version; the histories take the columns by on_schema_change append_new_columns (dbt_project.yml).
-<pre class="highlight"><code class="language-sql">-- ImmPort's subjects, release DR58: one person and one clinical trial subject role per accession (design D-10).
--- WE-2380 (design D-1 to D-5; guide k138ki997, Step 4): the person's gender, race, race text and ethnicity, for their classifications.
-{{ config(materialized="ephemeral") }}
+<div class="highlight"><pre><span></span><code><span class="c1">-- ImmPort's subjects, release DR58: one person and one clinical trial subject role per accession (design D-10).</span>
+<span class="c1">-- WE-2380 (design D-1 to D-5; guide k138ki997, Step 4): the person's gender, race, race text and ethnicity, for their classifications.</span>
+<span class="err">{{</span><span class="w"> </span><span class="n">config</span><span class="p">(</span><span class="n">materialized</span><span class="o">=</span><span class="ss">"ephemeral"</span><span class="p">)</span><span class="w"> </span><span class="err">}}</span>
 
-with source as (select * from {{ source("immport", "SUBJECT_DR58") }})
+<span class="k">with</span><span class="w"> </span><span class="k">source</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="p">(</span><span class="k">select</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="err">{{</span><span class="w"> </span><span class="k">source</span><span class="p">(</span><span class="ss">"immport"</span><span class="p">,</span><span class="w"> </span><span class="ss">"SUBJECT_DR58"</span><span class="p">)</span><span class="w"> </span><span class="err">}}</span><span class="p">)</span>
 
-select
-    {{ dbt_utils.generate_surrogate_key(["subject_accession"]) }} as subject_hkey,
-    {{ dbt_utils.generate_surrogate_key(["subject_accession", "gender", "race", "race_specify", "ethnicity"]) }} as subject_hdiff,
-    subject_accession,
-    gender,
-    race,
-    race_specify,
-    ethnicity,
-    {{ get_business_key_source("subject_accession", "IMMPORT", "|", "SUBJECT") }} as party_code,
-    '{{ run_started_at }}'::timestamp as load_ts_utc
-from source</code></pre></li>
+<span class="k">select</span>
+<span class="w">    </span><span class="err">{{</span><span class="w"> </span><span class="n">dbt_utils</span><span class="p">.</span><span class="n">generate_surrogate_key</span><span class="p">([</span><span class="ss">"subject_accession"</span><span class="p">])</span><span class="w"> </span><span class="err">}}</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">subject_hkey</span><span class="p">,</span>
+<span class="w">    </span><span class="err">{{</span><span class="w"> </span><span class="n">dbt_utils</span><span class="p">.</span><span class="n">generate_surrogate_key</span><span class="p">([</span><span class="ss">"subject_accession"</span><span class="p">,</span><span class="w"> </span><span class="ss">"gender"</span><span class="p">,</span><span class="w"> </span><span class="ss">"race"</span><span class="p">,</span><span class="w"> </span><span class="ss">"race_specify"</span><span class="p">,</span><span class="w"> </span><span class="ss">"ethnicity"</span><span class="p">])</span><span class="w"> </span><span class="err">}}</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">subject_hdiff</span><span class="p">,</span>
+<span class="w">    </span><span class="n">subject_accession</span><span class="p">,</span>
+<span class="w">    </span><span class="n">gender</span><span class="p">,</span>
+<span class="w">    </span><span class="n">race</span><span class="p">,</span>
+<span class="w">    </span><span class="n">race_specify</span><span class="p">,</span>
+<span class="w">    </span><span class="n">ethnicity</span><span class="p">,</span>
+<span class="w">    </span><span class="err">{{</span><span class="w"> </span><span class="n">get_business_key_source</span><span class="p">(</span><span class="ss">"subject_accession"</span><span class="p">,</span><span class="w"> </span><span class="ss">"IMMPORT"</span><span class="p">,</span><span class="w"> </span><span class="ss">"|"</span><span class="p">,</span><span class="w"> </span><span class="ss">"SUBJECT"</span><span class="p">)</span><span class="w"> </span><span class="err">}}</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">party_code</span><span class="p">,</span>
+<span class="w">    </span><span class="s1">'{{ run_started_at }}'</span><span class="p">::</span><span class="k">timestamp</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">load_ts_utc</span>
+<span class="k">from</span><span class="w"> </span><span class="k">source</span>
+</code></pre></div></li>
 <li>Expected movement: HIST_IMMPORT_SUBJECT_DR58 52 to 104, _DR69 86 to 172, HIST_IMMPORT_ARM_2_SUBJECT_DR58 52 to 104, _DR69 86 to 172: each subject's row lands once more with its new diff; the current rows stay one per subject.</li>
 </ul>
 <h3>Step 5. The retraction scopes</h3>
 <ul>
 <li>File: macros/pipeline/immport_retraction_scope.sql, three new scopes. Pattern: the integrator conventions' retraction scope (k121ki867; k14ki893 convention 3). G-3: kept in immport_retraction_scope, since these are the subject tables' own scopes.
-<pre class="highlight"><code class="language-sql">{#- WE-2380 (design D-1 to D-8; guide k138ki997, Step 5): the person's classifications and age, owned per release by
-    the subjects of its subject table and its arm assignment table. -#}
-{%- elif kind == 'subject_classification' -%}
-tgt.PARTY_ID in (select {{ _k(["party_code"]) }} from &lt;&lt;ref:hist_immport_subject_{{ R }}&gt;&gt;)
-{%- elif kind == 'subject_age_item' -%}
-tgt.PARTY_ID in (select {{ _k(["party_code"]) }} from &lt;&lt;ref:hist_immport_arm_2_subject_{{ R }}&gt;&gt;)
-{%- elif kind == 'subject_age_item_classification' -%}
-tgt.PARTY_ITEM_ID in (select {{ _k(["s.party_code", "t.category_code", "e.category_code"]) }} from (select distinct party_code from &lt;&lt;ref:hist_immport_arm_2_subject_{{ R }}&gt;&gt;) s cross join (select category_code from &lt;&lt;source:reference.seed_category&gt;&gt; where category_type_code = 'PARTY_ITEM_TYPE' and category_code = 'AGE') t cross join (select category_code from &lt;&lt;source:reference.seed_category&gt;&gt; where category_type_code = 'AGE_EVENT') e)
-{%- elif kind == 'center_party' -%}</code></pre></li>
+<div class="highlight"><pre><span></span><code><span class="err">{</span><span class="o">#-</span><span class="w"> </span><span class="n">WE</span><span class="o">-</span><span class="mi">2380</span><span class="w"> </span><span class="p">(</span><span class="n">design</span><span class="w"> </span><span class="n">D</span><span class="o">-</span><span class="mi">1</span><span class="w"> </span><span class="k">to</span><span class="w"> </span><span class="n">D</span><span class="o">-</span><span class="mi">8</span><span class="p">;</span><span class="w"> </span><span class="n">guide</span><span class="w"> </span><span class="n">k138ki997</span><span class="p">,</span><span class="w"> </span><span class="n">Step</span><span class="w"> </span><span class="mi">5</span><span class="p">):</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">person</span><span class="s1">'s classifications and age, owned per release by</span>
+<span class="s1">    the subjects of its subject table and its arm assignment table. -#}</span>
+<span class="s1">{%- elif kind == '</span><span class="n">subject_classification</span><span class="s1">' -%}</span>
+<span class="s1">tgt.PARTY_ID in (select {{ _k(["party_code"]) }} from &lt;&lt;ref:hist_immport_subject_{{ R }}&gt;&gt;)</span>
+<span class="s1">{%- elif kind == '</span><span class="n">subject_age_item</span><span class="s1">' -%}</span>
+<span class="s1">tgt.PARTY_ID in (select {{ _k(["party_code"]) }} from &lt;&lt;ref:hist_immport_arm_2_subject_{{ R }}&gt;&gt;)</span>
+<span class="s1">{%- elif kind == '</span><span class="n">subject_age_item_classification</span><span class="s1">' -%}</span>
+<span class="s1">tgt.PARTY_ITEM_ID in (select {{ _k(["s.party_code", "t.category_code", "e.category_code"]) }} from (select distinct party_code from &lt;&lt;ref:hist_immport_arm_2_subject_{{ R }}&gt;&gt;) s cross join (select category_code from &lt;&lt;source:reference.seed_category&gt;&gt; where category_type_code = '</span><span class="n">PARTY_ITEM_TYPE</span><span class="s1">' and category_code = '</span><span class="n">AGE</span><span class="s1">') t cross join (select category_code from &lt;&lt;source:reference.seed_category&gt;&gt; where category_type_code = '</span><span class="n">AGE_EVENT</span><span class="s1">') e)</span>
+<span class="s1">{%- elif kind == '</span><span class="n">center_party</span><span class="err">'</span><span class="w"> </span><span class="o">-%</span><span class="err">}</span>
+</code></pre></div></li>
 </ul>
 <h3>Step 6. The person's classifications, one integrator per release</h3>
 <ul>
 <li>Files: models/integration/immport/integrator_immport_subject_dr58_party_classification.sql and _dr69. Pattern: the reference architecture's integrator_hubspot_contact_party_classification, with its FK guard. D-1 to D-5, D-8, D-9. Unit tests PC-1 to PC-12.
-<pre class="highlight"><code class="language-sql">-- The person's classifications, release DR58: gender, and each race and ethnicity reported (WE-2380 design D-1 to D-5,
--- D-8, D-9; implementation guide k138ki997, Step 6). After the reference architecture's
--- models/integration/hubspot/integrator_hubspot_contact_party_classification.sql: one row per party and category, the
--- category guarded against the seeded list.
-{{
-    config(
-        materialized="merge_into",
-        meta={
-            "target_schema": "INTEGRATION",
-            "target_table": "PARTY_CLASSIFICATION",
-            "unique_key": "PARTY_CLASSIFICATION_ID",
-            "diff_key": "PARTY_CLASSIFICATION_HDIFF",
-            "ts_key": "UPDATED_AT",
-            "exclude_from_update": ["CREATED_AT", "CREATED_BY"],
-            "retraction_where": immport_retraction_scope("subject_classification", "dr58"),
-        },
-    )
-}}
--- Output grain, stated by the distinct below: one row per subject party, category type and category.
+<div class="highlight"><pre><span></span><code><span class="c1">-- The person's classifications, release DR58: gender, and each race and ethnicity reported (WE-2380 design D-1 to D-5,</span>
+<span class="c1">-- D-8, D-9; implementation guide k138ki997, Step 6). After the reference architecture's</span>
+<span class="c1">-- models/integration/hubspot/integrator_hubspot_contact_party_classification.sql: one row per party and category, the</span>
+<span class="c1">-- category guarded against the seeded list.</span>
+<span class="err">{{</span>
+<span class="w">    </span><span class="n">config</span><span class="p">(</span>
+<span class="w">        </span><span class="n">materialized</span><span class="o">=</span><span class="ss">"merge_into"</span><span class="p">,</span>
+<span class="w">        </span><span class="n">meta</span><span class="o">=</span><span class="err">{</span>
+<span class="w">            </span><span class="ss">"target_schema"</span><span class="p">:</span><span class="w"> </span><span class="ss">"INTEGRATION"</span><span class="p">,</span>
+<span class="w">            </span><span class="ss">"target_table"</span><span class="p">:</span><span class="w"> </span><span class="ss">"PARTY_CLASSIFICATION"</span><span class="p">,</span>
+<span class="w">            </span><span class="ss">"unique_key"</span><span class="p">:</span><span class="w"> </span><span class="ss">"PARTY_CLASSIFICATION_ID"</span><span class="p">,</span>
+<span class="w">            </span><span class="ss">"diff_key"</span><span class="p">:</span><span class="w"> </span><span class="ss">"PARTY_CLASSIFICATION_HDIFF"</span><span class="p">,</span>
+<span class="w">            </span><span class="ss">"ts_key"</span><span class="p">:</span><span class="w"> </span><span class="ss">"UPDATED_AT"</span><span class="p">,</span>
+<span class="w">            </span><span class="ss">"exclude_from_update"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="ss">"CREATED_AT"</span><span class="p">,</span><span class="w"> </span><span class="ss">"CREATED_BY"</span><span class="p">],</span>
+<span class="w">            </span><span class="ss">"retraction_where"</span><span class="p">:</span><span class="w"> </span><span class="n">immport_retraction_scope</span><span class="p">(</span><span class="ss">"subject_classification"</span><span class="p">,</span><span class="w"> </span><span class="ss">"dr58"</span><span class="p">),</span>
+<span class="w">        </span><span class="err">}</span><span class="p">,</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="err">}}</span>
+<span class="c1">-- Output grain, stated by the distinct below: one row per subject party, category type and category.</span>
 
--- The retraction scope reads this history (immport_retraction_scope):
--- depends_on: {{ ref('hist_immport_subject_dr58') }}
+<span class="c1">-- The retraction scope reads this history (immport_retraction_scope):</span>
+<span class="c1">-- depends_on: {{ ref('hist_immport_subject_dr58') }}</span>
 
-with subjects as (
-    {{ current_from_history(history_rel=ref("hist_immport_subject_dr58"), key_column="subject_hkey") }}
-),
-race_text as (
-    -- D-4, D-5: one text can name several races, so the seed is joined, not the one-to-one mapping macro.
-    select lower(trim(source_value)) as race_text, house_code
-    from {{ source("reference", "seed_immport_vocabulary") }}
-    where vocabulary = 'RACE_SPECIFY' and ruling = 'INCLUDED'
-),
-classified as (
-    select party_code, 'GENDER' as category_type_code, {{ normalize_immport_vocabulary('GENDER', 'gender') }} as category_code, load_ts_utc
-    from subjects
-    union all
-    select party_code, 'RACE_AND_ETHNICITY', {{ normalize_immport_vocabulary('RACE', 'race') }}, load_ts_utc
-    from subjects
-    union all
-    select s.party_code, 'RACE_AND_ETHNICITY', t.house_code, s.load_ts_utc
-    from subjects s
-    join race_text t on t.race_text = lower(trim(s.race_specify))
-    where s.race = 'Other'
-    union all
-    select party_code, 'RACE_AND_ETHNICITY', {{ normalize_immport_vocabulary('ETHNICITY', 'ethnicity') }}, load_ts_utc
-    from subjects
-),
-guarded as (
-    -- Only categories the seed holds (the reference's FK guard); an unmapped value has no code and no row, and layer 5 reports it.
-    select c.*
-    from classified c
-    join {{ ref("category_read") }} k
-        on k.category_id = {{ dbt_utils.generate_surrogate_key(["c.category_code", "c.category_type_code"]) }}
-)
-select distinct
-    {{ surrogate_id(["party_code", "category_code", "category_type_code"]) }} as party_classification_id,
-    {{ surrogate_id(["party_code"]) }} as party_id,
-    {{ dbt_utils.generate_surrogate_key(["category_code", "category_type_code"]) }} as category_id,
-    cast(null as date) as from_date,
-    cast(null as date) as thru_date,
-    {{ dbt_utils.generate_surrogate_key(["party_code", "category_code", "category_type_code"]) }} as party_classification_hdiff,
-    load_ts_utc as created_at,
-    'dbt' as created_by,
-    load_ts_utc as updated_at,
-    'dbt' as updated_by
-from guarded</code></pre></li>
+<span class="k">with</span><span class="w"> </span><span class="n">subjects</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="err">{{</span><span class="w"> </span><span class="n">current_from_history</span><span class="p">(</span><span class="n">history_rel</span><span class="o">=</span><span class="k">ref</span><span class="p">(</span><span class="ss">"hist_immport_subject_dr58"</span><span class="p">),</span><span class="w"> </span><span class="n">key_column</span><span class="o">=</span><span class="ss">"subject_hkey"</span><span class="p">)</span><span class="w"> </span><span class="err">}}</span>
+<span class="p">),</span>
+<span class="n">race_text</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="c1">-- D-4, D-5: one text can name several races, so the seed is joined, not the one-to-one mapping macro.</span>
+<span class="w">    </span><span class="k">select</span><span class="w"> </span><span class="k">lower</span><span class="p">(</span><span class="k">trim</span><span class="p">(</span><span class="n">source_value</span><span class="p">))</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">race_text</span><span class="p">,</span><span class="w"> </span><span class="n">house_code</span>
+<span class="w">    </span><span class="k">from</span><span class="w"> </span><span class="err">{{</span><span class="w"> </span><span class="k">source</span><span class="p">(</span><span class="ss">"reference"</span><span class="p">,</span><span class="w"> </span><span class="ss">"seed_immport_vocabulary"</span><span class="p">)</span><span class="w"> </span><span class="err">}}</span>
+<span class="w">    </span><span class="k">where</span><span class="w"> </span><span class="n">vocabulary</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'RACE_SPECIFY'</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="n">ruling</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'INCLUDED'</span>
+<span class="p">),</span>
+<span class="n">classified</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="k">select</span><span class="w"> </span><span class="n">party_code</span><span class="p">,</span><span class="w"> </span><span class="s1">'GENDER'</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">category_type_code</span><span class="p">,</span><span class="w"> </span><span class="err">{{</span><span class="w"> </span><span class="n">normalize_immport_vocabulary</span><span class="p">(</span><span class="s1">'GENDER'</span><span class="p">,</span><span class="w"> </span><span class="s1">'gender'</span><span class="p">)</span><span class="w"> </span><span class="err">}}</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">category_code</span><span class="p">,</span><span class="w"> </span><span class="n">load_ts_utc</span>
+<span class="w">    </span><span class="k">from</span><span class="w"> </span><span class="n">subjects</span>
+<span class="w">    </span><span class="k">union</span><span class="w"> </span><span class="k">all</span>
+<span class="w">    </span><span class="k">select</span><span class="w"> </span><span class="n">party_code</span><span class="p">,</span><span class="w"> </span><span class="s1">'RACE_AND_ETHNICITY'</span><span class="p">,</span><span class="w"> </span><span class="err">{{</span><span class="w"> </span><span class="n">normalize_immport_vocabulary</span><span class="p">(</span><span class="s1">'RACE'</span><span class="p">,</span><span class="w"> </span><span class="s1">'race'</span><span class="p">)</span><span class="w"> </span><span class="err">}}</span><span class="p">,</span><span class="w"> </span><span class="n">load_ts_utc</span>
+<span class="w">    </span><span class="k">from</span><span class="w"> </span><span class="n">subjects</span>
+<span class="w">    </span><span class="k">union</span><span class="w"> </span><span class="k">all</span>
+<span class="w">    </span><span class="k">select</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">party_code</span><span class="p">,</span><span class="w"> </span><span class="s1">'RACE_AND_ETHNICITY'</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">house_code</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">load_ts_utc</span>
+<span class="w">    </span><span class="k">from</span><span class="w"> </span><span class="n">subjects</span><span class="w"> </span><span class="n">s</span>
+<span class="w">    </span><span class="k">join</span><span class="w"> </span><span class="n">race_text</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="k">on</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">race_text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">lower</span><span class="p">(</span><span class="k">trim</span><span class="p">(</span><span class="n">s</span><span class="p">.</span><span class="n">race_specify</span><span class="p">))</span>
+<span class="w">    </span><span class="k">where</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">race</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Other'</span>
+<span class="w">    </span><span class="k">union</span><span class="w"> </span><span class="k">all</span>
+<span class="w">    </span><span class="k">select</span><span class="w"> </span><span class="n">party_code</span><span class="p">,</span><span class="w"> </span><span class="s1">'RACE_AND_ETHNICITY'</span><span class="p">,</span><span class="w"> </span><span class="err">{{</span><span class="w"> </span><span class="n">normalize_immport_vocabulary</span><span class="p">(</span><span class="s1">'ETHNICITY'</span><span class="p">,</span><span class="w"> </span><span class="s1">'ethnicity'</span><span class="p">)</span><span class="w"> </span><span class="err">}}</span><span class="p">,</span><span class="w"> </span><span class="n">load_ts_utc</span>
+<span class="w">    </span><span class="k">from</span><span class="w"> </span><span class="n">subjects</span>
+<span class="p">),</span>
+<span class="n">guarded</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="c1">-- Only categories the seed holds (the reference's FK guard); an unmapped value has no code and no row, and layer 5 reports it.</span>
+<span class="w">    </span><span class="k">select</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="o">*</span>
+<span class="w">    </span><span class="k">from</span><span class="w"> </span><span class="n">classified</span><span class="w"> </span><span class="k">c</span>
+<span class="w">    </span><span class="k">join</span><span class="w"> </span><span class="err">{{</span><span class="w"> </span><span class="k">ref</span><span class="p">(</span><span class="ss">"category_read"</span><span class="p">)</span><span class="w"> </span><span class="err">}}</span><span class="w"> </span><span class="n">k</span>
+<span class="w">        </span><span class="k">on</span><span class="w"> </span><span class="n">k</span><span class="p">.</span><span class="n">category_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">{{</span><span class="w"> </span><span class="n">dbt_utils</span><span class="p">.</span><span class="n">generate_surrogate_key</span><span class="p">([</span><span class="ss">"c.category_code"</span><span class="p">,</span><span class="w"> </span><span class="ss">"c.category_type_code"</span><span class="p">])</span><span class="w"> </span><span class="err">}}</span>
+<span class="p">)</span>
+<span class="k">select</span><span class="w"> </span><span class="k">distinct</span>
+<span class="w">    </span><span class="err">{{</span><span class="w"> </span><span class="n">surrogate_id</span><span class="p">([</span><span class="ss">"party_code"</span><span class="p">,</span><span class="w"> </span><span class="ss">"category_code"</span><span class="p">,</span><span class="w"> </span><span class="ss">"category_type_code"</span><span class="p">])</span><span class="w"> </span><span class="err">}}</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">party_classification_id</span><span class="p">,</span>
+<span class="w">    </span><span class="err">{{</span><span class="w"> </span><span class="n">surrogate_id</span><span class="p">([</span><span class="ss">"party_code"</span><span class="p">])</span><span class="w"> </span><span class="err">}}</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">party_id</span><span class="p">,</span>
+<span class="w">    </span><span class="err">{{</span><span class="w"> </span><span class="n">dbt_utils</span><span class="p">.</span><span class="n">generate_surrogate_key</span><span class="p">([</span><span class="ss">"category_code"</span><span class="p">,</span><span class="w"> </span><span class="ss">"category_type_code"</span><span class="p">])</span><span class="w"> </span><span class="err">}}</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">category_id</span><span class="p">,</span>
+<span class="w">    </span><span class="k">cast</span><span class="p">(</span><span class="k">null</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nb">date</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">from_date</span><span class="p">,</span>
+<span class="w">    </span><span class="k">cast</span><span class="p">(</span><span class="k">null</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nb">date</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">thru_date</span><span class="p">,</span>
+<span class="w">    </span><span class="err">{{</span><span class="w"> </span><span class="n">dbt_utils</span><span class="p">.</span><span class="n">generate_surrogate_key</span><span class="p">([</span><span class="ss">"party_code"</span><span class="p">,</span><span class="w"> </span><span class="ss">"category_code"</span><span class="p">,</span><span class="w"> </span><span class="ss">"category_type_code"</span><span class="p">])</span><span class="w"> </span><span class="err">}}</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">party_classification_hdiff</span><span class="p">,</span>
+<span class="w">    </span><span class="n">load_ts_utc</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">created_at</span><span class="p">,</span>
+<span class="w">    </span><span class="s1">'dbt'</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">created_by</span><span class="p">,</span>
+<span class="w">    </span><span class="n">load_ts_utc</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">updated_at</span><span class="p">,</span>
+<span class="w">    </span><span class="s1">'dbt'</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">updated_by</span>
+<span class="k">from</span><span class="w"> </span><span class="n">guarded</span>
+</code></pre></div></li>
 </ul>
 <h3>Step 7. The age, one integrator per release</h3>
 <ul>
 <li>Files: models/integration/immport/integrator_immport_arm_2_subject_dr58_party_item_age.sql and _dr69. Pattern: the reference architecture's integrator_acqai_company_party_item_employees. D-6 to D-9. Unit tests AG-1 to AG-3.
-<pre class="highlight"><code class="language-sql">with assignments as (
-    {{ current_from_history(history_rel=ref("hist_immport_arm_2_subject_dr58"), key_column="assignment_hkey") }}
-),
-aged as (
-    -- D-7: the event; where ImmPort's event is Other, the typed text names it when the list can.
-    select
-        party_code,
-        'AGE' as item_type_code,
-        coalesce({{ normalize_immport_vocabulary('AGE_EVENT_SPECIFY', 'age_event_specify') }},
-                 {{ normalize_immport_vocabulary('AGE_EVENT', 'age_event') }}) as age_event_code,
-        cast(min_subject_age_in_years as number(18, 2)) as age_years,
-        load_ts_utc
-    from assignments
-    where min_subject_age_in_years is not null
-),
-guarded as (
-    select a.*
-    from aged a
-    join {{ ref("category_read") }} k
-        on k.category_id = {{ dbt_utils.generate_surrogate_key(["a.age_event_code", "'AGE_EVENT'"]) }}
-)
-select distinct
-    {{ surrogate_id(["party_code", "item_type_code", "age_event_code"]) }} as party_item_id,
-    {{ surrogate_id(["party_code"]) }} as party_id,
-    age_years as item_value,
-    cast(null as varchar) as item_text,
-    cast(null as date) as item_date,
-    {{ surrogate_id(["'YR'"]) }} as unit_of_measure_id,
-    cast(null as date) as as_of_date,
-    'ImmPort' as reported_by,
-    {{ dbt_utils.generate_surrogate_key(["party_code", "item_type_code", "age_event_code", "age_years"]) }} as party_item_hdiff,
-    load_ts_utc as created_at,
-    'dbt' as created_by,
-    load_ts_utc as updated_at,
-    'dbt' as updated_by
-from guarded</code></pre></li>
+<div class="highlight"><pre><span></span><code><span class="k">with</span><span class="w"> </span><span class="n">assignments</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="err">{{</span><span class="w"> </span><span class="n">current_from_history</span><span class="p">(</span><span class="n">history_rel</span><span class="o">=</span><span class="k">ref</span><span class="p">(</span><span class="ss">"hist_immport_arm_2_subject_dr58"</span><span class="p">),</span><span class="w"> </span><span class="n">key_column</span><span class="o">=</span><span class="ss">"assignment_hkey"</span><span class="p">)</span><span class="w"> </span><span class="err">}}</span>
+<span class="p">),</span>
+<span class="n">aged</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="c1">-- D-7: the event; where ImmPort's event is Other, the typed text names it when the list can.</span>
+<span class="w">    </span><span class="k">select</span>
+<span class="w">        </span><span class="n">party_code</span><span class="p">,</span>
+<span class="w">        </span><span class="s1">'AGE'</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">item_type_code</span><span class="p">,</span>
+<span class="w">        </span><span class="k">coalesce</span><span class="p">(</span><span class="err">{{</span><span class="w"> </span><span class="n">normalize_immport_vocabulary</span><span class="p">(</span><span class="s1">'AGE_EVENT_SPECIFY'</span><span class="p">,</span><span class="w"> </span><span class="s1">'age_event_specify'</span><span class="p">)</span><span class="w"> </span><span class="err">}}</span><span class="p">,</span>
+<span class="w">                 </span><span class="err">{{</span><span class="w"> </span><span class="n">normalize_immport_vocabulary</span><span class="p">(</span><span class="s1">'AGE_EVENT'</span><span class="p">,</span><span class="w"> </span><span class="s1">'age_event'</span><span class="p">)</span><span class="w"> </span><span class="err">}}</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">age_event_code</span><span class="p">,</span>
+<span class="w">        </span><span class="k">cast</span><span class="p">(</span><span class="n">min_subject_age_in_years</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nb">number</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">))</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">age_years</span><span class="p">,</span>
+<span class="w">        </span><span class="n">load_ts_utc</span>
+<span class="w">    </span><span class="k">from</span><span class="w"> </span><span class="n">assignments</span>
+<span class="w">    </span><span class="k">where</span><span class="w"> </span><span class="n">min_subject_age_in_years</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">null</span>
+<span class="p">),</span>
+<span class="n">guarded</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="k">select</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="o">*</span>
+<span class="w">    </span><span class="k">from</span><span class="w"> </span><span class="n">aged</span><span class="w"> </span><span class="n">a</span>
+<span class="w">    </span><span class="k">join</span><span class="w"> </span><span class="err">{{</span><span class="w"> </span><span class="k">ref</span><span class="p">(</span><span class="ss">"category_read"</span><span class="p">)</span><span class="w"> </span><span class="err">}}</span><span class="w"> </span><span class="n">k</span>
+<span class="w">        </span><span class="k">on</span><span class="w"> </span><span class="n">k</span><span class="p">.</span><span class="n">category_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">{{</span><span class="w"> </span><span class="n">dbt_utils</span><span class="p">.</span><span class="n">generate_surrogate_key</span><span class="p">([</span><span class="ss">"a.age_event_code"</span><span class="p">,</span><span class="w"> </span><span class="ss">"'AGE_EVENT'"</span><span class="p">])</span><span class="w"> </span><span class="err">}}</span>
+<span class="p">)</span>
+<span class="k">select</span><span class="w"> </span><span class="k">distinct</span>
+<span class="w">    </span><span class="err">{{</span><span class="w"> </span><span class="n">surrogate_id</span><span class="p">([</span><span class="ss">"party_code"</span><span class="p">,</span><span class="w"> </span><span class="ss">"item_type_code"</span><span class="p">,</span><span class="w"> </span><span class="ss">"age_event_code"</span><span class="p">])</span><span class="w"> </span><span class="err">}}</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">party_item_id</span><span class="p">,</span>
+<span class="w">    </span><span class="err">{{</span><span class="w"> </span><span class="n">surrogate_id</span><span class="p">([</span><span class="ss">"party_code"</span><span class="p">])</span><span class="w"> </span><span class="err">}}</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">party_id</span><span class="p">,</span>
+<span class="w">    </span><span class="n">age_years</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">item_value</span><span class="p">,</span>
+<span class="w">    </span><span class="k">cast</span><span class="p">(</span><span class="k">null</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nb">varchar</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">item_text</span><span class="p">,</span>
+<span class="w">    </span><span class="k">cast</span><span class="p">(</span><span class="k">null</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nb">date</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">item_date</span><span class="p">,</span>
+<span class="w">    </span><span class="err">{{</span><span class="w"> </span><span class="n">surrogate_id</span><span class="p">([</span><span class="ss">"'YR'"</span><span class="p">])</span><span class="w"> </span><span class="err">}}</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">unit_of_measure_id</span><span class="p">,</span>
+<span class="w">    </span><span class="k">cast</span><span class="p">(</span><span class="k">null</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nb">date</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">as_of_date</span><span class="p">,</span>
+<span class="w">    </span><span class="s1">'ImmPort'</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">reported_by</span><span class="p">,</span>
+<span class="w">    </span><span class="err">{{</span><span class="w"> </span><span class="n">dbt_utils</span><span class="p">.</span><span class="n">generate_surrogate_key</span><span class="p">([</span><span class="ss">"party_code"</span><span class="p">,</span><span class="w"> </span><span class="ss">"item_type_code"</span><span class="p">,</span><span class="w"> </span><span class="ss">"age_event_code"</span><span class="p">,</span><span class="w"> </span><span class="ss">"age_years"</span><span class="p">])</span><span class="w"> </span><span class="err">}}</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">party_item_hdiff</span><span class="p">,</span>
+<span class="w">    </span><span class="n">load_ts_utc</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">created_at</span><span class="p">,</span>
+<span class="w">    </span><span class="s1">'dbt'</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">created_by</span><span class="p">,</span>
+<span class="w">    </span><span class="n">load_ts_utc</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">updated_at</span><span class="p">,</span>
+<span class="w">    </span><span class="s1">'dbt'</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">updated_by</span>
+<span class="k">from</span><span class="w"> </span><span class="n">guarded</span>
+</code></pre></div></li>
 </ul>
 <h3>Step 8. The age's two classifications, one integrator per release</h3>
 <ul>
 <li>Files: models/integration/immport/integrator_immport_arm_2_subject_dr58_party_item_classification_age.sql and _dr69. Pattern: the reference architecture's integrator_acqai_company_party_item_classification_employees. D-6, D-7, D-8. Unit tests AG-4, AG-5.
-<pre class="highlight"><code class="language-sql">with assignments as (
-    {{ current_from_history(history_rel=ref("hist_immport_arm_2_subject_dr58"), key_column="assignment_hkey") }}
-),
-aged as (
-    select
-        party_code,
-        'AGE' as item_type_code,
-        coalesce({{ normalize_immport_vocabulary('AGE_EVENT_SPECIFY', 'age_event_specify') }},
-                 {{ normalize_immport_vocabulary('AGE_EVENT', 'age_event') }}) as age_event_code,
-        load_ts_utc
-    from assignments
-    where min_subject_age_in_years is not null
-),
-classified as (
-    select party_code, item_type_code, age_event_code, item_type_code as category_code, 'PARTY_ITEM_TYPE' as category_type_code, load_ts_utc from aged
-    union all
-    select party_code, item_type_code, age_event_code, age_event_code, 'AGE_EVENT', load_ts_utc from aged
-),
-guarded as (
-    select c.*
-    from classified c
-    join {{ ref("category_read") }} k
-        on k.category_id = {{ dbt_utils.generate_surrogate_key(["c.category_code", "c.category_type_code"]) }}
-)
-select distinct
-    {{ surrogate_id(["party_code", "item_type_code", "age_event_code", "category_code", "category_type_code"]) }} as party_item_classification_id,
-    {{ surrogate_id(["party_code", "item_type_code", "age_event_code"]) }} as party_item_id,
-    {{ dbt_utils.generate_surrogate_key(["category_code", "category_type_code"]) }} as category_id,
-    cast(null as date) as from_date,
-    cast(null as date) as thru_date,
-    {{ dbt_utils.generate_surrogate_key(["party_code", "item_type_code", "age_event_code", "category_code", "category_type_code"]) }} as party_item_classification_hdiff,
-    load_ts_utc as created_at,
-    'dbt' as created_by,
-    load_ts_utc as updated_at,
-    'dbt' as updated_by
-from guarded</code></pre></li>
+<div class="highlight"><pre><span></span><code><span class="k">with</span><span class="w"> </span><span class="n">assignments</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="err">{{</span><span class="w"> </span><span class="n">current_from_history</span><span class="p">(</span><span class="n">history_rel</span><span class="o">=</span><span class="k">ref</span><span class="p">(</span><span class="ss">"hist_immport_arm_2_subject_dr58"</span><span class="p">),</span><span class="w"> </span><span class="n">key_column</span><span class="o">=</span><span class="ss">"assignment_hkey"</span><span class="p">)</span><span class="w"> </span><span class="err">}}</span>
+<span class="p">),</span>
+<span class="n">aged</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="k">select</span>
+<span class="w">        </span><span class="n">party_code</span><span class="p">,</span>
+<span class="w">        </span><span class="s1">'AGE'</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">item_type_code</span><span class="p">,</span>
+<span class="w">        </span><span class="k">coalesce</span><span class="p">(</span><span class="err">{{</span><span class="w"> </span><span class="n">normalize_immport_vocabulary</span><span class="p">(</span><span class="s1">'AGE_EVENT_SPECIFY'</span><span class="p">,</span><span class="w"> </span><span class="s1">'age_event_specify'</span><span class="p">)</span><span class="w"> </span><span class="err">}}</span><span class="p">,</span>
+<span class="w">                 </span><span class="err">{{</span><span class="w"> </span><span class="n">normalize_immport_vocabulary</span><span class="p">(</span><span class="s1">'AGE_EVENT'</span><span class="p">,</span><span class="w"> </span><span class="s1">'age_event'</span><span class="p">)</span><span class="w"> </span><span class="err">}}</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">age_event_code</span><span class="p">,</span>
+<span class="w">        </span><span class="n">load_ts_utc</span>
+<span class="w">    </span><span class="k">from</span><span class="w"> </span><span class="n">assignments</span>
+<span class="w">    </span><span class="k">where</span><span class="w"> </span><span class="n">min_subject_age_in_years</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">null</span>
+<span class="p">),</span>
+<span class="n">classified</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="k">select</span><span class="w"> </span><span class="n">party_code</span><span class="p">,</span><span class="w"> </span><span class="n">item_type_code</span><span class="p">,</span><span class="w"> </span><span class="n">age_event_code</span><span class="p">,</span><span class="w"> </span><span class="n">item_type_code</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">category_code</span><span class="p">,</span><span class="w"> </span><span class="s1">'PARTY_ITEM_TYPE'</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">category_type_code</span><span class="p">,</span><span class="w"> </span><span class="n">load_ts_utc</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">aged</span>
+<span class="w">    </span><span class="k">union</span><span class="w"> </span><span class="k">all</span>
+<span class="w">    </span><span class="k">select</span><span class="w"> </span><span class="n">party_code</span><span class="p">,</span><span class="w"> </span><span class="n">item_type_code</span><span class="p">,</span><span class="w"> </span><span class="n">age_event_code</span><span class="p">,</span><span class="w"> </span><span class="n">age_event_code</span><span class="p">,</span><span class="w"> </span><span class="s1">'AGE_EVENT'</span><span class="p">,</span><span class="w"> </span><span class="n">load_ts_utc</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">aged</span>
+<span class="p">),</span>
+<span class="n">guarded</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="k">select</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="o">*</span>
+<span class="w">    </span><span class="k">from</span><span class="w"> </span><span class="n">classified</span><span class="w"> </span><span class="k">c</span>
+<span class="w">    </span><span class="k">join</span><span class="w"> </span><span class="err">{{</span><span class="w"> </span><span class="k">ref</span><span class="p">(</span><span class="ss">"category_read"</span><span class="p">)</span><span class="w"> </span><span class="err">}}</span><span class="w"> </span><span class="n">k</span>
+<span class="w">        </span><span class="k">on</span><span class="w"> </span><span class="n">k</span><span class="p">.</span><span class="n">category_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">{{</span><span class="w"> </span><span class="n">dbt_utils</span><span class="p">.</span><span class="n">generate_surrogate_key</span><span class="p">([</span><span class="ss">"c.category_code"</span><span class="p">,</span><span class="w"> </span><span class="ss">"c.category_type_code"</span><span class="p">])</span><span class="w"> </span><span class="err">}}</span>
+<span class="p">)</span>
+<span class="k">select</span><span class="w"> </span><span class="k">distinct</span>
+<span class="w">    </span><span class="err">{{</span><span class="w"> </span><span class="n">surrogate_id</span><span class="p">([</span><span class="ss">"party_code"</span><span class="p">,</span><span class="w"> </span><span class="ss">"item_type_code"</span><span class="p">,</span><span class="w"> </span><span class="ss">"age_event_code"</span><span class="p">,</span><span class="w"> </span><span class="ss">"category_code"</span><span class="p">,</span><span class="w"> </span><span class="ss">"category_type_code"</span><span class="p">])</span><span class="w"> </span><span class="err">}}</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">party_item_classification_id</span><span class="p">,</span>
+<span class="w">    </span><span class="err">{{</span><span class="w"> </span><span class="n">surrogate_id</span><span class="p">([</span><span class="ss">"party_code"</span><span class="p">,</span><span class="w"> </span><span class="ss">"item_type_code"</span><span class="p">,</span><span class="w"> </span><span class="ss">"age_event_code"</span><span class="p">])</span><span class="w"> </span><span class="err">}}</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">party_item_id</span><span class="p">,</span>
+<span class="w">    </span><span class="err">{{</span><span class="w"> </span><span class="n">dbt_utils</span><span class="p">.</span><span class="n">generate_surrogate_key</span><span class="p">([</span><span class="ss">"category_code"</span><span class="p">,</span><span class="w"> </span><span class="ss">"category_type_code"</span><span class="p">])</span><span class="w"> </span><span class="err">}}</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">category_id</span><span class="p">,</span>
+<span class="w">    </span><span class="k">cast</span><span class="p">(</span><span class="k">null</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nb">date</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">from_date</span><span class="p">,</span>
+<span class="w">    </span><span class="k">cast</span><span class="p">(</span><span class="k">null</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nb">date</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">thru_date</span><span class="p">,</span>
+<span class="w">    </span><span class="err">{{</span><span class="w"> </span><span class="n">dbt_utils</span><span class="p">.</span><span class="n">generate_surrogate_key</span><span class="p">([</span><span class="ss">"party_code"</span><span class="p">,</span><span class="w"> </span><span class="ss">"item_type_code"</span><span class="p">,</span><span class="w"> </span><span class="ss">"age_event_code"</span><span class="p">,</span><span class="w"> </span><span class="ss">"category_code"</span><span class="p">,</span><span class="w"> </span><span class="ss">"category_type_code"</span><span class="p">])</span><span class="w"> </span><span class="err">}}</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">party_item_classification_hdiff</span><span class="p">,</span>
+<span class="w">    </span><span class="n">load_ts_utc</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">created_at</span><span class="p">,</span>
+<span class="w">    </span><span class="s1">'dbt'</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">created_by</span><span class="p">,</span>
+<span class="w">    </span><span class="n">load_ts_utc</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">updated_at</span><span class="p">,</span>
+<span class="w">    </span><span class="s1">'dbt'</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">updated_by</span>
+<span class="k">from</span><span class="w"> </span><span class="n">guarded</span>
+</code></pre></div></li>
 </ul>
 <h3>Step 9. The read views</h3>
 <ul>
 <li>Files: models/integration/_reads/party_classification_read.sql, party_item_read.sql, party_item_classification_read.sql. Pattern: the read marker (k14ki901). D-11.
-<pre class="highlight"><code class="language-sql">-- Read marker (K#14 I#901): INTEGRATION.PARTY_ITEM, for its readers after its writers finish (WE-2380 design D-11; guide
--- k138ki997, Step 9). Lists every writer of the table. Reference: models/integration/_reads/category_read.sql.
--- depends_on: {{ ref('integrator_immport_arm_2_subject_dr58_party_item_age') }}
--- depends_on: {{ ref('integrator_immport_arm_2_subject_dr69_party_item_age') }}
-select * from {{ source('integration', 'PARTY_ITEM') }}</code></pre></li>
+<div class="highlight"><pre><span></span><code><span class="c1">-- Read marker (K#14 I#901): INTEGRATION.PARTY_ITEM, for its readers after its writers finish (WE-2380 design D-11; guide</span>
+<span class="c1">-- k138ki997, Step 9). Lists every writer of the table. Reference: models/integration/_reads/category_read.sql.</span>
+<span class="c1">-- depends_on: {{ ref('integrator_immport_arm_2_subject_dr58_party_item_age') }}</span>
+<span class="c1">-- depends_on: {{ ref('integrator_immport_arm_2_subject_dr69_party_item_age') }}</span>
+<span class="k">select</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="err">{{</span><span class="w"> </span><span class="k">source</span><span class="p">(</span><span class="s1">'integration'</span><span class="p">,</span><span class="w"> </span><span class="s1">'PARTY_ITEM'</span><span class="p">)</span><span class="w"> </span><span class="err">}}</span>
+</code></pre></div></li>
 </ul>
 <h3>Step 10. The logic assertions</h3>
 <ul>
 <li>Files: tests/integration/logic_one_gender_per_subject.sql, logic_race_and_ethnicity_on_every_subject.sql, logic_hispanic_row_iff_sent.sql, logic_one_age_per_subject.sql, logic_age_has_one_type_and_one_event.sql. Pattern: tests/integration/logic_item_one_finding_classification_and_unit.sql. Test plan L4-A.
-<pre class="highlight"><code class="language-sql">-- Layer 4 (WE-2380 test plan L4-A): D-6, D-7, P-6: every party item has exactly one PARTY_ITEM_TYPE classification
--- and, when its type is Age, exactly one AGE_EVENT classification and the unit Years. Passes on zero rows.
-{{ config(severity='warn') }}
-select i.party_item_id,
-       count_if(k.category_type_id = md5('PARTY_ITEM_TYPE')) as types,
-       count_if(k.category_type_id = md5('AGE_EVENT')) as events,
-       i.unit_of_measure_id
-from {{ source('integration', 'PARTY_ITEM') }} i
-left join {{ source('integration', 'PARTY_ITEM_CLASSIFICATION') }} c on c.party_item_id = i.party_item_id
-left join {{ source('integration', 'CATEGORY') }} k on k.category_id = c.category_id
-group by 1, 4
-having count_if(k.category_type_id = md5('PARTY_ITEM_TYPE')) &lt;&gt; 1
-    or (count_if(k.category_code = 'AGE' and k.category_type_id = md5('PARTY_ITEM_TYPE')) = 1
-        and (count_if(k.category_type_id = md5('AGE_EVENT')) &lt;&gt; 1 or i.unit_of_measure_id is distinct from md5('YR')))</code></pre></li>
+<div class="highlight"><pre><span></span><code><span class="c1">-- Layer 4 (WE-2380 test plan L4-A): D-6, D-7, P-6: every party item has exactly one PARTY_ITEM_TYPE classification</span>
+<span class="c1">-- and, when its type is Age, exactly one AGE_EVENT classification and the unit Years. Passes on zero rows.</span>
+<span class="err">{{</span><span class="w"> </span><span class="n">config</span><span class="p">(</span><span class="n">severity</span><span class="o">=</span><span class="s1">'warn'</span><span class="p">)</span><span class="w"> </span><span class="err">}}</span>
+<span class="k">select</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="n">party_item_id</span><span class="p">,</span>
+<span class="w">       </span><span class="n">count_if</span><span class="p">(</span><span class="n">k</span><span class="p">.</span><span class="n">category_type_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">md5</span><span class="p">(</span><span class="s1">'PARTY_ITEM_TYPE'</span><span class="p">))</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">types</span><span class="p">,</span>
+<span class="w">       </span><span class="n">count_if</span><span class="p">(</span><span class="n">k</span><span class="p">.</span><span class="n">category_type_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">md5</span><span class="p">(</span><span class="s1">'AGE_EVENT'</span><span class="p">))</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">events</span><span class="p">,</span>
+<span class="w">       </span><span class="n">i</span><span class="p">.</span><span class="n">unit_of_measure_id</span>
+<span class="k">from</span><span class="w"> </span><span class="err">{{</span><span class="w"> </span><span class="k">source</span><span class="p">(</span><span class="s1">'integration'</span><span class="p">,</span><span class="w"> </span><span class="s1">'PARTY_ITEM'</span><span class="p">)</span><span class="w"> </span><span class="err">}}</span><span class="w"> </span><span class="n">i</span>
+<span class="k">left</span><span class="w"> </span><span class="k">join</span><span class="w"> </span><span class="err">{{</span><span class="w"> </span><span class="k">source</span><span class="p">(</span><span class="s1">'integration'</span><span class="p">,</span><span class="w"> </span><span class="s1">'PARTY_ITEM_CLASSIFICATION'</span><span class="p">)</span><span class="w"> </span><span class="err">}}</span><span class="w"> </span><span class="k">c</span><span class="w"> </span><span class="k">on</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">party_item_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="n">party_item_id</span>
+<span class="k">left</span><span class="w"> </span><span class="k">join</span><span class="w"> </span><span class="err">{{</span><span class="w"> </span><span class="k">source</span><span class="p">(</span><span class="s1">'integration'</span><span class="p">,</span><span class="w"> </span><span class="s1">'CATEGORY'</span><span class="p">)</span><span class="w"> </span><span class="err">}}</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="k">on</span><span class="w"> </span><span class="n">k</span><span class="p">.</span><span class="n">category_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">category_id</span>
+<span class="k">group</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span>
+<span class="k">having</span><span class="w"> </span><span class="n">count_if</span><span class="p">(</span><span class="n">k</span><span class="p">.</span><span class="n">category_type_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">md5</span><span class="p">(</span><span class="s1">'PARTY_ITEM_TYPE'</span><span class="p">))</span><span class="w"> </span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">    </span><span class="k">or</span><span class="w"> </span><span class="p">(</span><span class="n">count_if</span><span class="p">(</span><span class="n">k</span><span class="p">.</span><span class="n">category_code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'AGE'</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="n">k</span><span class="p">.</span><span class="n">category_type_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">md5</span><span class="p">(</span><span class="s1">'PARTY_ITEM_TYPE'</span><span class="p">))</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">        </span><span class="k">and</span><span class="w"> </span><span class="p">(</span><span class="n">count_if</span><span class="p">(</span><span class="n">k</span><span class="p">.</span><span class="n">category_type_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">md5</span><span class="p">(</span><span class="s1">'AGE_EVENT'</span><span class="p">))</span><span class="w"> </span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">or</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="n">unit_of_measure_id</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="k">distinct</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">md5</span><span class="p">(</span><span class="s1">'YR'</span><span class="p">)))</span>
+</code></pre></div></li>
 </ul>
 <h3>Step 11. The detectors and the reconciliations</h3>
 <ul>
 <li>Files: models/detectors/detector_immport_gender_code_outside_dictionary.sql, <em>race</em>, <em>ethnicity</em>, <em>race_specify</em> and <em>age_event</em> (L5-A); detector_sql_jen_immport_person_demographics.sql (L6-A); detector_sql_jen_immport_person_profile_value.sql (L6-B). Pattern: detector_immport_challenge_result_code_outside_dictionary, detector_sql_jen_immport_person_count and detector_sql_jen_immport_outcome_profile_value. Test plan 3.2.
-<pre class="highlight"><code class="language-sql">-- Layer 5 (WE-2380 design D-1; test plan L5-A): a gender (GENDER) of either release that its code list in
--- seed_immport_vocabulary never decided. Case: the release and the value.
-{{ data_finding_config() }}
-with sent as (
-    select 'DR58' as rel, trim(GENDER) as code from {{ source('immport', 'SUBJECT_DR58') }}
-    union all
-    select 'DR69', trim(GENDER) from {{ source('immport', 'SUBJECT_DR69') }}
-),
-cases as (
-    select rel, code, count(*) as n
-    from sent
-    where code is not null
-      and code not in (select source_value from {{ source('reference', 'seed_immport_vocabulary') }} where vocabulary = 'GENDER')
-    group by 1, 2
-)
-select {{ data_finding_columns('detector_immport_gender_code_outside_dictionary', 'vocabulary', 'SOURCE_LAND.IMMPORT.SUBJECT_DR58; SOURCE_LAND.IMMPORT.SUBJECT_DR69', 'GENDER', "rel || '~' || code",
-    "'Gender ' || code || ' in release ' || rel || ' is outside its code list, on ' || n || ' rows.'") }}
-from cases</code></pre></li>
+<div class="highlight"><pre><span></span><code><span class="c1">-- Layer 5 (WE-2380 design D-1; test plan L5-A): a gender (GENDER) of either release that its code list in</span>
+<span class="c1">-- seed_immport_vocabulary never decided. Case: the release and the value.</span>
+<span class="err">{{</span><span class="w"> </span><span class="n">data_finding_config</span><span class="p">()</span><span class="w"> </span><span class="err">}}</span>
+<span class="k">with</span><span class="w"> </span><span class="n">sent</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="k">select</span><span class="w"> </span><span class="s1">'DR58'</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">rel</span><span class="p">,</span><span class="w"> </span><span class="k">trim</span><span class="p">(</span><span class="n">GENDER</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="err">{{</span><span class="w"> </span><span class="k">source</span><span class="p">(</span><span class="s1">'immport'</span><span class="p">,</span><span class="w"> </span><span class="s1">'SUBJECT_DR58'</span><span class="p">)</span><span class="w"> </span><span class="err">}}</span>
+<span class="w">    </span><span class="k">union</span><span class="w"> </span><span class="k">all</span>
+<span class="w">    </span><span class="k">select</span><span class="w"> </span><span class="s1">'DR69'</span><span class="p">,</span><span class="w"> </span><span class="k">trim</span><span class="p">(</span><span class="n">GENDER</span><span class="p">)</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="err">{{</span><span class="w"> </span><span class="k">source</span><span class="p">(</span><span class="s1">'immport'</span><span class="p">,</span><span class="w"> </span><span class="s1">'SUBJECT_DR69'</span><span class="p">)</span><span class="w"> </span><span class="err">}}</span>
+<span class="p">),</span>
+<span class="n">cases</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="k">select</span><span class="w"> </span><span class="n">rel</span><span class="p">,</span><span class="w"> </span><span class="n">code</span><span class="p">,</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">n</span>
+<span class="w">    </span><span class="k">from</span><span class="w"> </span><span class="n">sent</span>
+<span class="w">    </span><span class="k">where</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">null</span>
+<span class="w">      </span><span class="k">and</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="p">(</span><span class="k">select</span><span class="w"> </span><span class="n">source_value</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="err">{{</span><span class="w"> </span><span class="k">source</span><span class="p">(</span><span class="s1">'reference'</span><span class="p">,</span><span class="w"> </span><span class="s1">'seed_immport_vocabulary'</span><span class="p">)</span><span class="w"> </span><span class="err">}}</span><span class="w"> </span><span class="k">where</span><span class="w"> </span><span class="n">vocabulary</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'GENDER'</span><span class="p">)</span>
+<span class="w">    </span><span class="k">group</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span>
+<span class="p">)</span>
+<span class="k">select</span><span class="w"> </span><span class="err">{{</span><span class="w"> </span><span class="n">data_finding_columns</span><span class="p">(</span><span class="s1">'detector_immport_gender_code_outside_dictionary'</span><span class="p">,</span><span class="w"> </span><span class="s1">'vocabulary'</span><span class="p">,</span><span class="w"> </span><span class="s1">'SOURCE_LAND.IMMPORT.SUBJECT_DR58; SOURCE_LAND.IMMPORT.SUBJECT_DR69'</span><span class="p">,</span><span class="w"> </span><span class="s1">'GENDER'</span><span class="p">,</span><span class="w"> </span><span class="ss">"rel || '~' || code"</span><span class="p">,</span>
+<span class="w">    </span><span class="ss">"'Gender ' || code || ' in release ' || rel || ' is outside its code list, on ' || n || ' rows.'"</span><span class="p">)</span><span class="w"> </span><span class="err">}}</span>
+<span class="k">from</span><span class="w"> </span><span class="n">cases</span>
+</code></pre></div></li>
 </ul>
 <h3>Step 12. The profile values runbook</h3>
 <ul>
 <li>File: setup/runbooks/we-2380/01_build_baseline_profile_values.sql: the profile's 14 printed values into CONFIG.BUILD_BASELINE, deleting only its own rows (G-4). Test plan L6-B.
-<pre class="highlight"><code class="language-sql">DELETE FROM CONFIG.BUILD_BASELINE
- WHERE SNAPSHOT_TYPE = 'profile' AND DATABASE_NAME = CURRENT_DATABASE() AND PROFILE_REFERENCE LIKE 'k138ki994%';
+<div class="highlight"><pre><span></span><code><span class="k">DELETE</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">CONFIG</span><span class="p">.</span><span class="n">BUILD_BASELINE</span>
+<span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">SNAPSHOT_TYPE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'profile'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">DATABASE_NAME</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CURRENT_DATABASE</span><span class="p">()</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">PROFILE_REFERENCE</span><span class="w"> </span><span class="k">LIKE</span><span class="w"> </span><span class="s1">'k138ki994%'</span><span class="p">;</span>
 
-INSERT INTO CONFIG.BUILD_BASELINE
-    (SNAPSHOT_TYPE, TABLE_NAME, METRIC_NAME, METRIC_VALUE, METRIC_VALUE_TEXT, METRIC_VALUE_DATE, PROFILE_REFERENCE, DATABASE_NAME)
-SELECT column1, column2, column3, column4, column5, column6, column7, CURRENT_DATABASE() FROM VALUES
-    ('profile', 'IMMPORT|SDY823', 'GENDER~Female', 49, null, null, 'k138ki994 P-3'),
-    ('profile', 'IMMPORT|SDY823', 'GENDER~Male', 3, null, null, 'k138ki994 P-3'),
-    ('profile', 'IMMPORT|SDY1520', 'GENDER~Male', 54, null, null, 'k138ki994 P-3'),</code></pre></li>
+<span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">CONFIG</span><span class="p">.</span><span class="n">BUILD_BASELINE</span>
+<span class="w">    </span><span class="p">(</span><span class="n">SNAPSHOT_TYPE</span><span class="p">,</span><span class="w"> </span><span class="k">TABLE_NAME</span><span class="p">,</span><span class="w"> </span><span class="n">METRIC_NAME</span><span class="p">,</span><span class="w"> </span><span class="n">METRIC_VALUE</span><span class="p">,</span><span class="w"> </span><span class="n">METRIC_VALUE_TEXT</span><span class="p">,</span><span class="w"> </span><span class="n">METRIC_VALUE_DATE</span><span class="p">,</span><span class="w"> </span><span class="n">PROFILE_REFERENCE</span><span class="p">,</span><span class="w"> </span><span class="n">DATABASE_NAME</span><span class="p">)</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">column1</span><span class="p">,</span><span class="w"> </span><span class="n">column2</span><span class="p">,</span><span class="w"> </span><span class="n">column3</span><span class="p">,</span><span class="w"> </span><span class="n">column4</span><span class="p">,</span><span class="w"> </span><span class="n">column5</span><span class="p">,</span><span class="w"> </span><span class="n">column6</span><span class="p">,</span><span class="w"> </span><span class="n">column7</span><span class="p">,</span><span class="w"> </span><span class="n">CURRENT_DATABASE</span><span class="p">()</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">VALUES</span>
+<span class="w">    </span><span class="p">(</span><span class="s1">'profile'</span><span class="p">,</span><span class="w"> </span><span class="s1">'IMMPORT|SDY823'</span><span class="p">,</span><span class="w"> </span><span class="s1">'GENDER~Female'</span><span class="p">,</span><span class="w"> </span><span class="mi">49</span><span class="p">,</span><span class="w"> </span><span class="k">null</span><span class="p">,</span><span class="w"> </span><span class="k">null</span><span class="p">,</span><span class="w"> </span><span class="s1">'k138ki994 P-3'</span><span class="p">),</span>
+<span class="w">    </span><span class="p">(</span><span class="s1">'profile'</span><span class="p">,</span><span class="w"> </span><span class="s1">'IMMPORT|SDY823'</span><span class="p">,</span><span class="w"> </span><span class="s1">'GENDER~Male'</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="k">null</span><span class="p">,</span><span class="w"> </span><span class="k">null</span><span class="p">,</span><span class="w"> </span><span class="s1">'k138ki994 P-3'</span><span class="p">),</span>
+<span class="w">    </span><span class="p">(</span><span class="s1">'profile'</span><span class="p">,</span><span class="w"> </span><span class="s1">'IMMPORT|SDY1520'</span><span class="p">,</span><span class="w"> </span><span class="s1">'GENDER~Male'</span><span class="p">,</span><span class="w"> </span><span class="mi">54</span><span class="p">,</span><span class="w"> </span><span class="k">null</span><span class="p">,</span><span class="w"> </span><span class="k">null</span><span class="p">,</span><span class="w"> </span><span class="s1">'k138ki994 P-3'</span><span class="p">),</span>
+</code></pre></div></li>
 </ul>
 <h3>Step 13. The build's expectations and the baselined set</h3>
 <ul>
 <li>Files: seeds/seed_build_expectations.csv (three rows, &gt; 0) and macros/verification/baseline_tables.sql (the three tables). Pattern: Standard: Baseline Capture and Build Verification (k12ki34).
-<pre class="highlight"><code class="language-csv">PARTY_CLASSIFICATION,row_count,&gt; 0,WE-2380 first load of the person's classifications (design D-1 to D-5): an increase from zero,
+<div class="highlight"><pre><span></span><code>PARTY_CLASSIFICATION,row_count,&gt; 0,WE-2380 first load of the person's classifications (design D-1 to D-5): an increase from zero,
 PARTY_ITEM,row_count,&gt; 0,WE-2380 first load of the person's age (design D-6): an increase from zero,
-PARTY_ITEM_CLASSIFICATION,row_count,&gt; 0,WE-2380 first load of the age's type and event (design D-6 and D-7): an increase from zero,</code></pre></li>
+PARTY_ITEM_CLASSIFICATION,row_count,&gt; 0,WE-2380 first load of the age's type and event (design D-6 and D-7): an increase from zero,
+</code></pre></div></li>
 </ul>
 <h3>Step 14. The unit tests, written first</h3>
 <ul>
@@ -798,18 +813,19 @@ PARTY_ITEM_CLASSIFICATION,row_count,&gt; 0,WE-2380 first load of the age's type 
 </table></div>
 <h3>New and changed tests</h3>
 <p>The 17 unit tests (Step 14), 18 built-ins and 1 expectation (Step 2), 5 logic assertions (Step 10), 5 detectors and 2 reconciliations (Step 11), each in its file, named as the test plan names them. Example, PC-7:
-<pre class="highlight"><code class="language-yaml">unit_tests:
-- name: ut_we2380_gn1_gender_on_list
-  description: 'D-1: a gender on ImmPort''s list is its category, Female to FEMALE (SUB169215).'
-  model: integrator_immport_subject_dr58_party_classification
-  given:
-  - input: ref('hist_immport_subject_dr58')
-    rows:
-    - subject_hkey: h_SUB169215
-      party_code: IMMPORT|SUBJECT|SUB169215
-      subject_accession: SUB169215
-      gender: Female
-      race: Black or African American</code></pre></p>
+<div class="highlight"><pre><span></span><code><span class="nt">unit_tests</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ut_we2380_gn1_gender_on_list</span>
+<span class="w">  </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'D-1:</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">gender</span><span class="nv"> </span><span class="s">on</span><span class="nv"> </span><span class="s">ImmPort</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">list</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">category,</span><span class="nv"> </span><span class="s">Female</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">FEMALE</span><span class="nv"> </span><span class="s">(SUB169215).'</span>
+<span class="w">  </span><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">integrator_immport_subject_dr58_party_classification</span>
+<span class="w">  </span><span class="nt">given</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">input</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ref('hist_immport_subject_dr58')</span>
+<span class="w">    </span><span class="nt">rows</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">subject_hkey</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">h_SUB169215</span>
+<span class="w">      </span><span class="nt">party_code</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">IMMPORT|SUBJECT|SUB169215</span>
+<span class="w">      </span><span class="nt">subject_accession</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SUB169215</span>
+<span class="w">      </span><span class="nt">gender</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Female</span>
+<span class="w">      </span><span class="nt">race</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Black or African American</span>
+</code></pre></div></p>
 <h2>7. Build sequence and verification</h2>
 <div class="tw"><table>
 <thead>

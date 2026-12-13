@@ -74,7 +74,7 @@ a.brand-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(154,16
 </head>
 <body>
 <header class="brand-bar"><div class="in">
-  <a class="brand-home" href="./" aria-label="EvidenceCore, home"><svg class="ec-mark" viewBox="0 0 72 72" width="34" height="34" aria-hidden="true"><path d="M6 14 C26 14 30 36 42 36 M6 58 C26 58 30 36 42 36" fill="none" stroke="#23B8D6" stroke-width="3.4" stroke-linecap="round"/><path d="M6 36 L42 36" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/><circle cx="6" cy="14" r="4" fill="#1A1A1A" stroke="#23B8D6" stroke-width="2.6"/><circle cx="6" cy="36" r="4" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="2.6"/><circle cx="6" cy="58" r="4" fill="#1A1A1A" stroke="#23B8D6" stroke-width="2.6"/><circle cx="52" cy="36" r="14" fill="#B6F9F6"/><circle cx="52" cy="36" r="4.5" fill="#1A1A1A"/></svg><b>Evidence<i>Core</i></b><span>a demo for Signant Health</span></a>
+  <a class="brand-home" href="./" aria-label="EvidenceCore, home"><svg class="ec-mark" viewBox="0 0 72 72" width="34" height="34" aria-hidden="true"><path d="M6 14 C26 14 30 36 42 36 M6 58 C26 58 30 36 42 36" fill="none" stroke="#23B8D6" stroke-width="3.4" stroke-linecap="round"/><path d="M6 36 L42 36" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/><circle cx="6" cy="14" r="4" fill="#1A1A1A" stroke="#23B8D6" stroke-width="2.6"/><circle cx="6" cy="36" r="4" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="2.6"/><circle cx="6" cy="58" r="4" fill="#1A1A1A" stroke="#23B8D6" stroke-width="2.6"/><circle cx="52" cy="36" r="14" fill="#B6F9F6"/><circle cx="52" cy="36" r="4.5" fill="#1A1A1A"/></svg><b>Evidence<i>Core</i></b><span>a proof of concept for Signant Health</span></a>
   <nav class="brand-nav" aria-label="Sections">
     <a href="business.html">The Business</a><a href="platform.html">The Platform</a><a href="model.html">The Model</a><a href="ask.html">Ask Sisu</a><a href="release-answers.html">Release Answers</a><a href="build-log.html">Build Log</a><a href="documents.html">Library</a><a href="next-steps.html">Next Steps</a>
   </nav>
@@ -1347,7 +1347,7 @@ a.brand-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(154,16
 <p>Each value is loaded whole with its category type in one change (the Classification pattern, k14ki893, convention 4).</p>
 <h3>6.4 Instance models</h3>
 <p>The model and its real rows in one view, in the form of the UDM Instance Model Standards (Luminary knowledge 49): each table a block with its type badge and unique attributes only, foreign keys as text, relationship verbs between blocks. The rows are those the design produces from four real subjects, the peanut patch trial's SUB204620 (completed), SUB204621 (withdrew) and SUB204615 (screening failed) and the Sjögren's trial's SUB169219 (withdrew), through to the panel. Source rows read in SOURCE_LAND.IMMPORT on 2026-11-30, SUB204620's between 03:20Z and 03:30Z, SUB204615's on 2026-12-01 at 00:59Z and the others at 20:08Z; none is built yet. The same model is drawn level by level as a Digest Diagram (Standard: Digest Diagrams, item 808), whose source is k121ki896. SUB204615 has no center: the peanut patch trial's lab form has no row for it.</p>
-<pre class="highlight"><code>PARTY (Entity)
+<div class="highlight"><pre><span></span><code>PARTY (Entity)
 ────────────────────────────────────────────────────────
 party_code   source                  subtype
 SUB204620    ImmPort DR69            Person
@@ -1461,7 +1461,8 @@ peanut patch   Placebo Patch         DC          SUB204620   completed
 peanut patch   100 ug Peanut Patch   DC          SUB204621   withdrawn: declined
 Sjögren's      Placebo Comparator    not known   SUB169219   withdrawn: reason not recorded
 peanut patch   (not randomized)      not known   SUB204615   screening failed: other
-──────────────────────────────────────────────────────────────────────────</code></pre>
+──────────────────────────────────────────────────────────────────────────
+</code></pre></div>
 <h3>6.5 Worked examples</h3>
 <p>The examples use invented names and no database keys.</p>
 <p>Ana takes part in the Patch Trial at the North clinic. She is screened a week before randomization, is randomized to the placebo arm, and on her randomization day her clock starts at day 0. At about a year she fails the food challenge, so as a placebo subject she crosses over to the active patch. Later she moves to follow-up and finishes the protocol on day 1455.</p>
@@ -1469,9 +1470,10 @@ peanut patch   (not randomized)      not known   SUB204615   screening failed: o
 <p>Ben is screened at North too, but passes the baseline food challenge, so he does not qualify and is never randomized. He has no arm: his one role sits on the Patch Trial itself, classified screened, not randomized, with a screening status starting on his own day 0 and a screening failed status with the reason passed baseline OFC.</p>
 <p>Cara takes part in the Gland Trial, whose records name no clinic for any subject. Its placebo arm is one effort with no site role on it, and Cara's role sits on that effort: the missing site role is how the model records that her center is not known.</p>
 <p>The Patch Trial's start and its latest public release are statuses of the trial's effort. Ana's records give only days from her own day 0, so the dashboard counts her among the completed subjects "as of" the latest release, and shows her crossover as 52 weeks after randomization, never as a calendar date.</p>
-<pre class="highlight"><code class="language-mermaid">flowchart LR
+<div class="highlight"><pre><span></span><code>flowchart LR
   Ana --&gt; R1[role on Placebo at North] --&gt; S1[screening, day -7] --&gt; S2[maintenance, day 0] --&gt; S3[crossover, day 362] --&gt; S4[follow-up, day 1268] --&gt; S5[completed, day 1455]
-  Ben --&gt; R2[role on the Patch Trial, screened not randomized] --&gt; B1[screening, day 0] --&gt; B2[screening failed: passed baseline OFC]</code></pre>
+  Ben --&gt; R2[role on the Patch Trial, screened not randomized] --&gt; B1[screening, day 0] --&gt; B2[screening failed: passed baseline OFC]
+</code></pre></div>
 <h2>7. Deferred decisions</h2>
 <div class="tw"><table>
 <thead>

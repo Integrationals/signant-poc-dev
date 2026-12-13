@@ -74,7 +74,7 @@ a.brand-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(154,16
 </head>
 <body>
 <header class="brand-bar"><div class="in">
-  <a class="brand-home" href="./" aria-label="EvidenceCore, home"><svg class="ec-mark" viewBox="0 0 72 72" width="34" height="34" aria-hidden="true"><path d="M6 14 C26 14 30 36 42 36 M6 58 C26 58 30 36 42 36" fill="none" stroke="#23B8D6" stroke-width="3.4" stroke-linecap="round"/><path d="M6 36 L42 36" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/><circle cx="6" cy="14" r="4" fill="#1A1A1A" stroke="#23B8D6" stroke-width="2.6"/><circle cx="6" cy="36" r="4" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="2.6"/><circle cx="6" cy="58" r="4" fill="#1A1A1A" stroke="#23B8D6" stroke-width="2.6"/><circle cx="52" cy="36" r="14" fill="#B6F9F6"/><circle cx="52" cy="36" r="4.5" fill="#1A1A1A"/></svg><b>Evidence<i>Core</i></b><span>a demo for Signant Health</span></a>
+  <a class="brand-home" href="./" aria-label="EvidenceCore, home"><svg class="ec-mark" viewBox="0 0 72 72" width="34" height="34" aria-hidden="true"><path d="M6 14 C26 14 30 36 42 36 M6 58 C26 58 30 36 42 36" fill="none" stroke="#23B8D6" stroke-width="3.4" stroke-linecap="round"/><path d="M6 36 L42 36" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/><circle cx="6" cy="14" r="4" fill="#1A1A1A" stroke="#23B8D6" stroke-width="2.6"/><circle cx="6" cy="36" r="4" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="2.6"/><circle cx="6" cy="58" r="4" fill="#1A1A1A" stroke="#23B8D6" stroke-width="2.6"/><circle cx="52" cy="36" r="14" fill="#B6F9F6"/><circle cx="52" cy="36" r="4.5" fill="#1A1A1A"/></svg><b>Evidence<i>Core</i></b><span>a proof of concept for Signant Health</span></a>
   <nav class="brand-nav" aria-label="Sections">
     <a href="business.html">The Business</a><a href="platform.html">The Platform</a><a href="model.html">The Model</a><a href="ask.html">Ask Sisu</a><a href="release-answers.html">Release Answers</a><a href="build-log.html">Build Log</a><a href="documents.html">Library</a><a href="next-steps.html">Next Steps</a>
   </nav>
@@ -1645,10 +1645,11 @@ a.brand-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(154,16
 - (SUB204640, segment, ALL, ALL): one per segment stay: days_in_segment
 - (SUB204640, ALL, test, ALL): one per test: band, direction, change values, rank
 - (SUB204640, ALL, test, visit): one per result: finding, result_value</p>
-<pre class="highlight"><code>subject_dim 1 ── * fact (subject, segment, test, visit)
+<div class="highlight"><pre><span></span><code>subject_dim 1 ── * fact (subject, segment, test, visit)
                      ├ segment_dim, test_dim, visit_dim   (ALL on coarser points)
                      ├ finding_dim, baseline_band_dim, change_direction_dim (-1, -2)
-                     └ day_dim (as-of), study_day_dim (stay start, exit)</code></pre>
+                     └ day_dim (as-of), study_day_dim (stay start, exit)
+</code></pre></div>
 <p>Show verified real records, source read clocks, and their rows through the proposed model to the consumer projection. Include a diagram for each trace. An instance model is evidence.</p>
 <h3>5.2 Worked examples</h3>
 <p>Invented: a trial of four subjects, A to D, one test T with visits 1 (baseline) and 2 (end).</p>
@@ -1701,9 +1702,10 @@ a.brand-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(154,16
 </tbody>
 </table></div>
 <p>Baseline values A 5, B 7, C 7, D 9; A and D reacted at the baseline challenge. Ranks 1, 2.5, 2.5, 4; reactor_rank_sum 5, n1 2, n0 2; ranking power (5 - 3) / 4 = 0.5; pairs_compared 4. Checked by pairs: A against B and C loses twice (0), D wins twice (2): 2 of 4 = 0.5. Each COURSE row weighs 1/4; two women of the four give enrollment_share 0.5.</p>
-<pre class="highlight"><code>COURSE ─┬─ SEGMENT (segment, ALL, ALL)
+<div class="highlight"><pre><span></span><code>COURSE ─┬─ SEGMENT (segment, ALL, ALL)
         ├─ TEST    (ALL, test, ALL) ── rank, band, change
-        └─ RESULT  (ALL, test, visit)</code></pre>
+        └─ RESULT  (ALL, test, visit)
+</code></pre></div>
 <p>Use small invented names and values to explain the design, with a diagram. A worked example teaches the shape and does not replace real-data evidence.</p>
 <h3>5.3 Required proof and test-plan references</h3>
 <div class="tw"><table>

@@ -74,7 +74,7 @@ a.brand-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(154,16
 </head>
 <body>
 <header class="brand-bar"><div class="in">
-  <a class="brand-home" href="./" aria-label="EvidenceCore, home"><svg class="ec-mark" viewBox="0 0 72 72" width="34" height="34" aria-hidden="true"><path d="M6 14 C26 14 30 36 42 36 M6 58 C26 58 30 36 42 36" fill="none" stroke="#23B8D6" stroke-width="3.4" stroke-linecap="round"/><path d="M6 36 L42 36" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/><circle cx="6" cy="14" r="4" fill="#1A1A1A" stroke="#23B8D6" stroke-width="2.6"/><circle cx="6" cy="36" r="4" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="2.6"/><circle cx="6" cy="58" r="4" fill="#1A1A1A" stroke="#23B8D6" stroke-width="2.6"/><circle cx="52" cy="36" r="14" fill="#B6F9F6"/><circle cx="52" cy="36" r="4.5" fill="#1A1A1A"/></svg><b>Evidence<i>Core</i></b><span>a demo for Signant Health</span></a>
+  <a class="brand-home" href="./" aria-label="EvidenceCore, home"><svg class="ec-mark" viewBox="0 0 72 72" width="34" height="34" aria-hidden="true"><path d="M6 14 C26 14 30 36 42 36 M6 58 C26 58 30 36 42 36" fill="none" stroke="#23B8D6" stroke-width="3.4" stroke-linecap="round"/><path d="M6 36 L42 36" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/><circle cx="6" cy="14" r="4" fill="#1A1A1A" stroke="#23B8D6" stroke-width="2.6"/><circle cx="6" cy="36" r="4" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="2.6"/><circle cx="6" cy="58" r="4" fill="#1A1A1A" stroke="#23B8D6" stroke-width="2.6"/><circle cx="52" cy="36" r="14" fill="#B6F9F6"/><circle cx="52" cy="36" r="4.5" fill="#1A1A1A"/></svg><b>Evidence<i>Core</i></b><span>a proof of concept for Signant Health</span></a>
   <nav class="brand-nav" aria-label="Sections">
     <a href="business.html">The Business</a><a href="platform.html">The Platform</a><a href="model.html">The Model</a><a href="ask.html">Ask Sisu</a><a href="release-answers.html">Release Answers</a><a href="build-log.html">Build Log</a><a href="documents.html">Library</a><a href="next-steps.html">Next Steps</a>
   </nav>
@@ -206,32 +206,33 @@ a.brand-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(154,16
 <p>The merge happens once, at the grain of the transaction: for each payment, the latest business date wins; on the same date, the warehouse wins (Ray, 2026-12-10 05:35 and 05:36 ET). The display is aggregated, but the sums are taken over the merged payments, which is where the two lanes meet; sums are never merged themselves. Nothing deletes a live payment's row: once the warehouse's row for the same payment is as late, the merge no longer selects it. A payment the warehouse marks deleted, by its soft-delete flag, leaves the sums. The connector can deliver a row more than once; the merge keeps one row per payment, so a repeated row changes nothing. Consumers see each payment's state, settled or provisional.</p>
 <h4>Example: the merge's code</h4>
 <p>One part reads the warehouse's settled payments, the other the live payments. Names are illustrative; both parts carry the same columns and keys. Flink SQL:</p>
-<pre class="highlight"><code class="language-sql">-- Merge: one row per payment from both feeds. The latest business date wins;
--- on the same date, the warehouse (source rank 1) wins over the live feed (source rank 2).
-create view payment_merged as
-select payment_id, sponsor_id, trial_id, amount, business_date, payment_state
-from (
-    select *, row_number() over (
-               partition by payment_id
-               order by business_date desc, source_rank asc
-           ) as row_num
-    from (
-        select payment_id, sponsor_id, trial_id, amount, business_date,
-               'settled' as payment_state, 1 as source_rank, is_deleted
-        from warehouse_payment        -- the daily feed from the Snowflake Source connector
-        union all
-        select payment_id, sponsor_id, trial_id, amount, business_date,
-               'provisional' as payment_state, 2 as source_rank, false as is_deleted
-        from live_payment             -- the live feed from the payments source
-    )
-)
-where row_num = 1 and not is_deleted;
+<div class="highlight"><pre><span></span><code><span class="c1">-- Merge: one row per payment from both feeds. The latest business date wins;</span>
+<span class="c1">-- on the same date, the warehouse (source rank 1) wins over the live feed (source rank 2).</span>
+<span class="k">create</span><span class="w"> </span><span class="k">view</span><span class="w"> </span><span class="n">payment_merged</span><span class="w"> </span><span class="k">as</span>
+<span class="k">select</span><span class="w"> </span><span class="n">payment_id</span><span class="p">,</span><span class="w"> </span><span class="n">sponsor_id</span><span class="p">,</span><span class="w"> </span><span class="n">trial_id</span><span class="p">,</span><span class="w"> </span><span class="n">amount</span><span class="p">,</span><span class="w"> </span><span class="n">business_date</span><span class="p">,</span><span class="w"> </span><span class="n">payment_state</span>
+<span class="k">from</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="k">select</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="n">row_number</span><span class="p">()</span><span class="w"> </span><span class="n">over</span><span class="w"> </span><span class="p">(</span>
+<span class="w">               </span><span class="n">partition</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">payment_id</span>
+<span class="w">               </span><span class="k">order</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">business_date</span><span class="w"> </span><span class="k">desc</span><span class="p">,</span><span class="w"> </span><span class="n">source_rank</span><span class="w"> </span><span class="k">asc</span>
+<span class="w">           </span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">row_num</span>
+<span class="w">    </span><span class="k">from</span><span class="w"> </span><span class="p">(</span>
+<span class="w">        </span><span class="k">select</span><span class="w"> </span><span class="n">payment_id</span><span class="p">,</span><span class="w"> </span><span class="n">sponsor_id</span><span class="p">,</span><span class="w"> </span><span class="n">trial_id</span><span class="p">,</span><span class="w"> </span><span class="n">amount</span><span class="p">,</span><span class="w"> </span><span class="n">business_date</span><span class="p">,</span>
+<span class="w">               </span><span class="s1">'settled'</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">payment_state</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">source_rank</span><span class="p">,</span><span class="w"> </span><span class="n">is_deleted</span>
+<span class="w">        </span><span class="k">from</span><span class="w"> </span><span class="n">warehouse_payment</span><span class="w">        </span><span class="c1">-- the daily feed from the Snowflake Source connector</span>
+<span class="w">        </span><span class="k">union</span><span class="w"> </span><span class="k">all</span>
+<span class="w">        </span><span class="k">select</span><span class="w"> </span><span class="n">payment_id</span><span class="p">,</span><span class="w"> </span><span class="n">sponsor_id</span><span class="p">,</span><span class="w"> </span><span class="n">trial_id</span><span class="p">,</span><span class="w"> </span><span class="n">amount</span><span class="p">,</span><span class="w"> </span><span class="n">business_date</span><span class="p">,</span>
+<span class="w">               </span><span class="s1">'provisional'</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">payment_state</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">source_rank</span><span class="p">,</span><span class="w"> </span><span class="k">false</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">is_deleted</span>
+<span class="w">        </span><span class="k">from</span><span class="w"> </span><span class="n">live_payment</span><span class="w">             </span><span class="c1">-- the live feed from the payments source</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="p">)</span>
+<span class="k">where</span><span class="w"> </span><span class="n">row_num</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="n">is_deleted</span><span class="p">;</span>
 
--- The sums the live view shows: cash collected by sponsor and trial.
-create view cash_collected as
-select sponsor_id, trial_id, sum(amount) as cash_collected
-from payment_merged
-group by sponsor_id, trial_id;</code></pre>
+<span class="c1">-- The sums the live view shows: cash collected by sponsor and trial.</span>
+<span class="k">create</span><span class="w"> </span><span class="k">view</span><span class="w"> </span><span class="n">cash_collected</span><span class="w"> </span><span class="k">as</span>
+<span class="k">select</span><span class="w"> </span><span class="n">sponsor_id</span><span class="p">,</span><span class="w"> </span><span class="n">trial_id</span><span class="p">,</span><span class="w"> </span><span class="k">sum</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">cash_collected</span>
+<span class="k">from</span><span class="w"> </span><span class="n">payment_merged</span>
+<span class="k">group</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">sponsor_id</span><span class="p">,</span><span class="w"> </span><span class="n">trial_id</span><span class="p">;</span>
+</code></pre></div>
 <h3>3.2 Keys</h3>
 <p>Both lanes carry a row's key the reference architecture's standard way, which lets the merge match a live row to its warehouse row (Ray, 10:50 ET: "The reference architecture handles the keys a standard way and solves that concern").</p>
 <h3>3.3 Latency, stated honestly</h3>
