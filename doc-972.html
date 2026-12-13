@@ -76,7 +76,7 @@ a.brand-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(154,16
 <header class="brand-bar"><div class="in">
   <a class="brand-home" href="./" aria-label="EvidenceCore, home"><svg class="ec-mark" viewBox="0 0 72 72" width="34" height="34" aria-hidden="true"><path d="M6 14 C26 14 30 36 42 36 M6 58 C26 58 30 36 42 36" fill="none" stroke="#23B8D6" stroke-width="3.4" stroke-linecap="round"/><path d="M6 36 L42 36" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/><circle cx="6" cy="14" r="4" fill="#1A1A1A" stroke="#23B8D6" stroke-width="2.6"/><circle cx="6" cy="36" r="4" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="2.6"/><circle cx="6" cy="58" r="4" fill="#1A1A1A" stroke="#23B8D6" stroke-width="2.6"/><circle cx="52" cy="36" r="14" fill="#B6F9F6"/><circle cx="52" cy="36" r="4.5" fill="#1A1A1A"/></svg><b>Evidence<i>Core</i></b><span>a demo for Signant Health</span></a>
   <nav class="brand-nav" aria-label="Sections">
-    <a href="business.html">The Business</a><a href="platform.html">The Platform</a><a href="model.html">The Model</a><a href="ask.html">Ask Sisu</a><a href="release-answers.html">Release Answers</a><a href="build-log.html">Build Log</a><a href="documents.html">Documents</a><a href="next-steps.html">Next Steps</a>
+    <a href="business.html">The Business</a><a href="platform.html">The Platform</a><a href="model.html">The Model</a><a href="ask.html">Ask Sisu</a><a href="release-answers.html">Release Answers</a><a href="build-log.html">Build Log</a><a href="documents.html">Library</a><a href="next-steps.html">Next Steps</a>
   </nav>
 </div></header>
 <script>(function(){var p=location.pathname.split('/').pop()||'index.html';if(p.indexOf('doc-')===0)p='documents.html';document.querySelectorAll('.brand-nav a').forEach(function(a){var h=a.getAttribute('href');if((h==='./'&&p==='index.html')||h===p)a.setAttribute('aria-current','page');});})();</script>
@@ -281,61 +281,57 @@ a.brand-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(154,16
 <p>Exemplar: Morgan's own tests in the copied folder (agent/tests), whose stubs this step reuses. Pattern: Layer 3, PCM unit tests (K#2 I#83). Run them before steps 3 to 5: each new test fails.</p>
 <p>Group A, the persona: one test, P-12 (test_sisu_persona in test_route.py, replacing test_morgan_has_four_suggestions): Sisu's module carries four suggestions, and its instructions forbid metric names, SQL and tables. Morgan's three plugin tests, P-9 to P-11, keep their form with the persona setting sisu.</p>
 <p>Group B, the evidence: three tests in a new file, test_evidence.py, P-14 to P-16, each running the loop of Morgan's test_conversation_runs_tools_and_lists_queries against its stub route, with the persona sisu. Worked example, P-14:</p>
-<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">test_evidence_is_plain</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-    <span class="c1"># P-14: the closing message names what was counted, never how it is stored (design D-5)</span>
-    <span class="n">reply</span><span class="p">,</span> <span class="n">evidence</span><span class="p">,</span> <span class="n">releases</span> <span class="o">=</span> <span class="n">run_conversation</span><span class="p">(</span><span class="n">stub_route</span><span class="p">(</span><span class="n">queries</span><span class="o">=</span><span class="p">[(</span><span class="s2">"success_rate"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"arm__arm_name"</span><span class="p">])]))</span>
-    <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">evidence</span><span class="p">,</span> <span class="p">[{</span><span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Success rate"</span><span class="p">,</span> <span class="s2">"split_by"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Arm"</span><span class="p">],</span> <span class="s2">"rows"</span><span class="p">:</span> <span class="mi">3</span><span class="p">}])</span>
-    <span class="bp">self</span><span class="o">.</span><span class="n">assertNotIn</span><span class="p">(</span><span class="s2">"success_rate"</span><span class="p">,</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">evidence</span><span class="p">))</span>
-    <span class="bp">self</span><span class="o">.</span><span class="n">assertNotIn</span><span class="p">(</span><span class="s2">"arm__arm_name"</span><span class="p">,</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">evidence</span><span class="p">))</span>
-</code></pre></div>
+<pre class="highlight"><code class="language-python">def test_evidence_is_plain(self):
+    # P-14: the closing message names what was counted, never how it is stored (design D-5)
+    reply, evidence, releases = run_conversation(stub_route(queries=[("success_rate", ["arm__arm_name"])]))
+    self.assertEqual(evidence, [{"label": "Success rate", "split_by": ["Arm"], "rows": 3}])
+    self.assertNotIn("success_rate", json.dumps(evidence))
+    self.assertNotIn("arm__arm_name", json.dumps(evidence))</code></pre>
 <p>Group C, the environment: four tests in test_deploy_environment.py, P-17 to P-20, as Morgan's: dev's and qa's names, origins and prefixes; no environment and prod each refused before any AWS call.</p>
 <h3>Step 3: Sisu's persona</h3>
 <p>File: agent/personas/sisu.py, replacing morgan.py; plugins.PERSONAS becomes {"sisu"}. Exemplar: personas/morgan.py. Design D-4.</p>
-<div class="highlight"><pre><span></span><code><span class="n">NAME</span> <span class="o">=</span> <span class="s2">"Sisu"</span>
-<span class="n">PRODUCT</span> <span class="o">=</span> <span class="s2">"Sisu"</span>
-<span class="n">PLAIN_EVIDENCE</span> <span class="o">=</span> <span class="kc">True</span>                                    <span class="c1"># design D-5: labels only reach the page</span>
-<span class="n">RELEASE_QUERY</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"subjects_screened"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"trial__condition"</span><span class="p">,</span> <span class="s2">"trial__latest_release_date"</span><span class="p">])</span>   <span class="c1"># GD-2</span>
-<span class="n">SYSTEM_PROMPT</span> <span class="o">=</span> <span class="s2">"""You are Sisu, a research scientist on a proof of concept that Ray Serrano of Integrationals built for</span>
-<span class="s2">Signant Health. ... Two trials from ImmPort: the peanut allergy trial and the Sjögren's syndrome trial; call each by</span>
-<span class="s2">its condition, its ImmPort code only when asked. ... Every number comes from a query you ran in this conversation.</span>
-<span class="s2">Name metrics and splits by their labels only: never a metric's or dimension's name, never SQL, a table or a column.</span>
-<span class="s2">Calm, clinical, precise: short answers, no filler; one natural next question when it helps."""</span>
-<span class="n">SUGGESTIONS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Did the peanut patch work?"</span><span class="p">,</span> <span class="s2">"Why did subjects leave the trials?"</span><span class="p">,</span>
-               <span class="s2">"How do the two trials compare?"</span><span class="p">,</span> <span class="s2">"Which sites kept their subjects?"</span><span class="p">]</span>
-</code></pre></div>
+<pre class="highlight"><code class="language-python">NAME = "Sisu"
+PRODUCT = "Sisu"
+PLAIN_EVIDENCE = True                                    # design D-5: labels only reach the page
+RELEASE_QUERY = ("subjects_screened", ["trial__condition", "trial__latest_release_date"])   # GD-2
+SYSTEM_PROMPT = """You are Sisu, a research scientist on a proof of concept that Ray Serrano of Integrationals built for
+Signant Health. ... Two trials from ImmPort: the peanut allergy trial and the Sjögren's syndrome trial; call each by
+its condition, its ImmPort code only when asked. ... Every number comes from a query you ran in this conversation.
+Name metrics and splits by their labels only: never a metric's or dimension's name, never SQL, a table or a column.
+Calm, clinical, precise: short answers, no filler; one natural next question when it helps."""
+SUGGESTIONS = ["Did the peanut patch work?", "Why did subjects leave the trials?",
+               "How do the two trials compare?", "Which sites kept their subjects?"]</code></pre>
 <h3>Step 4: the plain evidence and the release dates</h3>
 <p>Files: agent/core/conversation.py and asgi.py. Exemplars: Morgan's own databp-dbt agent/core/conversation.py, where answer() builds each query's entry from its labels, and agent/core/asgi.py, where the closing message is sent. Design D-5. Expected movement: group B passes; Morgan's core tests still pass.</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># conversation.py, after the catalogue is read (GD-2, GD-3): the trials' releases, kept with the catalogue</span>
-<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">current_releases</span><span class="p">(</span><span class="n">digest</span><span class="p">,</span> <span class="n">persona</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]:</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">persona</span><span class="p">,</span> <span class="s2">"RELEASE_QUERY"</span><span class="p">,</span> <span class="kc">None</span><span class="p">):</span> <span class="k">return</span> <span class="p">[]</span>
-    <span class="n">metric</span><span class="p">,</span> <span class="n">group_by</span> <span class="o">=</span> <span class="n">persona</span><span class="o">.</span><span class="n">RELEASE_QUERY</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="n">rows</span> <span class="o">=</span> <span class="n">result_payload</span><span class="p">(</span><span class="k">await</span> <span class="n">call_digest</span><span class="p">(</span><span class="n">digest</span><span class="p">,</span> <span class="s2">"query-metrics"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"metric_name"</span><span class="p">:</span> <span class="n">metric</span><span class="p">,</span> <span class="s2">"group_by"</span><span class="p">:</span> <span class="n">group_by</span><span class="p">}))[</span><span class="s2">"rows"</span><span class="p">]</span>
-    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>                                   <span class="c1"># P-16: the answer is served without them</span>
-        <span class="nb">print</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span><span class="s2">"event"</span><span class="p">:</span> <span class="s2">"releases_refused"</span><span class="p">,</span> <span class="s2">"error"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">)[:</span><span class="mi">200</span><span class="p">]}),</span> <span class="n">flush</span><span class="o">=</span><span class="kc">True</span><span class="p">);</span> <span class="k">return</span> <span class="p">[]</span>
-    <span class="k">return</span> <span class="p">[{</span><span class="s2">"trial"</span><span class="p">:</span> <span class="n">r</span><span class="p">[</span><span class="s2">"trial__condition"</span><span class="p">],</span> <span class="s2">"released"</span><span class="p">:</span> <span class="n">r</span><span class="p">[</span><span class="s2">"trial__latest_release_date"</span><span class="p">][:</span><span class="mi">10</span><span class="p">]}</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">]</span>
+<pre class="highlight"><code class="language-python"># conversation.py, after the catalogue is read (GD-2, GD-3): the trials' releases, kept with the catalogue
+async def current_releases(digest, persona) -&gt; list[dict]:
+    if not getattr(persona, "RELEASE_QUERY", None): return []
+    metric, group_by = persona.RELEASE_QUERY
+    try:
+        rows = result_payload(await call_digest(digest, "query-metrics", {"metric_name": metric, "group_by": group_by}))["rows"]
+    except Exception as error:                                   # P-16: the answer is served without them
+        print(json.dumps({"event": "releases_refused", "error": str(error)[:200]}), flush=True); return []
+    return [{"trial": r["trial__condition"], "released": r["trial__latest_release_date"][:10]} for r in rows]
 
-<span class="k">def</span><span class="w"> </span><span class="nf">plain_evidence</span><span class="p">(</span><span class="n">queries</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]:</span>          <span class="c1"># P-14: labels and counts only (GD-4)</span>
-    <span class="k">return</span> <span class="p">[{</span><span class="s2">"label"</span><span class="p">:</span> <span class="n">q</span><span class="p">[</span><span class="s2">"label"</span><span class="p">],</span> <span class="s2">"split_by"</span><span class="p">:</span> <span class="n">q</span><span class="p">[</span><span class="s2">"group_by_labels"</span><span class="p">],</span> <span class="s2">"rows"</span><span class="p">:</span> <span class="n">q</span><span class="p">[</span><span class="s2">"rows"</span><span class="p">]}</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">queries</span><span class="p">]</span>
+def plain_evidence(queries: list[dict]) -&gt; list[dict]:          # P-14: labels and counts only (GD-4)
+    return [{"label": q["label"], "split_by": q["group_by_labels"], "rows": q["rows"]} for q in queries]
 
-<span class="c1"># asgi.py, the closing message: Morgan's form for a persona without PLAIN_EVIDENCE, Sisu's otherwise</span>
-<span class="n">final</span> <span class="o">=</span> <span class="p">({</span><span class="s2">"reply"</span><span class="p">:</span> <span class="n">reply</span><span class="p">,</span> <span class="s2">"evidence"</span><span class="p">:</span> <span class="n">plain_evidence</span><span class="p">(</span><span class="n">queries</span><span class="p">),</span> <span class="s2">"releases"</span><span class="p">:</span> <span class="n">releases</span><span class="p">}</span>
-         <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">plugins</span><span class="o">.</span><span class="n">persona</span><span class="p">(),</span> <span class="s2">"PLAIN_EVIDENCE"</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span> <span class="k">else</span> <span class="p">{</span><span class="s2">"reply"</span><span class="p">:</span> <span class="n">reply</span><span class="p">,</span> <span class="s2">"queries"</span><span class="p">:</span> <span class="n">queries</span><span class="p">})</span>
-</code></pre></div>
+# asgi.py, the closing message: Morgan's form for a persona without PLAIN_EVIDENCE, Sisu's otherwise
+final = ({"reply": reply, "evidence": plain_evidence(queries), "releases": releases}
+         if getattr(plugins.persona(), "PLAIN_EVIDENCE", False) else {"reply": reply, "queries": queries})</code></pre>
 <h3>Step 5: the deployment</h3>
 <p>File: agent/deploy.py. Exemplar: Morgan's agent/deploy.py at databp-dbt 553f290. Design D-6, D-7. Only the names change; the rest is Morgan's:</p>
-<div class="highlight"><pre><span></span><code><span class="n">ENVIRONMENTS</span> <span class="o">=</span> <span class="p">{</span>   <span class="c1"># design D-7: each site's own function, secrets and origin; no production</span>
-    <span class="s2">"dev"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"signant-sisu-conversation-dev"</span><span class="p">,</span> <span class="s2">"/signant/sisu-dev"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"https://dev.signant-poc.integrationals.com"</span><span class="p">]),</span>
-    <span class="s2">"qa"</span><span class="p">:</span>  <span class="p">(</span><span class="s2">"signant-sisu-conversation-qa"</span><span class="p">,</span>  <span class="s2">"/signant/sisu-qa"</span><span class="p">,</span>  <span class="p">[</span><span class="s2">"https://qa.signant-poc.integrationals.com"</span><span class="p">]),</span>
-<span class="p">}</span>
-<span class="n">SECRETS</span> <span class="o">=</span> <span class="p">{</span>        <span class="c1"># design D-6</span>
-    <span class="s2">"anthropic-api-key"</span><span class="p">:</span> <span class="s2">"[vault item] Workstation/signant-sisu-key/credential"</span><span class="p">,</span>
-    <span class="s2">"semantic-layer-token"</span><span class="p">:</span> <span class="s2">"[vault item] Workstation/dbt Clinical UDM Semantic Layer Token/credential"</span><span class="p">,</span>
-    <span class="s2">"access-code"</span><span class="p">:</span> <span class="s2">"[vault item] Workstation/Agent Code - Sisu/password"</span><span class="p">,</span>
-<span class="p">}</span>
-<span class="c1"># ENVIRONMENT: AGENT_PERSONA "sisu"; SL_GRAPHQL_URL https://[dbt host];</span>
-<span class="c1"># SL_ENVIRONMENT_ID [id]; the role's policy "we2357-sisu-access"; descriptions "WE-2357 Sisu, the Signant POC's agent"</span>
-</code></pre></div>
+<pre class="highlight"><code class="language-python">ENVIRONMENTS = {   # design D-7: each site's own function, secrets and origin; no production
+    "dev": ("signant-sisu-conversation-dev", "/signant/sisu-dev", ["https://dev.signant-poc.integrationals.com"]),
+    "qa":  ("signant-sisu-conversation-qa",  "/signant/sisu-qa",  ["https://qa.signant-poc.integrationals.com"]),
+}
+SECRETS = {        # design D-6
+    "anthropic-api-key": "[vault item] Workstation/signant-sisu-key/credential",
+    "semantic-layer-token": "[vault item] Workstation/dbt Clinical UDM Semantic Layer Token/credential",
+    "access-code": "[vault item] Workstation/Agent Code - Sisu/password",
+}
+# ENVIRONMENT: AGENT_PERSONA "sisu"; SL_GRAPHQL_URL https://[dbt host];
+# SL_ENVIRONMENT_ID [id]; the role's policy "we2357-sisu-access"; descriptions "WE-2357 Sisu, the Signant POC's agent"</code></pre>
 <h3>Step 6: dev's function</h3>
 <p><code>python3 agent/deploy.py --env dev</code>, with the claude-ws AWS key and the vault login, on Ray's numbered answer for that write. Then guardrails G-1 to G-4 and the Q-1 probe against it. QA's function follows the merge, on its own answer.</p>
 <h3>Step 7: the handoff to the site</h3>
@@ -730,7 +726,7 @@ a.brand-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(154,16
 </tr>
 </tbody>
 </table></div>
-<p>Verdict: complies, but for the item's author field, which Pilot's server sets.</p></div>
+<p>Verdict: complies, but for the item's author field, which Pilot's server sets.</p></div><style>.dz-wrap{position:relative;margin:8px 0 22px}.dz-wrap>svg{cursor:zoom-in}.dz-open{font-family:Figtree,sans-serif;font-weight:700;font-size:14px;border:2px solid #000;background:#fff;border-radius:50px;padding:4px 14px;cursor:pointer;margin:0 0 6px}.dz{position:fixed;inset:0;z-index:1000;background:#fff;display:flex;flex-direction:column}.dz[hidden]{display:none}.dz-bar{display:flex;gap:8px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line)}.dz-bar button{font-family:Figtree,sans-serif;font-weight:700;font-size:16px;border:2px solid #000;background:#fff;border-radius:50px;padding:6px 16px;cursor:pointer}.dz-bar .dz-close{margin-left:auto;background:#000;color:var(--mint)}.dz-pct{min-width:5ch;text-align:center;font-weight:700}.dz-view{flex:1;overflow:auto;padding:20px}.dz-view svg{display:block;max-width:none;height:auto}</style><div class="dz" hidden role="dialog" aria-modal="true" aria-label="Diagram, magnified"><div class="dz-bar"><button type="button" data-z="out" aria-label="Zoom out">−</button><span class="dz-pct">100%</span><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="fit">Fit</button><button type="button" class="dz-close">Close</button></div><div class="dz-view"></div></div><script>(function(){var D=document.querySelector('.dz'),V=D.querySelector('.dz-view'),P=D.querySelector('.dz-pct'),s=1,w=0,svg=null;function size(){svg.style.width=(w*s)+'px';P.textContent=Math.round(s*100)+'%'}function fit(){s=Math.max(0.25,(V.clientWidth-40)/w);size()}function open(src){V.innerHTML='';svg=src.cloneNode(true);svg.removeAttribute('width');svg.removeAttribute('height');var vb=(src.getAttribute('viewBox')||'').split(/[ ,]+/);w=+vb[2]||src.getBoundingClientRect().width;V.appendChild(svg);D.hidden=false;document.body.style.overflow='hidden';fit();D.querySelector('.dz-close').focus()}function close(){D.hidden=true;document.body.style.overflow='';V.innerHTML=''}document.querySelectorAll('.doc > svg, .doc > p > svg').forEach(function(g){var b=document.createElement('div');b.className='dz-wrap';var k=document.createElement('button');k.type='button';k.className='dz-open';k.textContent='Magnify';g.parentNode.insertBefore(b,g);b.appendChild(k);b.appendChild(g);k.addEventListener('click',function(){open(g)});g.addEventListener('click',function(){open(g)})});D.querySelector('[data-z=in]').addEventListener('click',function(){s=Math.min(6,s*1.25);size()});D.querySelector('[data-z=out]').addEventListener('click',function(){s=Math.max(0.25,s/1.25);size()});D.querySelector('[data-z=fit]').addEventListener('click',fit);D.querySelector('.dz-close').addEventListener('click',close);document.addEventListener('keydown',function(e){if(!D.hidden&&e.key==='Escape')close()})})();</script>
 </div></main>
 <footer class="brand-foot"><div class="in">
   <p>Built by Ray Serrano, Integrationals, as a proof of concept for Signant Health. This is not Signant Health's site: it wears Signant's colors and type and no Signant logo. Its data is public, de-identified clinical trial data published to ImmPort. EvidenceCore is the name of this proof of concept; its working title was EvidentAI.</p>
